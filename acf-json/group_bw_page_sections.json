@@ -17,6 +17,79 @@
                 "id": ""
             },
             "layouts": {
+                "layout_bw_page_header": {
+                    "key": "layout_bw_page_header",
+                    "name": "page_header",
+                    "label": "Page Title Band",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_page_header_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Leave empty to use the page title.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_page_header"
+                        },
+                        {
+                            "key": "field_bw_page_header_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Optional line under the title.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 2,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_page_header"
+                        },
+                        {
+                            "key": "field_bw_page_header_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_page_header",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
+                },
                 "layout_bw_hero": {
                     "key": "layout_bw_hero",
                     "name": "hero",
@@ -1512,6 +1585,81 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_bw_grantee_list": {
+                    "key": "layout_bw_grantee_list",
+                    "name": "grantee_list",
+                    "label": "Grantee List",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_grantee_list_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Shown above the search and filters. Grantees themselves are edited under Grantees in the admin menu.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_grantee_list"
+                        },
+                        {
+                            "key": "field_bw_grantee_list_per_page",
+                            "label": "Rows before “Show more”",
+                            "name": "per_page",
+                            "aria-label": "",
+                            "type": "number",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": 15,
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_grantee_list",
+                            "min": 5,
+                            "max": 200,
+                            "step": 5
+                        },
+                        {
+                            "key": "field_bw_grantee_list_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_grantee_list",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
                 }
             },
             "min": "",
@@ -1537,5 +1685,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796663427
+    "modified": 1796664415
 }

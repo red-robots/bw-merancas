@@ -10,6 +10,18 @@
 
 function bellaworks_post_types() {
 	$post_types = array(
+		// Grantees: listed on the Grantees page (Grantee List section). No page of their own;
+		// each one links out to the organization's website.
+		array(
+			'post_type'     => 'grantee',
+			'menu_name'     => 'Grantees',
+			'plural'        => 'Grantees',
+			'single'        => 'Grantee',
+			'menu_icon'     => 'dashicons-heart',
+			'supports'      => array( 'title' ),
+			'public'        => false,
+			'menu_position' => 21,
+		),
 		// Example — uncomment and edit:
 		// array(
 		// 	'post_type'   => 'team',
@@ -51,8 +63,8 @@ function bellaworks_post_types() {
 
 		register_post_type( $p_type, array(
 			'labels'             => $labels,
-			'public'             => true,
-			'publicly_queryable' => true,
+			'public'             => ( isset( $p['public'] ) ) ? $p['public'] : true,
+			'publicly_queryable' => ( isset( $p['public'] ) ) ? $p['public'] : true,
 			'show_ui'            => true,
 			'show_in_menu'       => true,
 			'show_in_rest'       => true,
@@ -74,6 +86,23 @@ add_action( 'init', 'bellaworks_post_types', 1 );
  */
 function bellaworks_taxonomies() {
 	$taxonomies = array(
+		// Grantee filters. The Grantee List section builds its dropdowns from these terms.
+		array(
+			'post_type' => array( 'grantee' ),
+			'menu_name' => 'Core Interests',
+			'plural'    => 'Core Interests',
+			'single'    => 'Core Interest',
+			'taxonomy'  => 'core_interest',
+			'public'    => false,
+		),
+		array(
+			'post_type' => array( 'grantee' ),
+			'menu_name' => 'Geographies',
+			'plural'    => 'Geographies Served',
+			'single'    => 'Geography Served',
+			'taxonomy'  => 'geography',
+			'public'    => false,
+		),
 		// Example — uncomment and edit:
 		// array(
 		// 	'post_type' => array( 'team' ),
@@ -110,7 +139,7 @@ function bellaworks_taxonomies() {
 			'query_var'         => true,
 			'show_ui'           => true,
 			'show_in_rest'      => true,
-			'public'            => true,
+			'public'            => ( isset( $t['public'] ) ) ? $t['public'] : true,
 			'rewrite'           => array( 'slug' => $rewrite ),
 		) );
 	}

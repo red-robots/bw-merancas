@@ -44,8 +44,8 @@ function bellaworks_content_width() {
 add_action( 'after_setup_theme', 'bellaworks_content_width', 0 );
 
 /**
- * Pages whose first visible section is a Hero: the header sits over the photo
- * (white logo + links) instead of on a white bar, and the hero title is the page's <h1>.
+ * Pages whose first visible section is a Hero or a Page Title Band: that section's
+ * title is the page's <h1>, so page.php doesn't print its own.
  */
 function bellaworks_has_hero( $post_id = null ) {
 	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
@@ -59,6 +59,9 @@ function bellaworks_has_hero( $post_id = null ) {
 	foreach ( $sections as $section ) {
 		if ( ! empty( $section['disable_section'] ) ) {
 			continue;
+		}
+		if ( 'page_header' === $section['acf_fc_layout'] ) {
+			return true; // falls back to the page title
 		}
 		return ( 'hero' === $section['acf_fc_layout'] && ! empty( $section['title'] ) );
 	}
