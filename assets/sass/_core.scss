@@ -1,0 +1,78 @@
+// ------------------------------------------------------------------
+// Base
+// ------------------------------------------------------------------
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+	margin: 0;
+	background: $white;
+	color: $text;
+	font-family: $font_body;
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+a { color: $brand; text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: $brand-dark; }
+img { max-width: 100%; height: auto; }
+p { margin: 0; }
+
+h1, h2, h3, h4 {
+	margin: 0;
+	font-family: $font_display;
+	font-weight: 400;
+	line-height: 1.15;
+	color: $brand-dark;
+}
+
+:focus-visible { outline: 2px solid $brand; outline-offset: 2px; }
+
+.sr {
+	position: absolute !important;
+	clip: rect(1px, 1px, 1px, 1px);
+	height: 1px; width: 1px; overflow: hidden;
+}
+.skip-link:focus { position: fixed; top: 8px; left: 8px; z-index: 100; clip: auto; height: auto; width: auto; padding: 8px 12px; background: $brand-dark; color: $white; }
+
+.wrapper {
+	max-width: $wrapper;
+	width: calc(100% - #{$gutter * 2});
+	margin: 0 auto;
+	&--narrow { max-width: $wrapper-narrow; }
+}
+
+// ------------------------------------------------------------------
+// Type scale — set it once, use these classes everywhere
+// ------------------------------------------------------------------
+
+.page-title { font-size: clamp(40px, 6vw, 60px); letter-spacing: -0.02em; }
+.section-title { font-size: clamp(28px, 3.2vw, 38px); }
+
+// ------------------------------------------------------------------
+// Sections
+// ------------------------------------------------------------------
+
+.section {
+	padding: 64px 0;
+	@include tab { padding: $section-y 0; }
+	&--gray { background: $gray; }
+	&--dark {
+		background: $brand-dark;
+		color: $white;
+		h2, h3, .section-title { color: $white; }
+		a:not(.btn) { color: $white; }
+	}
+}
+
+.page-header { padding: 48px 0 0; @include tab { padding-top: 80px; } }
+
+.page-body { min-height: 60vh; padding-top: 48px; @include tab { padding-top: 80px; } }
+
+.entry-content {
+	margin-top: 30px;
+	p + p, ul + p, p + ul { margin-top: 1em; }
+	h2, h3 { margin: 1.6em 0 0.5em; }
+}

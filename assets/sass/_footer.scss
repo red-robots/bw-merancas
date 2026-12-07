@@ -1,0 +1,43 @@
+// ------------------------------------------------------------------
+// Footer: logo | contact | social | links, then the legal line
+// ------------------------------------------------------------------
+
+.site-footer {
+	padding: 64px 0 40px;
+	background: $gray;
+	font-size: 16px;
+	line-height: 1.5;
+	a { color: $text; text-decoration: none; &:hover { color: $brand; text-decoration: underline; } }
+	&__row {
+		display: grid;
+		gap: 40px 24px;
+		@include xs { grid-template-columns: 1fr 1fr; }
+		@include mid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+	}
+	&__logo { display: inline-block; color: $brand-dark; }
+	&__logo-svg { display: block; width: 180px; height: auto; }
+	&__title {
+		margin-bottom: 16px;
+		font-family: $font_body;
+		font-weight: 600;
+		font-size: 16px;
+		color: $brand-dark;
+	}
+	&__col p + p { margin-top: 8px; }
+	&__links {
+		list-style: none;
+		margin: 0; padding: 0;
+		li + li { margin-top: 8px; }
+	}
+	&__legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 24px;
+		margin-top: 48px;
+		padding-top: 24px;
+		border-top: 1px solid $gray-mid;
+		font-size: 14px;
+		color: $muted;
+	}
+}

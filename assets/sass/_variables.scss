@@ -1,0 +1,56 @@
+// ------------------------------------------------------------------
+// Tokens. SET ME per client from the design system (bw-web-design) or
+// the Claude Design comp's custom properties (claude-design-to-wp).
+// Roughly 60% neutral / 30% brand / 10% accent. The accent is for the primary CTA only.
+// ------------------------------------------------------------------
+
+$brand:       #2f6f8f;   // links, headings accents
+$brand-dark:  #1d2b36;   // headings, dark bands
+$accent:      #e07a2f;   // primary CTA only
+$accent-hover:#c4661f;
+$text:        #3d4852;   // body copy (check 4.5:1 on every background it sits on)
+$muted:       #6b7782;
+$black:       #000;
+$white:       #fff;
+$gray:        #f4f5f6;   // light sections
+$gray-mid:    #d7dbdf;   // rules, field borders
+$error:       #b3261e;
+
+$font_display: 'Fraunces', Georgia, serif;
+$font_body:    'Inter', system-ui, -apple-system, sans-serif;
+
+$wrapper: 1200px;
+$wrapper-narrow: 760px;  // long-form text: keeps lines at 50–75 characters
+$gutter: 24px;
+$section-y: 96px;
+$nav-h: 64px;            // mobile + tablet bar
+$nav-h-desk: 96px;
+
+// Breakpoints — Bellaworks standard (min-width, mobile first)
+$portrait: 480px;
+$xswidth: 600px;
+$tabwidth: 820px;
+$midwidth: 960px;
+$deskwidth: 1200px;
+$xxl: 1300px;
+
+@mixin xxs { @media (min-width: $portrait) { @content; } }
+@mixin xs { @media (min-width: $xswidth) { @content; } }
+@mixin tab { @media (min-width: $tabwidth) { @content; } }
+@mixin mid { @media (min-width: $midwidth) { @content; } }
+@mixin desk { @media (min-width: $deskwidth) { @content; } }
+@mixin xxl { @media (min-width: $xxl) { @content; } }
+@mixin min($width) { @media screen and (min-width: $width) { @content; } }
+@mixin max($width) { @media screen and (max-width: $width) { @content; } }
+
+@mixin font-size($sizeValue: 1) {
+	font-size: ($sizeValue * 16) * 1px;
+	font-size: $sizeValue * 1rem;
+}
+
+@mixin clearfix() {
+	content: "";
+	display: table;
+	table-layout: fixed;
+	clear: both;
+}

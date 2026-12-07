@@ -1,0 +1,70 @@
+<?php
+/**
+ * Theme setup: supports, menus, image sizes, content width.
+ *
+ * @package bellaworks
+ */
+
+if ( ! function_exists( 'bellaworks_setup' ) ) :
+function bellaworks_setup() {
+	load_theme_textdomain( 'bellaworks', get_template_directory() . '/languages' );
+
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+
+	register_nav_menus( array(
+		'primary' => esc_html__( 'Primary', 'bellaworks' ), // header
+		'footer'  => esc_html__( 'Footer', 'bellaworks' ),  // footer: Privacy Policy, Accessibility...
+	) );
+
+	add_theme_support( 'html5', array(
+		'search-form',
+		'gallery',
+		'caption',
+		'style',
+		'script',
+	) );
+
+	// Name image sizes after their job, not their dimensions.
+	add_image_size( 'bellaworks-square', 900, 900, true );   // text + photo rows, cards
+	add_image_size( 'bellaworks-banner', 2000, 0, false );   // full-width heroes and photo bands (no crop)
+}
+endif;
+add_action( 'after_setup_theme', 'bellaworks_setup' );
+
+/**
+ * Content width.
+ */
+function bellaworks_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'bellaworks_content_width', 1200 );
+}
+add_action( 'after_setup_theme', 'bellaworks_content_width', 0 );
+
+/**
+ * Pages whose first visible section is a Hero: the header sits over the photo
+ * (white logo + links) instead of on a white bar, and the hero title is the page's <h1>.
+ */
+function bellaworks_has_hero( $post_id = null ) {
+	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
+		return false;
+	}
+	$post_id  = ( $post_id ) ? $post_id : get_queried_object_id();
+	$sections = get_field( 'flexible_content', $post_id );
+	if ( ! $sections ) {
+		return false;
+	}
+	foreach ( $sections as $section ) {
+		if ( ! empty( $section['disable_section'] ) ) {
+			continue;
+		}
+		return ( 'hero' === $section['acf_fc_layout'] && ! empty( $section['title'] ) );
+	}
+	return false;
+}
+
+function bellaworks_body_classes_hero( $classes ) {
+	$classes[] = bellaworks_has_hero() ? 'has-hero' : 'no-hero';
+	return $classes;
+}
+add_filter( 'body_class', 'bellaworks_body_classes_hero' );

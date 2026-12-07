@@ -1,0 +1,99 @@
+// ------------------------------------------------------------------
+// Page sections (parts-flexible/*.php). One block per layout; the
+// section wrapper is .repeatable.repeatable--{layout}. Backgrounds come
+// from .section--gray / .section--dark in _core.scss.
+// ------------------------------------------------------------------
+
+// Consecutive sections on the same background don't double their padding.
+.section:not(.section--gray):not(.section--dark) + .section:not(.section--gray):not(.section--dark) { padding-top: 0; }
+.section--gray + .section--gray, .section--dark + .section--dark { padding-top: 0; }
+
+// ---------- Hero ----------
+.hero {
+	display: flex;
+	align-items: flex-end;
+	position: relative;
+	min-height: 60vh;
+	padding: ($nav-h + 48px) 0 64px;
+	background: $brand-dark center / cover no-repeat;
+	color: $white;
+	@include desk { min-height: 80vh; padding: ($nav-h-desk + 64px) 0 96px; }
+	// scrim so white text passes contrast on any photo
+	&::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba($black, 0.6), rgba($black, 0.1)); }
+	&__inner { position: relative; }
+	&__title { max-width: 14em; color: $white; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.02em; }
+	&__text { max-width: 36em; margin-top: 20px; font-size: 20px; }
+	.btn { margin-top: 32px; }
+}
+
+// ---------- Text + Image ----------
+.text-image {
+	display: grid;
+	gap: 32px;
+	align-items: center;
+	@include mid { grid-template-columns: 1fr 1fr; gap: 8%; }
+	&--no-image { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
+	&__photo {
+		background: $gray;
+		aspect-ratio: 1 / 1;
+		img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	}
+	&--image-left &__photo { @include mid { order: -1; } }
+	&__title { margin-bottom: 20px; }
+	&__content { max-width: 34em; margin-top: 0; }
+	&__button { margin-top: 28px; }
+}
+
+// ---------- Text ----------
+.repeatable--text .section-title + .entry-content { margin-top: 20px; }
+
+// ---------- Cards ----------
+.cards__header { max-width: $wrapper-narrow; margin-bottom: 40px; }
+.cards__intro { margin-top: 16px; font-size: 20px; }
+.cards {
+	display: grid;
+	gap: 32px;
+	@include xs { grid-template-columns: repeat(2, 1fr); }
+	&--3 { @include mid { grid-template-columns: repeat(3, 1fr); } }
+	&--4 { @include mid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+}
+.card {
+	&__photo {
+		margin-bottom: 20px;
+		background: $gray;
+		aspect-ratio: 4 / 3;
+		img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	}
+	&__title { font-size: 24px; }
+	&__text { margin-top: 10px; }
+	&__link { margin-top: 14px; }
+}
+
+// ---------- Call to Action ----------
+.cta-band {
+	&__photo {
+		height: 200px;
+		background-size: cover;
+		background-position: center;
+		@include tab { height: 330px; }
+	}
+	&__bar { background: $brand-dark; padding: 48px 0; @include tab { padding: 64px 0; } }
+	&__row {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		text-align: center;
+		@include tab { flex-direction: row; justify-content: center; gap: 32px; }
+	}
+	&__text { color: $white; font-size: clamp(26px, 2.6vw, 34px); }
+}
+
+// ---------- Form ----------
+.form-section {
+	display: grid;
+	gap: 40px;
+	@include mid { grid-template-columns: 5fr 7fr; gap: 8%; }
+	&--form-only { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
+	&__text .entry-content { margin-top: 20px; }
+}

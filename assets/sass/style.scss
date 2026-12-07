@@ -1,0 +1,24 @@
+/*!
+Theme Name: Merancas Foundation
+Theme URI: https://example.com/
+Author: Bellaworks
+Author URI: https://bellaworksweb.com/
+Description: Custom theme for the Merancas Foundation. WPGulp + Sass + ACF.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bellaworks
+Tags:
+*/
+
+@import "normalize";
+@import "bourbon/bourbon";
+@import "variables";
+@import "core";
+@import "components";
+@import "header";
+@import "footer";
+@import "flexible";
+@import "home";
+@import "pages";
+@import "forms";
