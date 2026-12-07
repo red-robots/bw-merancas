@@ -123,7 +123,99 @@
             "name": "header_button",
             "aria-label": "",
             "type": "link",
-            "instructions": "The primary call to action in the header.",
+            "instructions": "The Apply button at the right of the header.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_bw_opt_tab_footer",
+            "label": "Footer",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_bw_opt_footer_title",
+            "label": "Footer Title",
+            "name": "footer_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Shown above the contact details, e.g. \"Get in touch\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_bw_opt_footer_text",
+            "label": "Footer Text",
+            "name": "footer_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_bw_opt_footer_button",
+            "label": "Footer Button",
+            "name": "footer_button",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "e.g. Send us a message → Contact page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_bw_opt_footer_questions",
+            "label": "Questions Link",
+            "name": "footer_questions_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Shown under \"Questions\", e.g. Read the FAQ.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -232,5 +324,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796306325
+    "modified": 1796663328
 }

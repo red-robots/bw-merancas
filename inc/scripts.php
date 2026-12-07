@@ -14,8 +14,8 @@ function bellaworks_scripts() {
 	$ver_css  = file_exists( $css_file ) ? filemtime( $css_file ) : null;
 	$ver_js   = file_exists( $js_file ) ? filemtime( $js_file ) : null;
 
-	// SET ME: the project's Google Fonts (keep in sync with $font_display / $font_body in _variables.scss).
-	wp_enqueue_style( 'bellaworks-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;600;700&display=swap', array(), null );
+	// Google Fonts (keep in sync with $font_display / $font_body in _variables.scss).
+	wp_enqueue_style( 'bellaworks-fonts', 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Source+Sans+3:wght@400;500;600;700&display=swap', array(), null );
 	wp_enqueue_style( 'bellaworks-style', get_stylesheet_uri(), array( 'bellaworks-fonts' ), $ver_css );
 
 	// jQuery from the CDN, in the head (custom.js and plugins depend on it).

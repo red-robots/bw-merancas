@@ -14,7 +14,8 @@ function bellaworks_setup() {
 	add_theme_support( 'post-thumbnails' );
 
 	register_nav_menus( array(
-		'primary' => esc_html__( 'Primary', 'bellaworks' ), // header
+		'primary_left'  => esc_html__( 'Header, left of logo', 'bellaworks' ),  // About, Our Work (+ dropdown)
+		'primary_right' => esc_html__( 'Header, right of logo', 'bellaworks' ), // FAQs, Contact (Apply button is in Global Options)
 		'footer'  => esc_html__( 'Footer', 'bellaworks' ),  // footer: Privacy Policy, Accessibility...
 	) );
 
@@ -28,7 +29,8 @@ function bellaworks_setup() {
 
 	// Name image sizes after their job, not their dimensions.
 	add_image_size( 'bellaworks-square', 900, 900, true );   // text + photo rows, cards
-	add_image_size( 'bellaworks-banner', 2000, 0, false );   // full-width heroes and photo bands (no crop)
+	add_image_size( 'bellaworks-banner', 2400, 0, false );   // full-width heroes and photo bands (no crop)
+	add_image_size( 'bellaworks-tile', 720, 1200, true );    // Photo Tiles (portrait)
 }
 endif;
 add_action( 'after_setup_theme', 'bellaworks_setup' );

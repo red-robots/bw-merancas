@@ -10,14 +10,14 @@
  */
 
 /**
- * Login screen colours. SET ME per client (match $brand / $brand-dark in _variables.scss).
+ * Login screen colours (match $brand / $brand-dark in _variables.scss).
  */
 function bellaworks_login_colors() {
 	return array(
-		'background' => '#1d2b36',
-		'button'     => '#2f6f8f',
-		'button_hover' => '#245a75',
-		'link'       => '#cbd2dd',
+		'background' => '#3D1C66',
+		'button'     => '#2E1550',
+		'button_hover' => '#24212A',
+		'link'       => '#E7DDF3',
 	);
 }
 

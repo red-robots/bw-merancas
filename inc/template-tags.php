@@ -15,7 +15,7 @@ function bellaworks_button( $label, $url, $variant = 'primary', $class = '' ) {
 	$link    = parse_external_url( $url );
 	$classes = trim( 'btn btn--' . $variant . ' ' . $class );
 	$rel     = ( '_blank' === $link['target'] ) ? ' rel="noopener"' : '';
-	echo '<a href="' . esc_url( $url ) . '" target="' . esc_attr( $link['target'] ) . '"' . $rel . ' class="' . esc_attr( $classes ) . '">' . esc_html( $label ) . '</a>';
+	echo '<a href="' . esc_url( $url ) . '" target="' . esc_attr( $link['target'] ) . '"' . $rel . ' class="' . esc_attr( $classes ) . '">' . '<span class="btn__label">' . esc_html( $label ) . '</span><span class="btn__arrow" aria-hidden="true">&rarr;</span></a>';
 }
 
 /**

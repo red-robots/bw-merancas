@@ -8,25 +8,87 @@
 .section:not(.section--gray):not(.section--dark) + .section:not(.section--gray):not(.section--dark) { padding-top: 0; }
 .section--gray + .section--gray, .section--dark + .section--dark { padding-top: 0; }
 
+// ---------- Shared section header (centered title + intro) ----------
+.section-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 40px;
+	text-align: center;
+	@include tab { gap: 18px; margin-bottom: 64px; }
+	&--wide { max-width: 900px; margin-left: auto; margin-right: auto; gap: 14px; @include tab { margin-bottom: 44px; .section-intro { margin-top: 6px; } } }
+}
+
+// Dot texture in the top-right corner (Text + Image, circle photo)
+.dot-pattern {
+	position: absolute;
+	top: 0; right: 0;
+	width: 220px; height: 200px;
+	background-image: radial-gradient(circle, $ink 1.4px, transparent 1.8px);
+	background-size: 18px 18px;
+	opacity: 0.16;
+	-webkit-mask-image: radial-gradient(ellipse at top right, #000 25%, transparent 72%);
+	mask-image: radial-gradient(ellipse at top right, #000 25%, transparent 72%);
+	pointer-events: none;
+	@include tab {
+		width: 460px; height: 380px;
+		background-image: radial-gradient(circle, $ink 1.6px, transparent 2px);
+		background-size: 22px 22px;
+	}
+}
+
 // ---------- Hero ----------
 .hero {
+	position: relative;
 	display: flex;
 	align-items: flex-end;
-	position: relative;
-	min-height: 60vh;
-	padding: ($nav-h + 48px) 0 64px;
-	background: $brand-dark center / cover no-repeat;
+	min-height: 420px;
+	overflow: hidden;
+	background: $brand;
 	color: $white;
-	@include desk { min-height: 80vh; padding: ($nav-h-desk + 64px) 0 96px; }
-	// scrim so white text passes contrast on any photo
-	&::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba($black, 0.6), rgba($black, 0.1)); }
-	&__inner { position: relative; }
-	&__title { max-width: 14em; color: $white; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.02em; }
-	&__text { max-width: 36em; margin-top: 20px; font-size: 20px; }
-	.btn { margin-top: 32px; }
+	@include tab { align-items: center; justify-content: center; min-height: 640px; }
+	&__img {
+		position: absolute;
+		inset: 0;
+		width: 100%; height: 100%;
+		object-fit: cover;
+		object-position: 62% 68%;
+		@include tab { object-position: center 68%; }
+	}
+	// purple wash + gradient behind the headline (comp: 25% #52367A, then a gradient)
+	&__wash {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba($brand-dark, 0.8) 0%, rgba($brand, 0.4) 38%, rgba($brand, 0) 65%);
+		&::before { content: ""; position: absolute; inset: 0; background: $brand-tint; opacity: 0.25; }
+		@include tab { background: linear-gradient(to left, rgba($brand-dark, 0.65) 0%, rgba($brand, 0.35) 28%, rgba($brand, 0) 52%); }
+	}
+	&--text-left &__wash { @include tab { background: linear-gradient(to right, rgba($brand-dark, 0.65) 0%, rgba($brand, 0.35) 28%, rgba($brand, 0) 52%); } }
+	&__inner {
+		position: relative;
+		width: 100%;
+		max-width: $wrapper + ($gutter * 2);
+		padding: 40px 36px 44px;
+		@include tab { display: flex; justify-content: flex-end; padding: 96px $gutter; }
+	}
+	&--text-left &__inner { @include tab { justify-content: flex-start; } }
+	&__content { max-width: 100%; }
+	&__title {
+		color: $white;
+		font-weight: 600;
+		font-size: clamp(34px, 4vw, 54px);
+		line-height: 1.15;
+		text-shadow: 0 2px 18px rgba($black, 0.45);
+		// the comp breaks the headline into short lines on desktop only
+		br { display: none; @include tab { display: inline; } }
+	}
+	&__text { max-width: 32em; margin-top: 18px; font-size: 18px; text-shadow: 0 1px 10px rgba($black, 0.4); }
+	&__button { margin-top: 28px; }
 }
 
 // ---------- Text + Image ----------
+.repeatable--text_image { position: relative; overflow: hidden; }
 .text-image {
 	display: grid;
 	gap: 32px;
@@ -34,15 +96,151 @@
 	@include mid { grid-template-columns: 1fr 1fr; gap: 8%; }
 	&--no-image { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
 	&__photo {
-		background: $gray;
+		background: $cream;
 		aspect-ratio: 1 / 1;
 		img { display: block; width: 100%; height: 100%; object-fit: cover; }
 	}
 	&--image-left &__photo { @include mid { order: -1; } }
-	&__title { margin-bottom: 20px; }
-	&__content { max-width: 34em; margin-top: 0; }
-	&__button { margin-top: 28px; }
+	&__text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; @include tab { gap: 22px; } }
+	&__subtitle {
+		margin-top: -4px;
+		font-family: $font_display;
+		font-style: italic;
+		font-size: 18px;
+		line-height: 1.5;
+		color: $teal;
+		@include tab { margin-top: -6px; font-size: 22px; line-height: 1.45; }
+	}
+	&__content {
+		max-width: 34em;
+		margin-top: 0;
+		font-size: 16px;
+		line-height: 1.7;
+		color: $text;
+		@include tab { font-size: 18px; line-height: 1.75; }
+	}
+	&__button { margin-top: 4px; @include tab { margin-top: 6px; } }
+
+	// Round photo with a lavender ring (comp: About intro)
+	&--circle {
+		max-width: 1100px;
+		margin: 0 auto;
+		gap: 20px;
+		@include mid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; }
+	}
+	&--circle#{&}--image-right { @include mid { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); } }
+	&--circle &__photo {
+		order: -1;
+		width: 280px;
+		margin: 0 auto 16px;
+		padding: 10px;
+		border: 2px solid $ring;
+		border-radius: 50%;
+		background: none;
+		@include mid { width: 100%; max-width: 440px; margin: 0 auto; padding: 14px; }
+		img { border-radius: 50%; }
+	}
+	&--circle#{&}--image-right &__photo { @include mid { order: 0; } }
 }
+.section--dark .text-image__subtitle { color: $lavender; }
+.section--dark .text-image__content { color: $lavender; }
+
+// ---------- Photo Tiles ----------
+.photo-tiles-section {
+	padding-bottom: 0;
+	@include tab { padding-top: 108px; padding-bottom: 4px; }
+	.section-header { padding: 0 36px; @include tab { max-width: $wrapper-narrow + ($gutter * 2); padding: 0 $gutter 28px; } }
+}
+.photo-tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+	@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@include desk { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+.photo-tile {
+	position: relative;
+	display: block;
+	height: 320px;
+	overflow: hidden;
+	color: $white;
+	text-decoration: none;
+	@include xs { height: auto; aspect-ratio: 4 / 5; }
+	@include desk { aspect-ratio: 3 / 5; }
+	&--purple { background: $brand-dark; }
+	&--teal   { background: $teal; }
+	&--gold   { background: $gold; }
+	&--rust   { background: $rust; }
+	&__img {
+		position: absolute;
+		inset: 0;
+		width: 100%; height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		filter: grayscale(1);
+		transition: transform 0.5s ease;
+	}
+	&__tint { position: absolute; inset: 0; background: inherit; opacity: 0.72; transition: opacity 0.3s ease; }
+	&__body {
+		position: absolute;
+		left: 0; right: 0; bottom: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 28px 36px;
+		@include desk { height: 240px; gap: 14px; padding: 40px 32px; }
+	}
+	&__title { color: $white; font-size: 28px; font-weight: 500; @include desk { font-size: 34px; } }
+	&__text { display: block; font-size: 16px; line-height: 1.55; color: $lavender-lt; }
+	&--gold &__text { color: #F4F1EC; }
+	&--rust &__text { color: #F8EDE8; }
+	&:hover { color: $white; }
+	&:hover &__img, &:focus-visible &__img { transform: scale(1.04); }
+	&:focus-visible { outline-offset: -4px; }
+}
+@media (prefers-reduced-motion: reduce) { .photo-tile__img { transition: none; } }
+
+// ---------- Columns ----------
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	&__item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+		padding: 44px 0;
+		text-align: center;
+		border-top: 1px solid rgba($cream, 0.35);
+		&:first-child { padding-top: 0; border-top: 0; }
+		&:last-child { padding-bottom: 0; }
+	}
+	@include tab {
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		padding-top: 16px;
+		&__item {
+			align-items: flex-start;
+			gap: 18px;
+			padding: 0 40px;
+			@include mid { padding: 0 72px; }
+			text-align: left;
+			border-top: 0;
+			border-left: 1px solid rgba($cream, 0.35);
+			&:first-child { padding-left: 0; border-left: 0; }
+			&:last-child { padding-right: 0; }
+		}
+	}
+	&__eyebrow { color: $gold-bright; }
+	&__title { font-size: 30px; font-weight: 600; line-height: 1.15; @include tab { font-size: clamp(32px, 3vw, 42px); line-height: 1.12; } }
+	&__subtitle { font-size: 16px; font-weight: 600; }
+	&__text { font-size: 16px; line-height: 1.65; @include tab { flex-grow: 1; } }
+	&__button { margin-top: 10px; }
+}
+.section--dark .columns__subtitle { color: $cream; }
+.section--dark .columns__text { color: $lavender; }
+.section:not(.section--dark) .columns__item { border-color: $line; }
+.section:not(.section--dark) .columns__subtitle { color: $ink; }
 
 // ---------- Text ----------
 .repeatable--text .section-title + .entry-content { margin-top: 20px; }

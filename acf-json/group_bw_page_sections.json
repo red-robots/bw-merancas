@@ -29,7 +29,7 @@
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "At least 2000px wide. Leave empty for a solid color band.",
+                            "instructions": "At least 2400px wide. The photo is tinted purple behind the headline.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -55,7 +55,7 @@
                             "name": "title",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Say what this is and who it's for.",
+                            "instructions": "Press Enter where you want a line break on desktop.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -106,6 +106,30 @@
                                 "id": ""
                             },
                             "return_format": "array",
+                            "parent_layout": "layout_bw_hero"
+                        },
+                        {
+                            "key": "field_bw_hero_text_side",
+                            "label": "Headline side",
+                            "name": "text_side",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "right": "Right",
+                                "left": "Left"
+                            },
+                            "default_value": "right",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
                             "parent_layout": "layout_bw_hero"
                         },
                         {
@@ -179,6 +203,51 @@
                                 "left": "Left"
                             },
                             "default_value": "right",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_text_image"
+                        },
+                        {
+                            "key": "field_bw_text_image_subtitle",
+                            "label": "Line under the heading",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional. Shown in teal italics, e.g. the cities.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_text_image"
+                        },
+                        {
+                            "key": "field_bw_text_image_image_style",
+                            "label": "Photo shape",
+                            "name": "image_style",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "Circle adds a lavender ring and the dot pattern.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "square": "Square",
+                                "circle": "Circle"
+                            },
+                            "default_value": "square",
                             "return_format": "value",
                             "allow_null": 0,
                             "layout": "horizontal",
@@ -264,8 +333,8 @@
                             },
                             "choices": {
                                 "white": "White",
-                                "gray": "Gray",
-                                "dark": "Dark"
+                                "gray": "Cream",
+                                "dark": "Purple"
                             },
                             "default_value": "white",
                             "return_format": "value",
@@ -288,6 +357,462 @@
                                 "id": ""
                             },
                             "parent_layout": "layout_bw_text_image",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bw_photo_tiles": {
+                    "key": "layout_bw_photo_tiles",
+                    "name": "photo_tiles",
+                    "label": "Photo Tiles",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_photo_tiles_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_photo_tiles"
+                        },
+                        {
+                            "key": "field_bw_photo_tiles_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream",
+                                "dark": "Purple"
+                            },
+                            "default_value": "gray",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_photo_tiles"
+                        },
+                        {
+                            "key": "field_bw_photo_tiles_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_photo_tiles"
+                        },
+                        {
+                            "key": "field_bw_photo_tiles_tiles",
+                            "label": "Tiles",
+                            "name": "tiles",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Four tiles sit side by side on desktop.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 1,
+                            "max": 6,
+                            "collapsed": "field_bw_photo_tiles_tile_title",
+                            "button_label": "Add Tile",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_photo_tiles_tile_image",
+                                    "label": "Photo",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "Portrait photo, at least 600 × 1000px. Shown in black and white under the color.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "parent_repeater": "field_bw_photo_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_photo_tiles_tile_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_photo_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_photo_tiles_tile_color",
+                                    "label": "Color",
+                                    "name": "color",
+                                    "aria-label": "",
+                                    "type": "button_group",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "purple": "Purple",
+                                        "teal": "Teal",
+                                        "gold": "Gold",
+                                        "rust": "Rust"
+                                    },
+                                    "default_value": "purple",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "layout": "horizontal",
+                                    "parent_repeater": "field_bw_photo_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_photo_tiles_tile_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "65",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "rows": 2,
+                                    "new_lines": "",
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_bw_photo_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_photo_tiles_tile_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "Optional. The whole tile becomes the link.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_bw_photo_tiles_tiles"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_photo_tiles"
+                        },
+                        {
+                            "key": "field_bw_photo_tiles_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_photo_tiles",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bw_columns": {
+                    "key": "layout_bw_columns",
+                    "name": "columns",
+                    "label": "Columns",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_columns_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_columns"
+                        },
+                        {
+                            "key": "field_bw_columns_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream",
+                                "dark": "Purple"
+                            },
+                            "default_value": "dark",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_columns"
+                        },
+                        {
+                            "key": "field_bw_columns_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_columns"
+                        },
+                        {
+                            "key": "field_bw_columns_items",
+                            "label": "Columns",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Two or three columns, with a thin line between them.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 1,
+                            "max": 3,
+                            "collapsed": "field_bw_columns_item_title",
+                            "button_label": "Add Column",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_columns_item_eyebrow",
+                                    "label": "Small label",
+                                    "name": "eyebrow",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional, e.g. STEP 1.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_columns_items"
+                                },
+                                {
+                                    "key": "field_bw_columns_item_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_columns_items"
+                                },
+                                {
+                                    "key": "field_bw_columns_item_subtitle",
+                                    "label": "Subtitle",
+                                    "name": "subtitle",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional bold line under the title.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_columns_items"
+                                },
+                                {
+                                    "key": "field_bw_columns_item_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "65",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "rows": 3,
+                                    "new_lines": "",
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_bw_columns_items"
+                                },
+                                {
+                                    "key": "field_bw_columns_item_button",
+                                    "label": "Button",
+                                    "name": "button",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_bw_columns_items"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_columns"
+                        },
+                        {
+                            "key": "field_bw_columns_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_columns",
                             "message": "",
                             "default_value": 0,
                             "ui": 1,
@@ -362,8 +887,8 @@
                             },
                             "choices": {
                                 "white": "White",
-                                "gray": "Gray",
-                                "dark": "Dark"
+                                "gray": "Cream",
+                                "dark": "Purple"
                             },
                             "default_value": "white",
                             "return_format": "value",
@@ -594,8 +1119,8 @@
                             },
                             "choices": {
                                 "white": "White",
-                                "gray": "Gray",
-                                "dark": "Dark"
+                                "gray": "Cream",
+                                "dark": "Purple"
                             },
                             "default_value": "white",
                             "return_format": "value",
@@ -737,8 +1262,8 @@
                             },
                             "choices": {
                                 "white": "White",
-                                "gray": "Gray",
-                                "dark": "Dark"
+                                "gray": "Cream",
+                                "dark": "Purple"
                             },
                             "default_value": "white",
                             "return_format": "value",
@@ -954,8 +1479,8 @@
                             },
                             "choices": {
                                 "white": "White",
-                                "gray": "Gray",
-                                "dark": "Dark"
+                                "gray": "Cream",
+                                "dark": "Purple"
                             },
                             "default_value": "white",
                             "return_format": "value",
@@ -1012,5 +1537,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796306325
+    "modified": 1796663427
 }

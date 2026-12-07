@@ -1,88 +1,122 @@
 // ------------------------------------------------------------------
-// Header: white bar; transparent over the hero photo on .has-hero (desktop).
-// Mobile + tablet: logo, hamburger, slide-down nav panel.
+// Header. Desktop (1200+): menu | centered logo | menu + Apply.
+// Below 1200: logo left, menu button right, drop-down panel.
 // ------------------------------------------------------------------
 
 .site-header {
 	position: relative;
 	z-index: 50;
 	background: $white;
+	border-bottom: 1px solid $line;
 	&__row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
-		height: $nav-h;
-		width: calc(100% - #{$gutter * 2});
-		max-width: $wrapper;
+		max-width: $wrapper + ($gutter * 2);
 		margin: 0 auto;
-		@include desk { height: $nav-h-desk; }
-	}
-	&__cta {
-		display: none;
-		@include desk { display: inline-block; margin-left: 16px; }
+		padding: 18px $gutter-mobile;
+		@include min(375px) { padding: 18px 36px; }
+		@include desk {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			column-gap: 56px;
+			padding: 30px $gutter;
+		}
 	}
 }
 
 .site-logo {
 	display: block;
 	flex: 0 0 auto;
-	color: $brand-dark;
-	&__svg { display: block; width: 150px; height: auto; @include desk { width: 200px; } }
+	&__img { display: block; width: auto; height: 40px; @include desk { height: 60px; } }
 }
 
-.has-hero {
-	.site-header { position: absolute; top: 0; left: 0; width: 100%; background: transparent; }
-	.site-logo { color: $white; }
-	.menu-toggle span { background: $white; }
-	@include desk {
-		.site-nav__links a { color: $white; &:hover { color: $gray-mid; } }
-	}
-	&.open-mobile-menu .site-header { background: $white; }
-	&.open-mobile-menu .site-logo { color: $brand-dark; }
-	&.open-mobile-menu .menu-toggle span { background: $black; }
-}
-
+// ---------- Desktop menus ----------
 .site-nav {
 	display: none;
-	position: absolute;
-	top: 100%; left: 0;
-	width: 100%;
-	padding: 8px $gutter 24px;
-	background: $white;
-	box-shadow: 0 12px 20px rgba($black, 0.08);
-	.open-mobile-menu & { display: block; }
-	@include desk {
-		display: block;
-		position: static;
-		width: auto;
-		margin-left: auto;
-		padding: 0;
-		background: none;
-		box-shadow: none;
-	}
+	@include desk { display: flex; align-items: center; gap: 36px; }
+	&--left { justify-content: flex-end; }
+	&--right { justify-content: flex-start; }
 	&__links {
+		display: flex;
+		align-items: center;
+		gap: 36px;
 		list-style: none;
 		margin: 0; padding: 0;
-		@include desk { display: flex; align-items: center; }
+		> li { position: relative; }
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			color: $nav;
+			font-size: 16px;
+			font-weight: 400;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			text-decoration: none;
+			transition: color 0.2s ease;
+			&:hover, &:focus-visible { color: $gold-bright; }
+		}
+		.current-menu-item > a { color: $brand; }
+	}
+	// "Our Work" chevron + dropdown
+	.menu-item-has-children > a::after {
+		content: "";
+		width: 7px; height: 7px;
+		margin: -4px 2px 0;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(45deg);
+		transition: transform 0.2s ease;
+	}
+	.menu-item-has-children:hover > a::after,
+	.menu-item-has-children:focus-within > a::after { transform: translateY(4px) rotate(-135deg); }
+	.sub-menu {
+		position: absolute;
+		top: 100%;
+		left: -18px;
+		z-index: 30;
+		min-width: 240px;
+		margin: 14px 0 0;
+		padding: 8px;
+		list-style: none;
+		background: $white;
+		border: 1px solid $line;
+		border-radius: 12px;
+		box-shadow: 0 14px 36px rgba($ink, 0.12);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(6px);
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+		// keep the hover alive across the gap above the panel
+		&::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
 		a {
 			display: block;
-			padding: 12px 0;            // 44px+ tap targets on mobile
-			color: $brand-dark;
-			font-weight: 600;
-			font-size: 18px;
-			text-decoration: none;
-			@include desk { padding: 0 18px; font-size: 17px; }
-			&:hover { color: $brand; }
+			padding: 11px 16px;
+			border-radius: 8px;
+			white-space: nowrap;
+			&:hover, &:focus-visible { background: $cream; }
 		}
-		.current-menu-item > a, .current_page_item > a { color: $brand; }
 	}
+	.menu-item-has-children:hover > .sub-menu,
+	.menu-item-has-children:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: translateY(0); }
 }
 
+.site-header__cta {
+	margin-left: auto;
+	min-height: 42px;
+	padding: 0 24px;
+	font-size: 16px;
+}
+
+// ---------- Mobile menu ----------
 .menu-toggle {
-	display: block;
-	width: 48px; height: 48px;
-	padding: 0 12px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 44px; height: 44px;
+	margin-right: -10px;
+	padding: 0 9px;
 	border: 0;
 	background: none;
 	cursor: pointer;
@@ -90,14 +124,60 @@
 	span {
 		display: block;
 		height: 2px;
-		margin-bottom: 6px;
-		background: $black;
+		margin-bottom: 5px;
+		border-radius: 2px;
+		background: $brand;
 		transition: transform 0.2s, opacity 0.2s;
 		&:last-child { margin-bottom: 0; }
 	}
 	.open-mobile-menu & {
-		span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+		span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 		span:nth-child(2) { opacity: 0; }
-		span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+		span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+	}
+}
+
+.mobile-nav {
+	display: none;
+	padding: 8px $gutter-mobile 28px;
+	border-top: 1px solid $line;
+	background: $white;
+	@include min(375px) { padding: 8px 36px 28px; }
+	.open-mobile-menu & { display: block; }
+	@include desk { display: none !important; }
+	&__links {
+		list-style: none;
+		margin: 0; padding: 0;
+		> li { border-bottom: 1px solid $lavender-lt; }
+		a {
+			display: block;
+			padding: 16px 0;
+			color: $ink;
+			font-size: 16px;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			text-decoration: none;
+			&:hover, &:focus-visible { color: $gold-link; }
+		}
+		.menu-item-has-children > a { padding-bottom: 8px; }
+		.sub-menu {
+			list-style: none;
+			margin: 0; padding: 0 0 8px;
+			a {
+				padding: 10px 0 10px 16px;
+				color: $muted;
+				font-size: 15px;
+				letter-spacing: 0.08em;
+				text-transform: none;
+			}
+		}
+	}
+	&__links + &__links > li:last-child { border-bottom: 0; }
+	&__cta {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+		margin-top: 12px;
+		&:hover, &:focus-visible { padding-right: 28px; }
 	}
 }

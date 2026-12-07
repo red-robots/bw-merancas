@@ -1,15 +1,20 @@
 <?php
 /**
- * Header: logo, primary nav, primary CTA. On .has-hero pages it sits over the hero photo.
+ * Header: menu | centered logo | menu + Apply button (desktop).
+ * Below 1200px: logo + menu button, with a drop-down panel holding both menus and Apply.
+ * Menus: Appearance → Menus ("Header, left of logo" / "Header, right of logo").
+ * Apply button: Global Options → Header button.
  *
  * @package bellaworks
  */
 
 $header_cta = bellaworks_option( 'header_button', array(
-	'title'  => 'Contact Us',
-	'url'    => home_url( '/contact/' ),
+	'title'  => 'Apply',
+	'url'    => 'https://merancas.org/apply/',
 	'target' => '',
 ) );
+$logo_url  = get_template_directory_uri() . '/images/logo.png';
+$site_name = get_bloginfo( 'name' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -26,28 +31,59 @@ $header_cta = bellaworks_option( 'header_button', array(
 
 	<header id="masthead" class="site-header">
 		<div class="site-header__row">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-				<?php bellaworks_svg( 'logo', 'site-logo__svg' ); // fill="currentColor": dark on the white bar, white over hero photos (_header.scss) ?>
-			</a>
-
-			<button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'bellaworks' ); ?>">
-				<span></span><span></span><span></span>
-			</button>
-
-			<nav id="site-navigation" class="site-nav" aria-label="<?php esc_attr_e( 'Primary', 'bellaworks' ); ?>">
+			<nav class="site-nav site-nav--left" aria-label="<?php esc_attr_e( 'Main, left', 'bellaworks' ); ?>">
 				<?php
 				wp_nav_menu( array(
-					'theme_location' => 'primary',
+					'theme_location' => 'primary_left',
 					'container'      => false,
 					'menu_class'     => 'site-nav__links',
-					'fallback_cb'    => 'bellaworks_menu_fallback',
-					'depth'          => 1,
+					'fallback_cb'    => 'bellaworks_menu_fallback_left',
+					'depth'          => 2,
 				) );
 				?>
 			</nav>
 
-			<?php bellaworks_link_button( $header_cta, 'primary', 'site-header__cta' ); ?>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" rel="home">
+				<img class="site-logo__img" src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $site_name ); ?>" width="1176" height="187">
+			</a>
+
+			<nav class="site-nav site-nav--right" aria-label="<?php esc_attr_e( 'Main, right', 'bellaworks' ); ?>">
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'primary_right',
+					'container'      => false,
+					'menu_class'     => 'site-nav__links',
+					'fallback_cb'    => 'bellaworks_menu_fallback_right',
+					'depth'          => 1,
+				) );
+				?>
+				<?php bellaworks_link_button( $header_cta, 'solid', 'site-header__cta' ); ?>
+			</nav>
+
+			<button type="button" class="menu-toggle" aria-controls="mobile-navigation" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'bellaworks' ); ?>">
+				<span></span><span></span><span></span>
+			</button>
 		</div>
+
+		<nav id="mobile-navigation" class="mobile-nav" aria-label="<?php esc_attr_e( 'Main', 'bellaworks' ); ?>">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'primary_left',
+				'container'      => false,
+				'menu_class'     => 'mobile-nav__links',
+				'fallback_cb'    => 'bellaworks_menu_fallback_left',
+				'depth'          => 2,
+			) );
+			wp_nav_menu( array(
+				'theme_location' => 'primary_right',
+				'container'      => false,
+				'menu_class'     => 'mobile-nav__links',
+				'fallback_cb'    => 'bellaworks_menu_fallback_right',
+				'depth'          => 1,
+			) );
+			?>
+			<?php bellaworks_link_button( $header_cta, 'solid', 'mobile-nav__cta' ); ?>
+		</nav>
 	</header>
 
 	<div id="content" class="site-content">

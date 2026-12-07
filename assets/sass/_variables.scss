@@ -1,30 +1,49 @@
 // ------------------------------------------------------------------
-// Tokens. SET ME per client from the design system (bw-web-design) or
-// the Claude Design comp's custom properties (claude-design-to-wp).
-// Roughly 60% neutral / 30% brand / 10% accent. The accent is for the primary CTA only.
+// Tokens, from the approved comp: design/Merancas Foundation — Homepage Option 3 (centered logo).html
 // ------------------------------------------------------------------
 
-$brand:       #2f6f8f;   // links, headings accents
-$brand-dark:  #1d2b36;   // headings, dark bands
-$accent:      #e07a2f;   // primary CTA only
-$accent-hover:#c4661f;
-$text:        #3d4852;   // body copy (check 4.5:1 on every background it sits on)
-$muted:       #6b7782;
-$black:       #000;
-$white:       #fff;
-$gray:        #f4f5f6;   // light sections
-$gray-mid:    #d7dbdf;   // rules, field borders
-$error:       #b3261e;
+// Brand
+$brand:        #3D1C66;   // deep purple: How to Apply band, buttons, button text
+$brand-dark:   #2E1550;   // purple hover, Education tile tint
+$brand-mid:    #4B2479;   // links
+$brand-tint:   #52367A;   // hero photo wash
+$teal:         #1E5E5A;   // city line, Employment tile
+$gold:         #8C5A12;   // small caps labels, Housing tile
+$gold-bright:  #E0A526;   // nav hover
+$gold-link:    #A06A0A;   // footer link hover
+$rust:         #A4513A;   // Wellbeing tile
 
-$font_display: 'Fraunces', Georgia, serif;
-$font_body:    'Inter', system-ui, -apple-system, sans-serif;
+// Neutrals
+$ink:          #24212A;   // headings
+$text:         #3A3A3A;   // body copy
+$nav:          #2B2B2B;   // nav links
+$muted:        #4A4550;   // intros, secondary text
+$cream:        #F8F3EA;   // light sections, footer
+$lavender:     #E7DDF3;   // body text on purple
+$lavender-lt:  #F1ECF7;   // text on photo tiles, mobile menu rules
+$lavender-hov: #EFE8F7;   // button hover
+$line:         #ECE6F3;   // header rule, dropdown border
+$ring:         #C9B6E0;   // round photo frame
+$black:        #000;
+$white:        #fff;
+$gray:         $cream;    // starter name for "light section"
+$gray-mid:     $line;
+$error:        #b3261e;
 
-$wrapper: 1200px;
-$wrapper-narrow: 760px;  // long-form text: keeps lines at 50–75 characters
-$gutter: 24px;
-$section-y: 96px;
-$nav-h: 64px;            // mobile + tablet bar
-$nav-h-desk: 96px;
+// Starter names still used by shared partials
+$accent:       $brand;
+$accent-hover: $brand-dark;
+
+$font_display: 'Source Serif 4', Georgia, serif;
+$font_body:    'Source Sans 3', Arial, sans-serif;
+
+$wrapper: 1350px;        // comp content width (32px padding outside it)
+$wrapper-narrow: 760px;
+$gutter: 32px;
+$gutter-mobile: 24px;
+$section-y: 112px;
+$nav-h: 77px;            // mobile bar (40px logo + 18px padding)
+$nav-h-desk: 121px;
 
 // Breakpoints — Bellaworks standard (min-width, mobile first)
 $portrait: 480px;
@@ -53,4 +72,15 @@ $xxl: 1300px;
 	display: table;
 	table-layout: fixed;
 	clear: both;
+}
+
+// Small caps label ("ADDRESS", "STEP 1")
+@mixin eyebrow {
+	margin: 0;
+	font-family: $font_body;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: $gold;
 }

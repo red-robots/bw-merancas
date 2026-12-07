@@ -1,43 +1,58 @@
 // ------------------------------------------------------------------
-// Footer: logo | contact | social | links, then the legal line
+// Footer: stacked logo | Get in touch | address, phone | email, questions
 // ------------------------------------------------------------------
 
 .site-footer {
-	padding: 64px 0 40px;
-	background: $gray;
-	font-size: 16px;
-	line-height: 1.5;
-	a { color: $text; text-decoration: none; &:hover { color: $brand; text-decoration: underline; } }
-	&__row {
+	padding: 64px $gutter-mobile 40px;
+	background: $cream;
+	color: $muted;
+	@include min(375px) { padding: 64px 36px 40px; }
+	@include tab { padding: 96px $gutter 48px; }
+	a { color: $ink; text-decoration: none; transition: color 0.2s ease; }
+	a:not(.btn):hover, a:not(.btn):focus-visible { color: $gold-link; }
+	&__inner { max-width: $wrapper; margin: 0 auto; }
+	&__cols {
 		display: grid;
-		gap: 40px 24px;
-		@include xs { grid-template-columns: 1fr 1fr; }
-		@include mid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+		grid-template-columns: minmax(0, 1fr);
+		gap: 40px;
+		@include xs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 40px; }
+		@include desk { grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px 64px; align-items: start; }
 	}
-	&__logo { display: inline-block; color: $brand-dark; }
-	&__logo-svg { display: block; width: 180px; height: auto; }
-	&__title {
-		margin-bottom: 16px;
-		font-family: $font_body;
-		font-weight: 600;
-		font-size: 16px;
-		color: $brand-dark;
+	&__logo {
+		display: block;
+		img { display: block; width: auto; height: 110px; @include tab { height: 150px; } }
 	}
-	&__col p + p { margin-top: 8px; }
-	&__links {
-		list-style: none;
-		margin: 0; padding: 0;
-		li + li { margin-top: 8px; }
+	&__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		max-width: 380px;
+		@include desk { margin-left: 64px; padding-right: 48px; }
 	}
+	&__title { font-size: 32px; line-height: 1.15; color: $ink; }
+	&__text { font-size: 16px; line-height: 1.65; color: $text; }
+	&__button { margin-top: 10px; }
+	&__col {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+		@include desk { padding-top: 10px; }
+	}
+	&__item { display: flex; flex-direction: column; gap: 8px; }
+	&__value { font-size: 17px; line-height: 1.6; color: $ink; }
+	&__social { list-style: none; margin: 0; padding: 0; font-size: 17px; li + li { margin-top: 4px; } }
 	&__legal {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 8px 24px;
-		margin-top: 48px;
+		margin-top: 64px;
 		padding-top: 24px;
-		border-top: 1px solid $gray-mid;
+		border-top: 1px solid rgba($ink, 0.12);
 		font-size: 14px;
 		color: $muted;
+		a { color: $muted; }
 	}
+	&__links { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
 }

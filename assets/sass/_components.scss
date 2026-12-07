@@ -3,38 +3,73 @@
 // ------------------------------------------------------------------
 
 .btn {
-	display: inline-block;
-	padding: 12px 24px;
-	border: 1px solid transparent;
-	border-radius: 4px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 28px;
+	border: 1.5px solid $brand;
+	border-radius: 999px;
+	background: $white;
+	color: $brand;
 	font-family: $font_body;
-	font-weight: 600;
-	font-size: 17px;
-	line-height: 1.4;
+	font-weight: 500;
+	font-size: 15px;
+	line-height: 1.2;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-	&--primary {
-		background: $accent; color: $white;
-		&:hover { background: $accent-hover; color: $white; }
+	transition: padding 0.3s ease, background-color 0.2s, color 0.2s, border-color 0.2s;
+	&:hover, &:focus-visible { padding-right: 22px; background: $lavender-hov; color: $brand; text-decoration: none; }
+
+	// Arrow slides in on hover (comp: .pill-arrow)
+	&__arrow {
+		display: inline-block;
+		max-width: 0;
+		margin-left: 0;
+		opacity: 0;
+		overflow: hidden;
+		transform: translateX(-8px);
+		transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 	}
+	&:hover &__arrow, &:focus-visible &__arrow {
+		max-width: 24px;
+		margin-left: 10px;
+		opacity: 1;
+		transform: translateX(0);
+		animation: btnNudge 1s ease-in-out 0.3s infinite;
+	}
+
+	// Default: white pill, purple outline and text
+	&--primary { border-color: $brand; }
+	// Solid purple (header Apply)
+	&--solid {
+		background: $brand; color: $white;
+		&:hover, &:focus-visible { background: $brand-dark; border-color: $brand-dark; color: $white; }
+	}
+	// White pill on purple backgrounds
 	&--light {
-		background: $white; color: $brand-dark;
-		&:hover { background: $gray; color: $brand-dark; }
+		border-color: $white;
+		&:hover, &:focus-visible { border-color: $lavender-hov; }
 	}
 	&[disabled], &.is-disabled { opacity: 0.35; pointer-events: none; }
+}
+
+@keyframes btnNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+	.btn, .btn__arrow { transition: none; }
+	.btn:hover .btn__arrow, .btn:focus-visible .btn__arrow { animation: none; }
 }
 
 .text-link {
 	display: inline-flex;
 	align-items: center;
-	margin-top: 20px;
-	font-weight: 600;
+	color: $ink;
 	text-decoration: none;
-	&:hover { text-decoration: underline; }
+	&:hover, &:focus-visible { color: $gold-link; }
 }
 
 .icon-arrow { margin-left: 6px; }
+
+.eyebrow { @include eyebrow; }
 
 // ------------------------------------------------------------------
 // Accordion (.js-accordion-toggle in custom.js) — parts-flexible/accordion.php
@@ -53,7 +88,7 @@
 		padding: 20px 0;
 		border: 0;
 		background: none;
-		color: $brand-dark;
+		color: $ink;
 		font-family: $font_body;
 		font-size: 19px;
 		font-weight: 600;
