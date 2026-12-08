@@ -376,15 +376,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .contact-form__panel{padding:32px 24px 36px;border-radius:16px;background:#f8f3ea}
 .contact-form__title{margin:0 0 8px;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:clamp(28px,2.6vw,32px);line-height:1.15;color:#24212a}
 .contact-form__map{position:relative;min-height:360px;border-radius:16px;overflow:hidden;background:#e9e3f1}
-.contact-form__map .leaflet-container{background:#e9e3f1;font-family:"Source Sans 3",Arial,sans-serif}
-.contact-form__map .leaflet-tile-pane{-webkit-filter:grayscale(1) contrast(0.9) brightness(1.06);filter:grayscale(1) contrast(0.9) brightness(1.06)}
-.contact-form__map .leaflet-bar a{color:#3d1c66}
-.contact-form__map .leaflet-popup-content-wrapper{border-radius:12px}
-.contact-form__map .leaflet-popup-content{margin:14px 18px;font-size:14px;line-height:1.5;color:#4a4550}
-.contact-form__map .leaflet-popup-content a{color:#3d1c66;font-weight:600}
-.contact-form__map .leaflet-popup-content p{margin:0 0 4px}
-.contact-form__canvas{position:absolute;inset:0;z-index:1}
-.lb-pin--office{width:44px;height:44px}
+.contact-form__canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gform_wrapper .gform_heading{margin-bottom:22px}
 .gform_wrapper .gform_required_legend{margin:0;font-size:14px;color:#6a6470}
 .gform_wrapper .gform_required_legend .gfield_required{margin-left:0}

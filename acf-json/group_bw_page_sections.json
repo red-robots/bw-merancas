@@ -2030,7 +2030,7 @@
                             "name": "show_map",
                             "aria-label": "",
                             "type": "true_false",
-                            "instructions": "A map with a pin at the office, next to the form.",
+                            "instructions": "A Google map of the office, next to the form.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -2121,5 +2121,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796743537
+    "modified": 1796744407
 }
