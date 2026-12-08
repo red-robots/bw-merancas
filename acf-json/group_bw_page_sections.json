@@ -2025,6 +2025,27 @@
                             "placeholder": ""
                         },
                         {
+                            "key": "field_bw_contact_form_show_details",
+                            "label": "Show contact details",
+                            "name": "show_details",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Address, phone and email (from Global Options → Contact) above the map.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
                             "key": "field_bw_contact_form_show_map",
                             "label": "Show map",
                             "name": "show_map",
@@ -2121,5 +2142,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796744407
+    "modified": 1796744772
 }

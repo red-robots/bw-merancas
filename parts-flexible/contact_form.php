@@ -1,25 +1,34 @@
 <?php if ( get_row_layout() == 'contact_form' ) {
-	// A Gravity Form in a cream panel, with a Google map of the office beside it
-	// (keyless Google embed, built from the address: inc/contact.php).
-	$title    = get_sub_field( 'title' );
-	$form_id  = (int) get_sub_field( 'gravityForm' );
-	$show_map = get_sub_field( 'show_map' );
-	$address  = get_sub_field( 'map_address' );
-	$address  = ( $address ) ? $address : bellaworks_option( 'address', '' );
-	$has_map  = ( $show_map && trim( $address ) );
+	// A Gravity Form in a cream panel. Beside it: address, phone and email from Global
+	// Options (inc/contact.php), then a Google map of the office (keyless embed).
+	$title        = get_sub_field( 'title' );
+	$form_id      = (int) get_sub_field( 'gravityForm' );
+	$show_details = get_sub_field( 'show_details' );
+	$show_map     = get_sub_field( 'show_map' );
+	$address      = get_sub_field( 'map_address' );
+	$address      = ( $address ) ? $address : bellaworks_option( 'address', '' );
+	$has_map      = ( $show_map && trim( $address ) );
+	$has_aside    = ( $has_map || $show_details );
 	if ( $form_id && function_exists( 'gravity_form' ) ) { ?>
 	<section data-group="contact_form" class="repeatable repeatable--contact_form repeatable--contact_form-<?php echo (int) $ctr; ?> section contact-form-section">
 		<div class="wrapper">
-			<div class="contact-form<?php echo $has_map ? '' : ' contact-form--no-map'; ?>">
+			<div class="contact-form<?php echo $has_aside ? '' : ' contact-form--no-map'; ?>">
 				<div class="contact-form__panel">
 					<?php if ( $title ) : ?>
 						<h2 class="contact-form__title"><?php echo esc_html( $title ); ?></h2>
 					<?php endif; ?>
 					<?php gravity_form( $form_id, false, false, false, null, true ); ?>
 				</div>
-				<?php if ( $has_map ) : ?>
-					<div class="contact-form__map">
-						<iframe class="contact-form__canvas" src="<?php echo esc_url( bellaworks_google_map_embed_url( $address ) ); ?>" title="<?php esc_attr_e( 'Google map of our office', 'bellaworks' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+				<?php if ( $has_aside ) : ?>
+					<div class="contact-form__aside">
+						<?php if ( $show_details ) {
+							bellaworks_contact_details( false, 'contact-info__list--aside' );
+						} ?>
+						<?php if ( $has_map ) : ?>
+							<div class="contact-form__map">
+								<iframe class="contact-form__canvas" src="<?php echo esc_url( bellaworks_google_map_embed_url( $address ) ); ?>" title="<?php esc_attr_e( 'Google map of our office', 'bellaworks' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+							</div>
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 			</div>
