@@ -69,3 +69,14 @@ function bellaworks_contact_details( $questions = true, $modifier = '' ) {
 	}
 	echo '</ul>';
 }
+
+/**
+ * Gravity Forms submit button: the site's standard button (white pill, purple outline,
+ * arrow slides in on hover), the same as bellaworks_button( ..., 'primary' ).
+ */
+function bellaworks_gform_submit_button( $button ) {
+	$button = preg_replace( '/class=([\'"])/', 'class=$1btn btn--primary ', $button, 1 );
+	// <button>: wrap the label and add the arrow. (An <input> can't hold them; it just gets the classes.)
+	return preg_replace( '#>([^<]+)</button>#', '><span class="btn__label">$1</span><span class="btn__arrow" aria-hidden="true">&rarr;</span></button>', $button, 1 );
+}
+add_filter( 'gform_submit_button', 'bellaworks_gform_submit_button' );

@@ -8,7 +8,7 @@
 	color: $muted;
 	@include min(375px) { padding: 64px 36px 40px; }
 	@include tab { padding: 96px $gutter 48px; }
-	a { color: $ink; text-decoration: none; transition: color 0.2s ease; }
+	a:not(.btn) { color: $ink; text-decoration: none; transition: color 0.2s ease; }
 	a:not(.btn):hover, a:not(.btn):focus-visible { color: $gold-link; }
 	&__inner { max-width: $wrapper; margin: 0 auto; }
 	&__cols {

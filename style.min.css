@@ -155,7 +155,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .mobile-nav__cta{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;width:100%;margin-top:12px}
 .mobile-nav__cta:hover,.mobile-nav__cta:focus-visible{padding-right:28px}
 .site-footer{padding:64px 24px 40px;background:#f8f3ea;color:#4a4550}
-.site-footer a{color:#24212a;text-decoration:none;-webkit-transition:color .2s ease;transition:color .2s ease}
+.site-footer a:not(.btn){color:#24212a;text-decoration:none;-webkit-transition:color .2s ease;transition:color .2s ease}
 .site-footer a:not(.btn):hover,.site-footer a:not(.btn):focus-visible{color:#a06a0a}
 .site-footer__inner{max-width:1350px;margin:0 auto}
 .site-footer__cols{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
@@ -401,9 +401,6 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .gform_wrapper textarea{height:144px;min-height:96px;resize:vertical}
 .gform_wrapper .gfield_radio .gchoice,.gform_wrapper .gfield_checkbox .gchoice{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;margin-bottom:6px}
 .gform_wrapper .gform_footer{margin-top:28px;padding:0}
-.gform_wrapper .gform_button{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;min-height:48px;padding:0 30px;border:1.5px solid #3d1c66;border-radius:999px;background:#3d1c66;color:#fff;font-family:"Source Sans 3",Arial,sans-serif;font-size:15px;font-weight:500;cursor:pointer;-webkit-transition:background .2s ease,border-color .2s ease;transition:background .2s ease,border-color .2s ease}
-.gform_wrapper .gform_button:hover,.gform_wrapper .gform_button:focus-visible{background:#2e1550;border-color:#2e1550}
-.gform_wrapper .gform_button:focus-visible{outline:2px solid #3d1c66;outline-offset:3px}
 .gform_wrapper .gform_ajax_spinner{margin-left:12px;width:20px}
 .gform_wrapper .gform_validation_errors,.gform_wrapper .validation_error{margin-bottom:24px;padding:12px 16px;border:1.5px solid #b3261e;border-radius:10px;background:#fff;color:#b3261e;font-size:15px}
 .gform_wrapper .gform_validation_errors h2,.gform_wrapper .validation_error h2{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:15px;font-weight:600;color:inherit}

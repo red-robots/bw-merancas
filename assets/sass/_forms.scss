@@ -41,23 +41,7 @@ $field-line: #D9D0E6;
 	}
 
 	.gform_footer { margin-top: 28px; padding: 0; }
-	.gform_button {
-		display: inline-flex;
-		align-items: center;
-		min-height: 48px;
-		padding: 0 30px;
-		border: 1.5px solid $brand;
-		border-radius: 999px;
-		background: $brand;
-		color: $white;
-		font-family: $font_body;
-		font-size: 15px;
-		font-weight: 500;
-		cursor: pointer;
-		transition: background 0.2s ease, border-color 0.2s ease;
-		&:hover, &:focus-visible { background: $brand-dark; border-color: $brand-dark; }
-		&:focus-visible { outline: 2px solid $brand; outline-offset: 3px; }
-	}
+	// Submit uses the site button (.btn .btn--primary, added in inc/contact.php)
 	.gform_ajax_spinner { margin-left: 12px; width: 20px; }
 
 	// Validation
