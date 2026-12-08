@@ -41,13 +41,11 @@
 	}
 }
 
-// Beside the form, above the map: address on the left, phone and email stacked on the right
+// Beside the form, above the map: 2 × 2 (address, phone / email, questions) in a cream box
 .contact-info__list--aside {
 	gap: 22px 32px;
 	@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	@include desk { display: grid; gap: 22px 32px; }
-	.contact-info__item--address { @include xs { grid-row: span 2; } }
-	.contact-info__icon { background: $cream; }
 }
 
 .contact-form-section { padding: 56px 0 72px; @include tab { padding: 96px 0; } }
@@ -63,7 +61,8 @@
 		@include tab { padding: 44px 44px 48px; }
 	}
 	&__title { margin: 0 0 8px; font-family: $font_display; font-weight: 500; font-size: clamp(28px, 2.6vw, 32px); line-height: 1.15; color: $ink; }
-	&__aside { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+	&__aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+	&__details { padding: 28px 24px; border-radius: 16px; background: $cream; @include tab { padding: 36px 40px; } }
 	&__map {
 		position: relative;
 		flex: 1 1 auto;

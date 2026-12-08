@@ -371,13 +371,13 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .contact-info__value a{color:#24212a;text-decoration:none;-webkit-transition:color .2s ease;transition:color .2s ease}
 .contact-info__value a:hover,.contact-info__value a:focus-visible{color:#a06a0a}
 .contact-info__list--aside{gap:22px 32px}
-.contact-info__list--aside .contact-info__icon{background:#f8f3ea}
 .contact-form-section{padding:56px 0 72px}
 .contact-form{display:grid;gap:32px}
 .contact-form--no-map{max-width:760px;margin:0 auto}
 .contact-form__panel{padding:32px 24px 36px;border-radius:16px;background:#f8f3ea}
 .contact-form__title{margin:0 0 8px;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:clamp(28px,2.6vw,32px);line-height:1.15;color:#24212a}
-.contact-form__aside{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:32px;min-width:0}
+.contact-form__aside{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:24px;min-width:0}
+.contact-form__details{padding:28px 24px;border-radius:16px;background:#f8f3ea}
 .contact-form__map{position:relative;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-height:300px;border-radius:16px;overflow:hidden;background:#e9e3f1}
 .contact-form__canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gform_wrapper .gform_heading{margin-bottom:22px}
@@ -418,7 +418,6 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-sites{grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-info__list{grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-info__list--aside{grid-template-columns:repeat(2,minmax(0,1fr))}
-.contact-info__list--aside .contact-info__item--address{grid-row:span 2}
 }@media(min-width:820px){.wrapper{width:calc(100% - 64px)}
 .section-intro{font-size:18px}
 .section{padding:112px 0}
@@ -472,6 +471,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .contact-info{padding:56px 0}
 .contact-form-section{padding:96px 0}
 .contact-form__panel{padding:44px 44px 48px}
+.contact-form__details{padding:36px 40px}
 .contact-form__map{min-height:340px}
 .gform_wrapper .gform_fields{grid-template-columns:repeat(12,minmax(0,1fr))}
 .gform_wrapper .gfield--width-half{grid-column:span 6}

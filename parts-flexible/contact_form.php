@@ -1,6 +1,6 @@
 <?php if ( get_row_layout() == 'contact_form' ) {
-	// A Gravity Form in a cream panel. Beside it: address, phone and email from Global
-	// Options (inc/contact.php), then a Google map of the office (keyless embed).
+	// A Gravity Form in a cream panel. Beside it: a cream box with address, phone, email and
+	// the FAQ link from Global Options (inc/contact.php), then a Google map of the office.
 	$title        = get_sub_field( 'title' );
 	$form_id      = (int) get_sub_field( 'gravityForm' );
 	$show_details = get_sub_field( 'show_details' );
@@ -21,9 +21,9 @@
 				</div>
 				<?php if ( $has_aside ) : ?>
 					<div class="contact-form__aside">
-						<?php if ( $show_details ) {
-							bellaworks_contact_details( false, 'contact-info__list--aside' );
-						} ?>
+						<?php if ( $show_details ) : ?>
+							<div class="contact-form__details"><?php bellaworks_contact_details( true, 'contact-info__list--aside' ); ?></div>
+						<?php endif; ?>
 						<?php if ( $has_map ) : ?>
 							<div class="contact-form__map">
 								<iframe class="contact-form__canvas" src="<?php echo esc_url( bellaworks_google_map_embed_url( $address ) ); ?>" title="<?php esc_attr_e( 'Google map of our office', 'bellaworks' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
