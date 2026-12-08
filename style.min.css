@@ -251,7 +251,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .page-band__inner{position:relative;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:18px;max-width:900px;margin:0 auto}
 .page-band__title{color:#fff;font-weight:600;font-size:clamp(38px,4vw,54px);line-height:1.15}
 .page-band__eyebrow{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12;font-size:13px;color:#f2c95c}
-.page-band__text{max-width:40em;font-size:18px;line-height:1.7;color:#e7ddf3}
+.page-band__text{max-width:800px;text-wrap:balance;font-size:18px;line-height:1.7;color:#e7ddf3}
 .page-band__text p{margin:0}
 .page-band__text p+p{margin-top:.8em}
 .page-band__text a{color:#fff;font-weight:600;text-decoration:none}

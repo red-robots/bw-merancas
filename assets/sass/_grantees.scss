@@ -21,7 +21,8 @@
 	&__title { color: $white; font-weight: 600; font-size: clamp(38px, 4vw, 54px); line-height: 1.15; }
 	&__eyebrow { @include eyebrow; font-size: 13px; color: #F2C95C; }
 	&__text {
-		max-width: 40em;
+		max-width: 800px;
+		text-wrap: balance; // no single word left alone on the last line
 		font-size: 18px;
 		line-height: 1.7;
 		color: $lavender;
