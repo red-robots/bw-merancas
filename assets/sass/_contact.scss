@@ -14,7 +14,8 @@
 		padding: 0;
 		list-style: none;
 		@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		@include desk { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; }
+		// Desktop: one row, first item on the left margin, last on the right, equal gaps between
+		@include desk { display: flex; justify-content: space-between; gap: 40px; }
 	}
 	&__item { display: flex; align-items: flex-start; gap: 18px; }
 	&__icon {

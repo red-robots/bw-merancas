@@ -508,7 +508,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .photo-tile__body{height:240px;gap:14px;padding:40px 32px}
 .photo-tile__title{font-size:34px}
 .lb-sites{grid-template-columns:repeat(4,minmax(0,1fr))}
-.contact-info__list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
+.contact-info__list{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:40px}
 }@-webkit-keyframes btnNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}
 50%{-webkit-transform:translateX(5px);transform:translateX(5px)}
 }@keyframes btnNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}
