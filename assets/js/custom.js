@@ -151,98 +151,250 @@ jQuery(document).ready(function ($) {
   /* ---------- Land bank map (parts-flexible/land_bank_map.php) ----------
      A numbered pin per site (data-sites), fitted to show them all. A card's
      "View on map" (.js-lb-show, data-site="3") jumps here zoomed in on that site;
-     any other link to #map, or "Show all sites", goes back to the full view. */
+     any other link to #map, or "Show all sites", goes back to the full view.
+     Google Maps when a key is set in Global Options → Maps (inc/land-bank.php loads it and
+     fires 'bw:google-maps'); otherwise Leaflet + OpenStreetMap. */
   $('.js-lb-map').each(function () {
-    if (typeof L === 'undefined') {
-      return;
-    }
     var el = this;
     var sites = $(el).data('sites') || [];
     var $all = $(el).siblings('.js-lb-all');
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var markers = {};
-    var bounds = [];
+    var engine = null; // { showAll(), showSite(n), resize() }
     if (!sites.length) {
       return;
     }
-    var map = L.map(el, {
-      scrollWheelZoom: false,
-      zoomSnap: 0.5
-    });
-    // OpenStreetMap's own tiles: free, no key (credit line required). Greyed in CSS (.lb-map).
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
     function esc(s) {
       return $('<div>').text(s == null ? '' : String(s)).html();
     }
-    $.each(sites, function (i, s) {
-      var popup = '<p class="lb-popup__name">' + esc(s.name) + '</p>' + (s.acres ? '<p class="lb-popup__row"><span class="lb-popup__label">Acres</span>' + esc(s.acres) + '</p>' : '') + (s.pids ? '<p class="lb-popup__row"><span class="lb-popup__label">' + esc(s.pidLabel) + '</span>' + esc(s.pids) + '</p>' : '');
-      var m = L.marker([s.lat, s.lng], {
-        title: s.n + '. ' + s.name,
-        alt: s.n + '. ' + s.name,
-        riseOnHover: true,
-        icon: L.divIcon({
-          className: '',
-          html: '<span class="lb-pin">' + s.n + '</span>',
-          iconSize: [32, 32],
-          iconAnchor: [16, 16],
-          popupAnchor: [0, -14]
-        })
-      }).bindPopup(popup).addTo(map);
-      m.on('popupopen', function () {
-        $(m.getElement()).find('.lb-pin').addClass('is-active');
+    function popupHtml(s) {
+      return '<p class="lb-popup__name">' + esc(s.name) + '</p>' + (s.acres ? '<p class="lb-popup__row"><span class="lb-popup__label">Acres</span>' + esc(s.acres) + '</p>' : '') + (s.pids ? '<p class="lb-popup__row"><span class="lb-popup__label">' + esc(s.pidLabel) + '</span>' + esc(s.pids) + '</p>' : '');
+    }
+
+    // Google Maps: Google's map, our purple numbered pins (HTML buttons), Google's info window.
+    function googleEngine() {
+      var gm = google.maps;
+      var map = new gm.Map(el, {
+        gestureHandling: 'cooperative',
+        // page scrolls normally; Ctrl/two fingers to move the map
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true,
+        clickableIcons: false
       });
-      m.on('popupclose', function () {
-        $(m.getElement()).find('.lb-pin').removeClass('is-active');
-      });
-      markers[s.n] = m;
-      bounds.push([s.lat, s.lng]);
-    });
-    function showAll() {
-      map.closePopup();
-      if (bounds.length === 1) {
-        map.setView(bounds[0], 14, {
-          animate: !still
+      var bounds = new gm.LatLngBounds();
+      var info = new gm.InfoWindow();
+      var pins = {};
+      var busy = false; // true while the map moves because of our own code
+
+      function Pin(s) {
+        this.s = s;
+        this.pos = new gm.LatLng(s.lat, s.lng);
+        this.setMap(map);
+      }
+      Pin.prototype = new gm.OverlayView();
+      Pin.prototype.onAdd = function () {
+        var self = this;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lb-pin lb-pin--google';
+        btn.textContent = this.s.n;
+        btn.setAttribute('aria-label', this.s.n + '. ' + this.s.name);
+        gm.OverlayView.preventMapHitsAndGesturesFrom(btn);
+        btn.addEventListener('click', function () {
+          open(self.s.n);
         });
-      } else {
-        map.fitBounds(bounds, {
-          padding: [40, 40],
-          animate: !still
+        this.btn = btn;
+        this.getPanes().overlayMouseTarget.appendChild(btn);
+      };
+      Pin.prototype.draw = function () {
+        var p = this.getProjection().fromLatLngToDivPixel(this.pos);
+        if (p && this.btn) {
+          this.btn.style.left = p.x + 'px';
+          this.btn.style.top = p.y + 'px';
+        }
+      };
+      Pin.prototype.onRemove = function () {
+        if (this.btn) {
+          this.btn.remove();
+        }
+      };
+      function open(n) {
+        var pin = pins[n];
+        $(el).find('.lb-pin').removeClass('is-active');
+        $(pin.btn).addClass('is-active');
+        info.setOptions({
+          content: '<div class="lb-popup">' + popupHtml(pin.s) + '</div>',
+          position: pin.pos,
+          pixelOffset: new gm.Size(0, -18)
+        });
+        info.open({
+          map: map
         });
       }
-      $all.prop('hidden', true);
+      info.addListener('closeclick', function () {
+        $(el).find('.lb-pin').removeClass('is-active');
+      });
+      $.each(sites, function (i, s) {
+        pins[s.n] = new Pin(s);
+        bounds.extend(pins[s.n].pos);
+      });
+      function quietly(fn) {
+        busy = true;
+        fn();
+        gm.event.addListenerOnce(map, 'idle', function () {
+          busy = false;
+        });
+      }
+      map.addListener('dragstart', function () {
+        $all.prop('hidden', false);
+      });
+      map.addListener('zoom_changed', function () {
+        if (!busy) {
+          $all.prop('hidden', false);
+        }
+      });
+      return {
+        showAll: function showAll() {
+          info.close();
+          $(el).find('.lb-pin').removeClass('is-active');
+          quietly(function () {
+            if (sites.length === 1) {
+              map.setCenter(bounds.getCenter());
+              map.setZoom(14);
+            } else {
+              map.fitBounds(bounds, 40);
+            }
+          });
+          $all.prop('hidden', true);
+        },
+        showSite: function showSite(n) {
+          if (!pins[n]) {
+            return false;
+          }
+          quietly(function () {
+            map.setZoom(15);
+            map.panTo(pins[n].pos);
+          });
+          open(n);
+          $all.prop('hidden', false);
+          return true;
+        },
+        resize: function resize() {}
+      };
     }
-    function showSite(n) {
-      var m = markers[n];
-      if (!m) {
-        showAll();
+
+    // Leaflet + OpenStreetMap (no key).
+    function leafletEngine() {
+      var markers = {};
+      var bounds = [];
+      var map = L.map(el, {
+        scrollWheelZoom: false,
+        zoomSnap: 0.5
+      });
+      // OpenStreetMap's own tiles: free, no key (credit line required). Greyed in CSS (.lb-map).
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+      $(el).addClass('is-osm');
+      $.each(sites, function (i, s) {
+        var m = L.marker([s.lat, s.lng], {
+          title: s.n + '. ' + s.name,
+          alt: s.n + '. ' + s.name,
+          riseOnHover: true,
+          icon: L.divIcon({
+            className: '',
+            html: '<span class="lb-pin">' + s.n + '</span>',
+            iconSize: [32, 32],
+            iconAnchor: [16, 16],
+            popupAnchor: [0, -14]
+          })
+        }).bindPopup(popupHtml(s)).addTo(map);
+        m.on('popupopen', function () {
+          $(m.getElement()).find('.lb-pin').addClass('is-active');
+        });
+        m.on('popupclose', function () {
+          $(m.getElement()).find('.lb-pin').removeClass('is-active');
+        });
+        markers[s.n] = m;
+        bounds.push([s.lat, s.lng]);
+      });
+      map.on('zoomend moveend', function () {
+        // "Show all sites" appears once the visitor has zoomed in past the full view
+        if (map.getZoom() > map.getBoundsZoom(L.latLngBounds(bounds), false, L.point(80, 80))) {
+          $all.prop('hidden', false);
+        }
+      });
+      return {
+        showAll: function showAll() {
+          map.closePopup();
+          if (bounds.length === 1) {
+            map.setView(bounds[0], 14, {
+              animate: !still
+            });
+          } else {
+            map.fitBounds(bounds, {
+              padding: [40, 40],
+              animate: !still
+            });
+          }
+          $all.prop('hidden', true);
+        },
+        showSite: function showSite(n) {
+          var m = markers[n];
+          if (!m) {
+            return false;
+          }
+          map.setView(m.getLatLng(), 15, {
+            animate: !still
+          });
+          m.openPopup();
+          $all.prop('hidden', false);
+          return true;
+        },
+        resize: function resize() {
+          map.invalidateSize();
+        }
+      };
+    }
+    function start(make) {
+      if (engine) {
         return;
       }
-      map.setView(m.getLatLng(), 15, {
-        animate: !still
-      });
-      m.openPopup();
-      $all.prop('hidden', false);
+      engine = make();
+      engine.showAll();
     }
-    showAll();
-    map.on('zoomend moveend', function () {
-      // "Show all sites" appears once the visitor has zoomed or panned away from the full view
-      if (map.getZoom() > map.getBoundsZoom(L.latLngBounds(bounds), false, L.point(80, 80))) {
-        $all.prop('hidden', false);
+    function startGoogle() {
+      google.maps.importLibrary('maps').then(function () {
+        start(googleEngine);
+      });
+    }
+    if (el.getAttribute('data-provider') === 'google') {
+      if (window.bellaworksGoogleMapsLoaded) {
+        startGoogle();
+      } else {
+        document.addEventListener('bw:google-maps', startGoogle);
+      }
+    } else if (typeof L !== 'undefined') {
+      start(leafletEngine);
+    } else {
+      return;
+    }
+    $all.on('click', function () {
+      if (engine) {
+        engine.showAll();
       }
     });
-    $all.on('click', showAll);
     $(document).on('click', 'a[href="#map"]', function () {
       var n = $(this).data('site');
       // let the page jump to the map first, then move the map
       setTimeout(function () {
-        map.invalidateSize();
-        if (n) {
-          showSite(n);
-        } else {
-          showAll();
+        if (!engine) {
+          return;
+        }
+        engine.resize();
+        if (!(n && engine.showSite(n))) {
+          engine.showAll();
         }
         // phones: the map sits under the text, so bring the map itself into view
         var box = el.parentNode.getBoundingClientRect();

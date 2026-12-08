@@ -169,3 +169,18 @@ $sand: #E4DCCB;
 	&__row { margin: 0; }
 	&__label { @include eyebrow; font-size: 11px; margin-right: 6px; }
 }
+
+// Google Maps version (key set in Global Options → Maps): same numbered pins, as buttons
+.lb-pin--google {
+	position: absolute;
+	padding: 0;
+	transform: translate(-50%, -50%);
+	cursor: pointer;
+	&:hover, &.is-active { transform: translate(-50%, -50%) scale(1.15); }
+	&:focus-visible { outline: 2px solid $gold-bright; outline-offset: 2px; }
+}
+.lb-map .gm-style {
+	font-family: $font_body;
+	.gm-style-iw { font-family: $font_body; }
+	.lb-popup { padding: 2px 4px 4px; font-size: 14px; line-height: 1.5; color: $muted; p { margin: 0; } }
+}

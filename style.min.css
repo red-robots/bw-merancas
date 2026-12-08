@@ -361,6 +361,13 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-popup__name{margin:0 0 4px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600;color:#24212a}
 .lb-popup__row{margin:0}
 .lb-popup__label{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12;font-size:11px;margin-right:6px}
+.lb-pin--google{position:absolute;padding:0;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);cursor:pointer}
+.lb-pin--google:hover,.lb-pin--google.is-active{-webkit-transform:translate(-50%,-50%) scale(1.15);transform:translate(-50%,-50%) scale(1.15)}
+.lb-pin--google:focus-visible{outline:2px solid #e0a526;outline-offset:2px}
+.lb-map .gm-style{font-family:"Source Sans 3",Arial,sans-serif}
+.lb-map .gm-style .gm-style-iw{font-family:"Source Sans 3",Arial,sans-serif}
+.lb-map .gm-style .lb-popup{padding:2px 4px 4px;font-size:14px;line-height:1.5;color:#4a4550}
+.lb-map .gm-style .lb-popup p{margin:0}
 .contact-info{padding:44px 0;background:#f8f3ea}
 .contact-info__list{display:grid;gap:28px 40px;margin:0;padding:0;list-style:none}
 .contact-info__item{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;gap:18px}

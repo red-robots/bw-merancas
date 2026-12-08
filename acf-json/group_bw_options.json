@@ -304,6 +304,43 @@
                     "parent_repeater": "field_bw_opt_social"
                 }
             ]
+        },
+        {
+            "key": "field_bw_opt_tab_maps",
+            "label": "Maps",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bw_opt_google_maps_api_key",
+            "label": "Google Maps API key",
+            "name": "google_maps_api_key",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Used by the Land Bank Map (Equitable Housing). Create it in Google Cloud Console with the Maps JavaScript API turned on, and restrict it to this site's address (HTTP referrers) so no one else can use it. Leave empty to show the free OpenStreetMap map instead.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "AIza…",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -324,5 +361,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796663328
+    "modified": 1796745168
 }

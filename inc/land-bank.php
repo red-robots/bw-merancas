@@ -230,8 +230,13 @@ function bellaworks_land_bank_sites() {
 }
 
 /**
- * Leaflet (open-source map library) only on pages with a Land Bank Map section.
+ * Map library, only on pages with a Land Bank Map section: Google Maps when a key is set in
+ * Global Options → Maps, otherwise Leaflet with OpenStreetMap (free, no key).
  */
+function bellaworks_google_maps_key() {
+	return trim( (string) bellaworks_option( 'google_maps_api_key', '' ) );
+}
+
 function bellaworks_land_bank_map_assets() {
 	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
 		return;
@@ -239,14 +244,23 @@ function bellaworks_land_bank_map_assets() {
 	$sections = get_field( 'flexible_content', get_queried_object_id() );
 	$has_map  = false;
 	foreach ( (array) $sections as $s ) {
-		if ( empty( $s['acf_fc_layout'] ) || ! empty( $s['disable_section'] ) ) {
-			continue;
-		}
-		if ( 'land_bank_map' === $s['acf_fc_layout'] ) {
+		if ( isset( $s['acf_fc_layout'] ) && 'land_bank_map' === $s['acf_fc_layout'] && empty( $s['disable_section'] ) ) {
 			$has_map = true;
 		}
 	}
 	if ( ! $has_map ) {
+		return;
+	}
+	$key = bellaworks_google_maps_key();
+	if ( $key ) {
+		// custom.js waits for the 'bw:google-maps' event, so the load order doesn't matter.
+		wp_register_script( 'google-maps', add_query_arg( array(
+			'key'      => rawurlencode( $key ),
+			'loading'  => 'async',
+			'callback' => 'bellaworksGoogleMapsReady',
+		), 'https://maps.googleapis.com/maps/api/js' ), array(), null, array( 'strategy' => 'async', 'in_footer' => true ) );
+		wp_add_inline_script( 'google-maps', 'window.bellaworksGoogleMapsReady=function(){window.bellaworksGoogleMapsLoaded=true;document.dispatchEvent(new Event("bw:google-maps"));};', 'before' );
+		wp_enqueue_script( 'google-maps' );
 		return;
 	}
 	wp_enqueue_style( 'leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', array(), '1.9.4' );
