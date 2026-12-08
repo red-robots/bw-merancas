@@ -19,7 +19,9 @@
 		margin: 0 auto;
 	}
 	&__title { color: $white; font-weight: 600; font-size: clamp(38px, 4vw, 54px); line-height: 1.15; }
+	&__eyebrow { @include eyebrow; font-size: 13px; color: #F2C95C; }
 	&__text { max-width: 40em; font-size: 18px; line-height: 1.7; color: $lavender; }
+	&__button { margin-top: 10px; }
 }
 .dot-pattern--light {
 	background-image: radial-gradient(circle, $white 1.4px, transparent 1.8px);

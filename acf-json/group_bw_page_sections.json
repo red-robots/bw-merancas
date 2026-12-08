@@ -26,6 +26,27 @@
                     "max": "",
                     "sub_fields": [
                         {
+                            "key": "field_bw_page_header_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional small gold line above the title.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_page_header",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
                             "key": "field_bw_page_header_title",
                             "label": "Title",
                             "name": "title",
@@ -66,6 +87,23 @@
                             "default_value": "",
                             "maxlength": "",
                             "parent_layout": "layout_bw_page_header"
+                        },
+                        {
+                            "key": "field_bw_page_header_button",
+                            "label": "Button",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Optional. Link to #map to jump to the Land Bank Map section.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_page_header",
+                            "return_format": "array"
                         },
                         {
                             "key": "field_bw_page_header_disable",
@@ -1660,6 +1698,207 @@
                             "ui_off_text": ""
                         }
                     ]
+                },
+                "layout_bw_land_bank_sites": {
+                    "key": "layout_bw_land_bank_sites",
+                    "name": "land_bank_sites",
+                    "label": "Land Bank Sites",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_land_bank_sites_message",
+                            "label": "Sites",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_sites",
+                            "message": "Shows a card for every published site under Land Bank in the admin menu, in their Order. Each card's \"View on map\" zooms the Land Bank Map section to that site.",
+                            "new_lines": "",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_bw_land_bank_sites_link_text",
+                            "label": "Card link text",
+                            "name": "link_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_sites",
+                            "placeholder": "View on map",
+                            "default_value": "View on map",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_bw_land_bank_sites_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_sites",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
+                },
+                "layout_bw_land_bank_map": {
+                    "key": "layout_bw_land_bank_map",
+                    "name": "land_bank_map",
+                    "label": "Land Bank Map",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_land_bank_map_message",
+                            "label": "Map",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "message": "The map shows a numbered pin for every published site under Land Bank. Links to #map on this page jump here.",
+                            "new_lines": "",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_bw_land_bank_map_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_bw_land_bank_map_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 0
+                        },
+                        {
+                            "key": "field_bw_land_bank_map_small_text",
+                            "label": "Small text",
+                            "name": "small_text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Optional line above the button.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "rows": 2,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_bw_land_bank_map_button",
+                            "label": "Button",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_bw_land_bank_map_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_land_bank_map",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
                 }
             },
             "min": "",
@@ -1685,5 +1924,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796664415
+    "modified": 1796742625
 }

@@ -22,6 +22,19 @@ function bellaworks_post_types() {
 			'public'        => false,
 			'menu_position' => 21,
 		),
+		// Land bank sites: cards + numbered pins on the Equitable Housing page. The map pin is
+		// looked up from the PIDs (or address) when a site is saved (inc/land-bank.php).
+		// Drag to reorder (Order field); the order is the number on the card and the pin.
+		array(
+			'post_type'     => 'land_bank_site',
+			'menu_name'     => 'Land Bank',
+			'plural'        => 'Land Bank Sites',
+			'single'        => 'Land Bank Site',
+			'menu_icon'     => 'dashicons-location-alt',
+			'supports'      => array( 'title', 'page-attributes' ),
+			'public'        => false,
+			'menu_position' => 22,
+		),
 		// Example — uncomment and edit:
 		// array(
 		// 	'post_type'   => 'team',

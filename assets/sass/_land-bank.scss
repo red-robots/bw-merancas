@@ -1,0 +1,171 @@
+// ------------------------------------------------------------------
+// Land Bank Sites + Land Bank Map (Equitable Housing)
+// parts-flexible/land_bank_sites.php, land_bank_map.php, custom.js
+// ------------------------------------------------------------------
+
+$sand: #E4DCCB;
+
+// Numbered circle: on the cards and as the map pins
+@mixin lb-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: $brand;
+	color: $white;
+	font-family: $font_body;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.lb-sites-section { padding: 56px 0 72px; @include tab { padding: 96px 0 112px; } }
+
+.lb-sites {
+	display: grid;
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@include mid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	@include desk { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.lb-card {
+	display: flex;
+	flex-direction: column;
+	background: $white;
+	border: 1px solid $sand;
+	border-radius: 16px;
+	overflow: hidden;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+	&:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba($ink, 0.10); }
+	@media (prefers-reduced-motion: reduce) { &:hover { transform: none; } }
+
+	&__photo {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background: #E9E3F1;
+		img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	}
+	&__placeholder {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-family: $font_display;
+		font-size: 64px;
+		font-weight: 600;
+		color: $ring;
+	}
+	&__body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 26px; }
+	&__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+	&__title { margin: 0; font-family: $font_display; font-weight: 600; font-size: 24px; line-height: 1.2; color: $ink; }
+	&__facts {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin: 0;
+		padding-top: 14px;
+		border-top: 1px solid $line;
+		div { display: flex; flex-direction: column; gap: 4px; }
+		dt { @include eyebrow; }
+		dd { margin: 0; font-size: 15px; line-height: 1.5; color: $muted; }
+	}
+	&__link {
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: $brand;
+		font-size: 15px;
+		font-weight: 600;
+		text-decoration: none;
+		&:hover, &:focus-visible { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; }
+	}
+	&__arrow { transition: transform 0.25s ease; }
+	&:hover &__arrow { transform: translateX(4px); }
+}
+.lb-num { @include lb-num; }
+
+// Map section
+.lb-map-section { padding: 64px 0; @include tab { padding: 112px 0; } }
+.lb-map-wrap {
+	display: grid;
+	gap: 40px;
+	@include mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: stretch; }
+}
+.lb-map-text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 28px;
+	&__main { display: flex; flex-direction: column; gap: 16px; }
+	&__title { margin: 0; font-family: $font_display; font-weight: 500; font-size: clamp(32px, 3vw, 40px); line-height: 1.15; color: $cream; }
+	&__body {
+		font-size: 17px;
+		line-height: 1.75;
+		color: $lavender;
+		p { margin: 0; }
+		p + p { margin-top: 1em; }
+		a { color: $white; font-weight: 600; text-decoration: none; &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 3px; } }
+	}
+	&__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+	&__small { margin: 0; font-size: 16px; line-height: 1.65; color: $lavender; }
+}
+
+.lb-map {
+	position: relative;
+	min-height: 420px;
+	border-radius: 16px;
+	overflow: hidden;
+	background: #E9E3F1;
+	@include tab { min-height: 520px; }
+	&__canvas { position: absolute; inset: 0; z-index: 1; font-family: $font_body; }
+	&__all {
+		position: absolute;
+		z-index: 2;
+		top: 12px;
+		right: 12px;
+		padding: 10px 18px;
+		border: 0;
+		border-radius: 999px;
+		background: $white;
+		color: $brand;
+		font: 600 14px/1 $font_body;
+		box-shadow: 0 4px 14px rgba($ink, 0.18);
+		cursor: pointer;
+		&:hover, &:focus-visible { background: $lavender-hov; }
+		&:focus-visible { outline: 2px solid $white; outline-offset: 2px; }
+	}
+	&__noscript { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: $brand; font-weight: 600; }
+
+	// Leaflet pieces
+	.leaflet-container { background: #E9E3F1; font-family: $font_body; }
+	.leaflet-tile-pane { filter: grayscale(1) contrast(0.9) brightness(1.06); } // calm, grey street map so the purple pins stand out
+	.leaflet-control-attribution { font-size: 11px; }
+	.leaflet-bar a { color: $brand; }
+	.leaflet-popup-content-wrapper { border-radius: 12px; }
+	.leaflet-popup-content { margin: 14px 18px; font-size: 14px; line-height: 1.5; color: $muted; }
+	.leaflet-container a.leaflet-popup-close-button { color: $muted; }
+}
+.lb-pin {
+	@include lb-num;
+	border: 2px solid $white;
+	box-shadow: 0 4px 12px rgba($brand, 0.35);
+	transition: transform 0.2s ease, background 0.2s ease;
+	&.is-active, &:hover { background: $gold-bright; color: $ink; transform: scale(1.15); }
+}
+.leaflet-marker-icon:focus-visible .lb-pin { outline: 2px solid $gold-bright; outline-offset: 2px; }
+.lb-popup {
+	&__name { margin: 0 0 4px; font-family: $font_display; font-size: 18px; font-weight: 600; color: $ink; }
+	&__row { margin: 0; }
+	&__label { @include eyebrow; font-size: 11px; margin-right: 6px; }
+}

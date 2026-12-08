@@ -147,4 +147,112 @@ jQuery(document).ready(function ($) {
     }
     render();
   });
+
+  /* ---------- Land bank map (parts-flexible/land_bank_map.php) ----------
+     A numbered pin per site (data-sites), fitted to show them all. A card's
+     "View on map" (.js-lb-show, data-site="3") jumps here zoomed in on that site;
+     any other link to #map, or "Show all sites", goes back to the full view. */
+  $('.js-lb-map').each(function () {
+    if (typeof L === 'undefined') {
+      return;
+    }
+    var el = this;
+    var sites = $(el).data('sites') || [];
+    var $all = $(el).siblings('.js-lb-all');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var markers = {};
+    var bounds = [];
+    if (!sites.length) {
+      return;
+    }
+    var map = L.map(el, {
+      scrollWheelZoom: false,
+      zoomSnap: 0.5
+    });
+    // OpenStreetMap's own tiles: free, no key (credit line required). Greyed in CSS (.lb-map).
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    function esc(s) {
+      return $('<div>').text(s == null ? '' : String(s)).html();
+    }
+    $.each(sites, function (i, s) {
+      var popup = '<p class="lb-popup__name">' + esc(s.name) + '</p>' + (s.acres ? '<p class="lb-popup__row"><span class="lb-popup__label">Acres</span>' + esc(s.acres) + '</p>' : '') + (s.pids ? '<p class="lb-popup__row"><span class="lb-popup__label">' + esc(s.pidLabel) + '</span>' + esc(s.pids) + '</p>' : '');
+      var m = L.marker([s.lat, s.lng], {
+        title: s.n + '. ' + s.name,
+        alt: s.n + '. ' + s.name,
+        riseOnHover: true,
+        icon: L.divIcon({
+          className: '',
+          html: '<span class="lb-pin">' + s.n + '</span>',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -14]
+        })
+      }).bindPopup(popup).addTo(map);
+      m.on('popupopen', function () {
+        $(m.getElement()).find('.lb-pin').addClass('is-active');
+      });
+      m.on('popupclose', function () {
+        $(m.getElement()).find('.lb-pin').removeClass('is-active');
+      });
+      markers[s.n] = m;
+      bounds.push([s.lat, s.lng]);
+    });
+    function showAll() {
+      map.closePopup();
+      if (bounds.length === 1) {
+        map.setView(bounds[0], 14, {
+          animate: !still
+        });
+      } else {
+        map.fitBounds(bounds, {
+          padding: [40, 40],
+          animate: !still
+        });
+      }
+      $all.prop('hidden', true);
+    }
+    function showSite(n) {
+      var m = markers[n];
+      if (!m) {
+        showAll();
+        return;
+      }
+      map.setView(m.getLatLng(), 15, {
+        animate: !still
+      });
+      m.openPopup();
+      $all.prop('hidden', false);
+    }
+    showAll();
+    map.on('zoomend moveend', function () {
+      // "Show all sites" appears once the visitor has zoomed or panned away from the full view
+      if (map.getZoom() > map.getBoundsZoom(L.latLngBounds(bounds), false, L.point(80, 80))) {
+        $all.prop('hidden', false);
+      }
+    });
+    $all.on('click', showAll);
+    $(document).on('click', 'a[href="#map"]', function () {
+      var n = $(this).data('site');
+      // let the page jump to the map first, then move the map
+      setTimeout(function () {
+        map.invalidateSize();
+        if (n) {
+          showSite(n);
+        } else {
+          showAll();
+        }
+        // phones: the map sits under the text, so bring the map itself into view
+        var box = el.parentNode.getBoundingClientRect();
+        if (box.bottom > window.innerHeight) {
+          el.parentNode.scrollIntoView({
+            block: 'center',
+            behavior: still ? 'auto' : 'smooth'
+          });
+        }
+      }, 50);
+    });
+  });
 });
