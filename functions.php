@@ -59,6 +59,7 @@ require get_template_directory() . '/inc/theme.php';
  * Land bank sites: map pin lookup, admin columns, Equitable Housing data.
  */
 require get_template_directory() . '/inc/land-bank.php';
+require get_template_directory() . '/inc/contact.php';
 
 /**
  * Block & disable all new user registrations & comments completely. Always keep.

@@ -230,7 +230,8 @@ function bellaworks_land_bank_sites() {
 }
 
 /**
- * Leaflet (open-source map library) only on pages with a Land Bank Map section.
+ * Leaflet (open-source map library) only on pages with a map: a Land Bank Map section,
+ * or a Contact Form + Map section with its map on.
  */
 function bellaworks_land_bank_map_assets() {
 	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
@@ -239,7 +240,10 @@ function bellaworks_land_bank_map_assets() {
 	$sections = get_field( 'flexible_content', get_queried_object_id() );
 	$has_map  = false;
 	foreach ( (array) $sections as $s ) {
-		if ( isset( $s['acf_fc_layout'] ) && 'land_bank_map' === $s['acf_fc_layout'] && empty( $s['disable_section'] ) ) {
+		if ( empty( $s['acf_fc_layout'] ) || ! empty( $s['disable_section'] ) ) {
+			continue;
+		}
+		if ( 'land_bank_map' === $s['acf_fc_layout'] || ( 'contact_form' === $s['acf_fc_layout'] && ! empty( $s['show_map'] ) ) ) {
 			$has_map = true;
 		}
 	}

@@ -1920,6 +1920,182 @@
                             "ui_off_text": ""
                         }
                     ]
+                },
+                "layout_bw_contact_info": {
+                    "key": "layout_bw_contact_info",
+                    "name": "contact_info",
+                    "label": "Contact Info Strip",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_contact_info_message",
+                            "label": "Contact info",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_info",
+                            "message": "Shows the address, phone and email from Global Options → Contact, and the Questions link from Global Options → Footer (the same details as the footer).",
+                            "new_lines": "",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_bw_contact_info_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_info",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
+                },
+                "layout_bw_contact_form": {
+                    "key": "layout_bw_contact_form",
+                    "name": "contact_form",
+                    "label": "Contact Form + Map",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_contact_form_title",
+                            "label": "Form title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "placeholder": "",
+                            "default_value": "Send us a message",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_bw_contact_form_form",
+                            "label": "Form",
+                            "name": "gravityForm",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Pick a form made under Forms in the admin menu.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "choices": {},
+                            "default_value": false,
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 1,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_bw_contact_form_show_map",
+                            "label": "Show map",
+                            "name": "show_map",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "A map with a pin at the office, next to the form.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
+                            "key": "field_bw_contact_form_map_address",
+                            "label": "Map address (optional)",
+                            "name": "map_address",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Leave empty to use the address in Global Options → Contact.",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_bw_contact_form_show_map",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_bw_contact_form_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_contact_form",
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
                 }
             },
             "min": "",
@@ -1945,5 +2121,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796743295
+    "modified": 1796743537
 }

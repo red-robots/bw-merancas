@@ -205,4 +205,36 @@ jQuery(document).ready(function ($) {
 		});
 	});
 
+
+	/* ---------- Office map (parts-flexible/contact_form.php) ----------
+	   One pin at the office (data-lat / data-lng), with a popup and a directions link. */
+	$('.js-office-map').each(function () {
+		if (typeof L === 'undefined') { return; }
+		var $el = $(this);
+		var at = [parseFloat($el.data('lat')), parseFloat($el.data('lng'))];
+		var map = L.map(this, { scrollWheelZoom: false }).setView(at, 15);
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+		}).addTo(map);
+		var text = function (s) { return $('<div>').text(s == null ? '' : String(s)).html(); };
+		var popup = '<p class="lb-popup__name">' + text($el.data('name')) + '</p>' +
+			'<p class="lb-popup__row">' + text($el.data('address')).replace(/\n/g, '<br>') + '</p>' +
+			'<p class="lb-popup__row"><a href="' + text($el.data('directions')) + '" target="_blank" rel="noopener">Get directions<span class="sr"> (opens in a new tab)</span></a></p>';
+		L.marker(at, {
+			title: $el.data('name'),
+			alt: $el.data('name'),
+			icon: L.divIcon({ className: '', html: '<span class="lb-pin lb-pin--office"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20] })
+		}).bindPopup(popup).addTo(map);
+		// the map box grows to match the form's height after load: keep the pin centered
+		var moved = false;
+		map.on('dragstart zoomstart', function () { moved = true; });
+		if (window.ResizeObserver) {
+			new ResizeObserver(function () {
+				map.invalidateSize();
+				if (!moved) { map.setView(at, 15, { animate: false }); }
+			}).observe(this);
+		}
+	});
+
 });

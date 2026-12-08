@@ -1,42 +1,62 @@
 // ------------------------------------------------------------------
 // Gravity Forms (plugin CSS is disabled in inc/theme.php).
-// Styled against the stable gform_* / gfield_* classes.
+// Styled against the stable gform_* / gfield_* classes, to the Contact page design.
 // ------------------------------------------------------------------
 
+$field-line: #D9D0E6;
+
 .gform_wrapper {
-	.gform_fields { display: grid; gap: 24px; @include tab { grid-template-columns: repeat(12, 1fr); } }
+	.gform_heading { margin-bottom: 22px; }
+	.gform_required_legend { margin: 0; font-size: 14px; color: #6A6470; .gfield_required { margin-left: 0; } }
+	.gform_fields { display: grid; gap: 22px 18px; @include tab { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 	.gfield { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
 	@include tab {
 		.gfield--width-half { grid-column: span 6; }
 		.gfield--width-third { grid-column: span 4; }
 	}
 	.gform_validation_container, .gfield--type-honeypot { display: none !important; position: absolute !important; left: -9000px; }
-	.gfield_required { margin-left: 4px; color: $error; font-size: 13px; }
-	.gfield_label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: $brand-dark; }
+	.gfield_required { margin-left: 4px; color: $rust; font-size: inherit; font-weight: 600; }
+	.gfield_label, legend.gfield_label { display: block; margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; color: $ink; }
 	.gfield_description { margin-top: 6px; font-size: 14px; color: $muted; }
 
 	input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], select, textarea {
 		display: block;
+		box-sizing: border-box;
 		width: 100%;
-		padding: 12px 14px;
-		border: 1px solid $gray-mid;
-		border-radius: 4px;
+		padding: 13px 16px;
+		border: 1.5px solid $field-line;
+		border-radius: 10px;
 		background: $white;
-		color: $text;
+		color: $ink;
 		font-family: $font_body;
-		font-size: 17px;          // 16px+ stops iOS zooming into fields
-		&:focus { outline: none; border-color: $brand; box-shadow: 0 0 0 3px rgba($brand, 0.2); }
+		font-size: 16px;          // 16px+ stops iOS zooming into fields
+		line-height: 1.4;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		&:focus { outline: none; border-color: $brand; box-shadow: 0 0 0 3px rgba($brand, 0.15); }
 	}
-	textarea { min-height: 140px; resize: vertical; }
+	textarea { height: 144px; min-height: 96px; resize: vertical; } // about 5 lines, like the design
 
 	.gfield_radio, .gfield_checkbox {
 		.gchoice { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 	}
 
-	.gform_footer { margin-top: 32px; }
+	.gform_footer { margin-top: 28px; padding: 0; }
 	.gform_button {
-		@extend .btn;
-		@extend .btn--primary;
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 30px;
+		border: 1.5px solid $brand;
+		border-radius: 999px;
+		background: $brand;
+		color: $white;
+		font-family: $font_body;
+		font-size: 15px;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background 0.2s ease, border-color 0.2s ease;
+		&:hover, &:focus-visible { background: $brand-dark; border-color: $brand-dark; }
+		&:focus-visible { outline: 2px solid $brand; outline-offset: 3px; }
 	}
 	.gform_ajax_spinner { margin-left: 12px; width: 20px; }
 
@@ -44,13 +64,15 @@
 	.gform_validation_errors, .validation_error {
 		margin-bottom: 24px;
 		padding: 12px 16px;
-		border: 1px solid $error;
+		border: 1.5px solid $error;
+		border-radius: 10px;
+		background: $white;
 		color: $error;
 		font-size: 15px;
-		h2 { font-family: $font_body; font-size: 15px; font-weight: 600; color: inherit; }
+		h2 { margin: 0; font-family: $font_body; font-size: 15px; font-weight: 600; color: inherit; }
 	}
 	.gfield_error input, .gfield_error textarea, .gfield_error select { border-color: $error; }
 	.validation_message { margin-top: 6px; font-size: 14px; color: $error; }
 }
 
-.gform_confirmation_message { margin-top: 32px; padding: 24px; background: $gray; font-size: 18px; color: $brand-dark; }
+.gform_confirmation_message { padding: 24px; border-radius: 10px; background: $white; font-size: 18px; line-height: 1.6; color: $brand-dark; }
