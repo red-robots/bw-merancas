@@ -73,6 +73,7 @@ $grantee-cols: minmax(0, 1fr) 260px 260px;
 		input, select {
 			-webkit-appearance: none;
 			appearance: none;
+			box-sizing: border-box; // normalize makes search inputs content-box
 			width: 100%;
 			padding: 13px 46px 13px 18px;
 			border: 1.5px solid $sand;
