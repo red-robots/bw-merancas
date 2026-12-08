@@ -20,7 +20,15 @@
 	}
 	&__title { color: $white; font-weight: 600; font-size: clamp(38px, 4vw, 54px); line-height: 1.15; }
 	&__eyebrow { @include eyebrow; font-size: 13px; color: #F2C95C; }
-	&__text { max-width: 40em; font-size: 18px; line-height: 1.7; color: $lavender; }
+	&__text {
+		max-width: 40em;
+		font-size: 18px;
+		line-height: 1.7;
+		color: $lavender;
+		p { margin: 0; }
+		p + p { margin-top: 0.8em; }
+		a { color: $white; font-weight: 600; text-decoration: none; &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 3px; } }
+	}
 	&__button { margin-top: 10px; }
 }
 .dot-pattern--light {

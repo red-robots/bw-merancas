@@ -15,7 +15,7 @@
 			<?php endif; ?>
 			<<?php echo $tag; ?> class="page-band__title"><?php echo esc_html( $title ); ?></<?php echo $tag; ?>>
 			<?php if ( $text ) : ?>
-				<p class="page-band__text"><?php echo nl2br( esc_html( $text ) ); ?></p>
+				<div class="page-band__text"><?php echo wp_kses_post( $text ); ?></div>
 			<?php endif; ?>
 			<?php if ( $button ) : ?>
 				<div class="page-band__button"><?php bellaworks_link_button( $button, 'light' ); ?></div>

@@ -72,8 +72,8 @@
                             "label": "Text",
                             "name": "text",
                             "aria-label": "",
-                            "type": "textarea",
-                            "instructions": "Optional line under the title.",
+                            "type": "wysiwyg",
+                            "instructions": "Optional line under the title. Links are OK.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -81,12 +81,12 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "rows": 2,
-                            "new_lines": "",
-                            "placeholder": "",
                             "default_value": "",
-                            "maxlength": "",
-                            "parent_layout": "layout_bw_page_header"
+                            "parent_layout": "layout_bw_page_header",
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 0
                         },
                         {
                             "key": "field_bw_page_header_button",
@@ -1358,6 +1358,27 @@
                             "parent_layout": "layout_bw_accordion"
                         },
                         {
+                            "key": "field_bw_accordion_open_first",
+                            "label": "Open the first question",
+                            "name": "open_first",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_bw_accordion",
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
                             "key": "field_bw_accordion_background",
                             "label": "Background",
                             "name": "background",
@@ -1924,5 +1945,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796742625
+    "modified": 1796743295
 }
