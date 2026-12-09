@@ -32,6 +32,27 @@ jQuery(document).ready(function ($) {
     $('.js-accordion-toggle[aria-controls="' + window.location.hash.slice(1).replace(/[^\w-]/g, '') + '"]').trigger('click');
   }
 
+  /* ---------- Scroll reveal ----------
+     <section class="js-reveal"> … <div class="reveal" style="--reveal-i: 2">
+     When the section's top is in view it gets .is-revealed and its .reveal items
+     slide/fade in, staggered by --reveal-i (CSS in _components.scss). <html>.has-reveal
+     is set in the head (inc/scripts.php) only when motion is OK. */
+  if ($('html').hasClass('has-reveal')) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -15% 0px'
+    }); // a margin, not a threshold: tall sections on phones still trigger
+    $('.js-reveal').each(function () {
+      revealObserver.observe(this);
+    });
+  }
+
   /* ---------- Fade slider (testimonials) ----------
      .js-slider > .js-slide, with optional .js-slider-prev / -next arrows and
      .js-slider-dash indicators. Auto-advances; pauses on hover and focus. */

@@ -934,6 +934,855 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_bw_values_tiles": {
+                    "key": "layout_bw_values_tiles",
+                    "name": "values_tiles",
+                    "label": "Values + Tiles",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_values_tiles_title",
+                            "label": "Left title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream",
+                                "dark": "Purple"
+                            },
+                            "default_value": "gray",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_statements",
+                            "label": "Statements",
+                            "name": "statements",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 0,
+                            "max": 6,
+                            "collapsed": "field_bw_values_tiles_statement_label",
+                            "button_label": "Add Statement",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_values_tiles_statement_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Small gold caps, e.g. Our Mission.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_values_tiles_statements"
+                                },
+                                {
+                                    "key": "field_bw_values_tiles_statement_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "wysiwyg",
+                                    "instructions": "Shown in the large serif. For a list like the values, put each on its own line and bold the word before the colon.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 0,
+                                    "default_value": "",
+                                    "parent_repeater": "field_bw_values_tiles_statements"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_tiles_title",
+                            "label": "Right title",
+                            "name": "tiles_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_tiles_intro",
+                            "label": "Right intro",
+                            "name": "tiles_intro",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 2,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_tiles",
+                            "label": "Tiles",
+                            "name": "tiles",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Four tiles make a 2 × 2 square.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 0,
+                            "max": 4,
+                            "collapsed": "field_bw_values_tiles_tile_title",
+                            "button_label": "Add Tile",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_values_tiles_tile_image",
+                                    "label": "Photo",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "Square photo, at least 600 × 600px. Shown in black and white under the color.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "parent_repeater": "field_bw_values_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_values_tiles_tile_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_values_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_values_tiles_tile_color",
+                                    "label": "Color",
+                                    "name": "color",
+                                    "aria-label": "",
+                                    "type": "button_group",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "purple": "Purple",
+                                        "teal": "Teal",
+                                        "gold": "Gold",
+                                        "rust": "Rust"
+                                    },
+                                    "default_value": "purple",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "layout": "horizontal",
+                                    "parent_repeater": "field_bw_values_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_values_tiles_tile_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "65",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "rows": 2,
+                                    "new_lines": "",
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_bw_values_tiles_tiles"
+                                },
+                                {
+                                    "key": "field_bw_values_tiles_tile_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "Optional. The whole tile becomes the link.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "35",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_bw_values_tiles_tiles"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_values_tiles"
+                        },
+                        {
+                            "key": "field_bw_values_tiles_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_values_tiles"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bw_history": {
+                    "key": "layout_bw_history",
+                    "name": "history",
+                    "label": "History",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_history_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream",
+                                "dark": "Purple"
+                            },
+                            "default_value": "white",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_text",
+                            "label": "Intro",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_milestones",
+                            "label": "Milestones",
+                            "name": "milestones",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Shown beside the intro. Three fit best.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 0,
+                            "max": 4,
+                            "collapsed": "field_bw_history_milestone_year",
+                            "button_label": "Add Milestone",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_history_milestone_year",
+                                    "label": "Year",
+                                    "name": "year",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_history_milestones"
+                                },
+                                {
+                                    "key": "field_bw_history_milestone_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "75",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "rows": 2,
+                                    "new_lines": "",
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_bw_history_milestones"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_more_label",
+                            "label": "Open button text",
+                            "name": "more_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "Read our full history",
+                            "default_value": "Read our full history",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_story",
+                            "label": "Full story",
+                            "name": "story",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Hidden until the visitor opens it. Leave empty for no \"read more\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_bw_history_story_title",
+                            "button_label": "Add Part",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_history_story_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_history_story"
+                                },
+                                {
+                                    "key": "field_bw_history_story_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "aria-label": "",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 0,
+                                    "default_value": "",
+                                    "parent_repeater": "field_bw_history_story"
+                                },
+                                {
+                                    "key": "field_bw_history_story_dates",
+                                    "label": "Dates",
+                                    "name": "story_dates",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "Optional list of dates under the text.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "layout": "block",
+                                    "min": 0,
+                                    "max": 0,
+                                    "collapsed": "field_bw_history_story_date_year",
+                                    "button_label": "Add Date",
+                                    "rows_per_page": 20,
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_bw_history_story_date_year",
+                                            "label": "Year",
+                                            "name": "year",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "25",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "placeholder": "",
+                                            "default_value": "",
+                                            "maxlength": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "parent_repeater": "field_bw_history_story_dates"
+                                        },
+                                        {
+                                            "key": "field_bw_history_story_date_text",
+                                            "label": "Text",
+                                            "name": "text",
+                                            "aria-label": "",
+                                            "type": "textarea",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "75",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "rows": 2,
+                                            "new_lines": "",
+                                            "placeholder": "",
+                                            "default_value": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_bw_history_story_dates"
+                                        }
+                                    ],
+                                    "parent_repeater": "field_bw_history_story"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_history"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_bw_people": {
+                    "key": "layout_bw_people",
+                    "name": "people",
+                    "label": "People Lists",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_people_title",
+                            "label": "Title (optional)",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_people"
+                        },
+                        {
+                            "key": "field_bw_people_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream",
+                                "dark": "Purple"
+                            },
+                            "default_value": "dark",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_people"
+                        },
+                        {
+                            "key": "field_bw_people_groups",
+                            "label": "Lists",
+                            "name": "groups",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Lists sit side by side with a line between (e.g. Board of Directors, Staff).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 1,
+                            "max": 3,
+                            "collapsed": "field_bw_people_group_title",
+                            "button_label": "Add List",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_people_group_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "60",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_people_groups"
+                                },
+                                {
+                                    "key": "field_bw_people_group_columns",
+                                    "label": "Columns",
+                                    "name": "columns",
+                                    "aria-label": "",
+                                    "type": "button_group",
+                                    "instructions": "Two columns also makes the list twice as wide.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "1": "1",
+                                        "2": "2"
+                                    },
+                                    "default_value": "1",
+                                    "return_format": "value",
+                                    "allow_null": 0,
+                                    "layout": "horizontal",
+                                    "parent_repeater": "field_bw_people_groups"
+                                },
+                                {
+                                    "key": "field_bw_people_group_people",
+                                    "label": "People",
+                                    "name": "people",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "layout": "table",
+                                    "min": 0,
+                                    "max": 0,
+                                    "collapsed": "field_bw_people_person_name",
+                                    "button_label": "Add Person",
+                                    "rows_per_page": 20,
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_bw_people_person_name",
+                                            "label": "Name",
+                                            "name": "name",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "50",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "placeholder": "",
+                                            "default_value": "",
+                                            "maxlength": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "parent_repeater": "field_bw_people_group_people"
+                                        },
+                                        {
+                                            "key": "field_bw_people_person_role",
+                                            "label": "Role",
+                                            "name": "role",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "50",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "placeholder": "",
+                                            "default_value": "",
+                                            "maxlength": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "parent_repeater": "field_bw_people_group_people"
+                                        }
+                                    ],
+                                    "parent_repeater": "field_bw_people_groups"
+                                }
+                            ],
+                            "parent_layout": "layout_bw_people"
+                        },
+                        {
+                            "key": "field_bw_people_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_people"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_bw_text": {
                     "key": "layout_bw_text",
                     "name": "text",
@@ -2142,5 +2991,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796744939
+    "modified": 1796820320
 }

@@ -12,13 +12,13 @@
 	$shape    = ( 'circle' === $shape ) ? 'circle' : 'square';
 	$bg       = bellaworks_section_background();
 	if ( $title || $text ) { ?>
-	<section data-group="text_image" class="repeatable repeatable--text_image repeatable--text_image-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?>">
+	<section data-group="text_image" class="repeatable repeatable--text_image repeatable--text_image-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<?php if ( 'circle' === $shape ) : ?>
 			<div class="dot-pattern" aria-hidden="true"></div>
 		<?php endif; ?>
 		<div class="wrapper">
 			<div class="text-image text-image--image-<?php echo esc_attr( $position ); ?> text-image--<?php echo esc_attr( $shape ); ?><?php echo ( $image ) ? '' : ' text-image--no-image'; ?>">
-				<div class="text-image__text">
+				<div class="text-image__text reveal" style="--reveal-i: 1">
 					<?php if ( $title ) : ?>
 						<h2 class="section-title text-image__title"><?php echo esc_html( $title ); ?></h2>
 					<?php endif; ?>
@@ -33,7 +33,7 @@
 					<?php endif; ?>
 				</div>
 				<?php if ( $image ) : ?>
-					<div class="text-image__photo"><?php bellaworks_image( $image, 'bellaworks-square' ); ?></div>
+					<div class="text-image__photo reveal reveal--from-side"><?php bellaworks_image( $image, 'bellaworks-square' ); ?></div>
 				<?php endif; ?>
 			</div>
 		</div>

@@ -1,0 +1,160 @@
+// ------------------------------------------------------------------
+// About page sections: Values + Tiles, History, People Lists
+// (parts-flexible/values_tiles.php, history.php, people.php). Design: design/about.html
+// ------------------------------------------------------------------
+
+$rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
+
+.values-tiles, .history, .repeatable--people .wrapper { max-width: 1240px; }
+
+// ---------- Values + Tiles ----------
+.values-tiles {
+	display: grid;
+	gap: 64px;
+	@include mid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: stretch; }
+	@include desk { gap: 80px; }
+	&--single { @include mid { grid-template-columns: minmax(0, 1fr); } }
+	&__statements { display: flex; flex-direction: column; justify-content: space-between; }
+	&__title { margin-bottom: 4px; }
+	&__tiles { display: flex; flex-direction: column; gap: 20px; }
+	&__tiles-header { display: flex; flex-direction: column; gap: 10px; }
+	&__intro { font-size: 16px; line-height: 1.7; color: $muted; @include tab { font-size: 17px; } }
+}
+.statement {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 32px 0;
+	border-bottom: 1px solid $rule-warm;
+	@include tab { gap: 16px; padding: 44px 0; }
+	&:last-child { padding-bottom: 0; border-bottom: 0; }
+	&__label { @include eyebrow; }
+	&__text {
+		font-family: $font_display;
+		font-weight: 500;
+		font-size: 20px;
+		line-height: 1.45;
+		color: $ink;
+		@include tab { font-size: 22px; }
+		p + p { margin-top: 14px; }
+		strong, b { font-weight: 600; }
+		a { color: $brand-mid; }
+	}
+}
+.square-tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 6px;
+	border-radius: 16px;
+	overflow: hidden;
+	@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+// a Photo Tile, square, with the smaller type from the About design
+.photo-tile--square {
+	height: auto;
+	aspect-ratio: 16 / 10;
+	@include xs { aspect-ratio: 1 / 1; }
+	@include desk { aspect-ratio: 1 / 1; }
+	.photo-tile__body { height: auto; gap: 8px; padding: 24px 26px; @include tab { padding: 28px 26px; } }
+	.photo-tile__title { font-size: 26px; @include desk { font-size: 28px; } }
+	.photo-tile__text { font-size: 15px; line-height: 1.5; }
+}
+
+// ---------- History ----------
+.history {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	@include tab { gap: 56px; }
+	&__top {
+		display: grid;
+		gap: 40px;
+		@include mid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+		@include desk { gap: 80px; }
+		&--single { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
+	}
+	&__intro { display: flex; flex-direction: column; gap: 18px; }
+	&__text { font-size: 16px; line-height: 1.7; color: $text; @include tab { font-size: 18px; line-height: 1.75; } }
+	&__more { border-top: 1px solid $rule-warm; }
+	&__story.accordion__panel { padding: 0 4px 8px; }
+}
+.milestones {
+	display: grid;
+	gap: 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	@include xs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+	@include mid { padding-top: 10px; }
+}
+.milestone {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding-top: 22px;
+	border-top: 2px solid $brand;
+	&__year { font-family: $font_display; font-weight: 600; font-size: 36px; line-height: 1; color: $brand; @include tab { font-size: 40px; } }
+	&__text { font-size: 16px; line-height: 1.6; color: $text; @include tab { font-size: 17px; } }
+}
+.story-part {
+	display: grid;
+	gap: 14px;
+	padding: 28px 0;
+	border-bottom: 1px solid $rule-warm;
+	@include tab { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; padding: 36px 0; }
+	&:last-child { border-bottom: 0; }
+	&__title { margin: 0; font-family: $font_display; font-weight: 500; font-size: 24px; line-height: 1.2; color: $ink; @include tab { font-size: 28px; } }
+	&__body { font-size: 16px; line-height: 1.75; color: $text; @include tab { font-size: 17px; } }
+}
+.story-dates {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 20px 0 0;
+	list-style: none;
+	.accordion__panel & { margin: 0; }
+	li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: baseline; @include tab { grid-template-columns: 88px minmax(0, 1fr); } }
+	&__year { font-family: $font_display; font-weight: 600; font-size: 20px; color: $brand; }
+}
+.section--dark {
+	.statement, .story-part, .history__more { border-color: rgba($cream, 0.25); }
+	.statement__text, .story-part__title { color: $cream; }
+	.milestone { border-color: $ring; }
+	.milestone__year, .story-dates__year { color: $white; }
+	.history__text, .milestone__text, .story-part__body, .values-tiles__intro { color: $lavender; }
+}
+
+// ---------- People Lists ----------
+.people__heading { margin-bottom: 40px; @include tab { margin-bottom: 56px; } }
+.people {
+	display: grid;
+	gap: 40px;
+	@include mid { grid-template-columns: var(--people-grid); gap: 56px; }
+	@include desk { gap: 72px; }
+	&__rule { display: block; height: 1px; background: rgba($cream, 0.35); @include mid { height: auto; } }
+	&__group { display: flex; flex-direction: column; gap: 28px; @include tab { gap: 36px; } }
+	&__title { font-family: $font_display; font-weight: 500; font-size: 32px; line-height: 1.15; color: $ink; @include tab { font-size: 40px; } }
+	&__list {
+		display: grid;
+		gap: 24px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		@include tab { gap: 28px; }
+		&--2 { @include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } }
+	}
+}
+.person {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	&__name { font-family: $font_display; font-weight: 600; font-size: 22px; line-height: 1.25; color: $ink; @include tab { font-size: 24px; } }
+	&__role { font-size: 16px; font-weight: 600; line-height: 1.4; color: $brand-mid; }
+}
+.section--dark {
+	.people__title { color: $cream; }
+	.person__name { color: $white; }
+	.person__role { color: $ring; }
+}
+.section:not(.section--dark) .people__rule { background: $rule-warm; }

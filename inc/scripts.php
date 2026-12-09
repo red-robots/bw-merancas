@@ -32,6 +32,16 @@ function bellaworks_scripts() {
 add_action( 'wp_enqueue_scripts', 'bellaworks_scripts' );
 
 /**
+ * Scroll reveal (.js-reveal sections, .reveal items; custom.js shows them in view).
+ * Flags <html> before the page paints so items start hidden instead of flashing.
+ * Skipped for visitors who ask for reduced motion and for old browsers.
+ */
+function bellaworks_reveal_flag() {
+	echo "<script>if(window.IntersectionObserver&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.className+=' has-reveal';}</script>\n";
+}
+add_action( 'wp_head', 'bellaworks_reveal_flag', 1 );
+
+/**
  * Preconnect to Google Fonts so the font CSS starts downloading sooner.
  */
 function bellaworks_resource_hints( $urls, $relation_type ) {
