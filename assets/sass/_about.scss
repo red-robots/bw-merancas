@@ -149,7 +149,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-	&__name { font-family: $font_display; font-weight: 600; font-size: 22px; line-height: 1.25; color: $ink; @include tab { font-size: 24px; } }
+	&__name { font-family: $font_display; font-weight: 600; font-size: 22px; line-height: 1.25; color: $ink; }
 	&__role { font-size: 16px; font-weight: 600; line-height: 1.4; color: $brand-mid; }
 }
 .section--dark {
