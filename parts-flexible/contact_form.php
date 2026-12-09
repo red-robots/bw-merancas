@@ -1,6 +1,6 @@
 <?php if ( get_row_layout() == 'contact_form' ) {
-	// A Gravity Form in a cream panel. Beside it: a cream box with address, phone, email and
-	// the FAQ link from Global Options (inc/contact.php), then a Google map of the office.
+	// A Gravity Form in a cream panel. Beside it: a cream box with Our Office (address) beside
+	// phone + email stacked, from Global Options (inc/contact.php), then a Google map of the office.
 	$title        = get_sub_field( 'title' );
 	$form_id      = (int) get_sub_field( 'gravityForm' );
 	$show_details = get_sub_field( 'show_details' );
@@ -22,7 +22,7 @@
 				<?php if ( $has_aside ) : ?>
 					<div class="contact-form__aside reveal" style="--reveal-i: 2">
 						<?php if ( $show_details ) : ?>
-							<div class="contact-form__details"><?php bellaworks_contact_details( true, 'contact-info__list--aside' ); ?></div>
+							<div class="contact-form__details"><?php bellaworks_contact_details( false, 'contact-info__list--aside', true ); ?></div>
 						<?php endif; ?>
 						<?php if ( $has_map ) : ?>
 							<div class="contact-form__map">

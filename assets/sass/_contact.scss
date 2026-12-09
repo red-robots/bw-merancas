@@ -41,10 +41,17 @@
 	}
 }
 
-// Beside the form, above the map: 2 × 2 (address, phone / email, questions) in a cream box
+// Beside the form, above the map, in a cream box: Our Office (address) on the left, phone +
+// email stacked on the right (designer, 2026-12-09). From 960px to 1199px the box beside the
+// form is too narrow for two columns, so everything stacks there.
 .contact-info__list--aside {
 	gap: 22px 32px;
 	@include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.contact-info__item--address { @include xs { grid-row: span 2; } }
+	@media (min-width: $midwidth) and (max-width: $deskwidth - 1) {
+		grid-template-columns: minmax(0, 1fr);
+		.contact-info__item--address { grid-row: auto; }
+	}
 	@include desk { display: grid; gap: 22px 32px; }
 }
 
@@ -62,7 +69,13 @@
 	}
 	&__title { margin: 0 0 8px; font-family: $font_display; font-weight: 500; font-size: clamp(28px, 2.6vw, 32px); line-height: 1.15; color: $ink; }
 	&__aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-	&__details { padding: 28px 24px; border-radius: 16px; background: $cream; @include tab { padding: 36px 40px; } }
+	&__details {
+		padding: 28px 24px;
+		border-radius: 16px;
+		background: $cream;
+		@include tab { padding: 36px 40px; }
+		@media (min-width: $midwidth) and (max-width: $deskwidth - 1) { padding: 32px 24px; } // narrow column beside the form: room for the email on one line
+	}
 	&__map {
 		position: relative;
 		flex: 1 1 auto;

@@ -484,6 +484,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-sites{grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-info__list{grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-info__list--aside{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contact-info__list--aside .contact-info__item--address{grid-row:span 2}
 .square-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .photo-tile--square{aspect-ratio:1 / 1}
 .milestones{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -586,6 +587,9 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .milestones{padding-top:10px}
 .people{grid-template-columns:var(--people-grid);gap:56px}
 .people__rule{height:auto}
+}@media(min-width:960px) and (max-width:1199px){.contact-info__list--aside{grid-template-columns:minmax(0,1fr)}
+.contact-info__list--aside .contact-info__item--address{grid-row:auto}
+.contact-form__details{padding:32px 24px}
 }@media(min-width:1200px){.site-header__row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);-webkit-column-gap:56px;-moz-column-gap:56px;column-gap:56px;padding:30px 32px}
 .site-logo__img{height:60px}
 .site-nav{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:36px}

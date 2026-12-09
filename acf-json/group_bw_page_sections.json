@@ -2879,7 +2879,7 @@
                             "name": "show_details",
                             "aria-label": "",
                             "type": "true_false",
-                            "instructions": "Address, phone and email (Global Options → Contact) and the FAQ link (Global Options → Footer), above the map.",
+                            "instructions": "Address, then phone and email (Global Options → Contact), above the map.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

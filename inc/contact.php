@@ -28,8 +28,10 @@ add_filter( 'gform_required_legend', 'bellaworks_required_legend' );
  *
  * @param bool   $questions Include the Questions link (Global Options → Footer).
  * @param string $modifier  Extra class on the list, e.g. 'contact-info__list--aside'.
+ * @param bool   $office    "Our Office" as the address label, with the suite on its own line
+ *                          (Contact page box, designer 2026-12-09).
  */
-function bellaworks_contact_details( $questions = true, $modifier = '' ) {
+function bellaworks_contact_details( $questions = true, $modifier = '', $office = false ) {
 	$address = bellaworks_option( 'address', '' );
 	$phone   = bellaworks_option( 'phone', '' );
 	$email   = bellaworks_option( 'email', '' );
@@ -42,7 +44,10 @@ function bellaworks_contact_details( $questions = true, $modifier = '' ) {
 	);
 	$items = array();
 	if ( $address ) {
-		$items['address'] = array( __( 'Address', 'bellaworks' ), nl2br( esc_html( $address ) ) );
+		if ( $office ) {
+			$address = preg_replace( '/,\s*(Suite|Ste\.?|Unit|#)/i', "\n$1", $address ); // "400 E Trade St., Suite 300" → two lines
+		}
+		$items['address'] = array( $office ? __( 'Our Office', 'bellaworks' ) : __( 'Address', 'bellaworks' ), nl2br( esc_html( $address ) ) );
 	}
 	if ( $phone ) {
 		ob_start();
