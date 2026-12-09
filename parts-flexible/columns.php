@@ -7,10 +7,10 @@
 	$items = get_sub_field( 'items' );
 	$btn   = ( 'section--dark' === $bg ) ? 'light' : 'primary';
 	if ( $items ) { ?>
-	<section data-group="columns" class="repeatable repeatable--columns repeatable--columns-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?>">
+	<section data-group="columns" class="repeatable repeatable--columns repeatable--columns-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<div class="wrapper">
 			<?php if ( $title || $intro ) : ?>
-				<div class="section-header section-header--wide">
+				<div class="section-header section-header--wide reveal">
 					<?php if ( $title ) : ?>
 						<h2 class="section-title section-title--sm"><?php echo esc_html( $title ); ?></h2>
 					<?php endif; ?>
@@ -20,8 +20,8 @@
 				</div>
 			<?php endif; ?>
 			<div class="columns columns--<?php echo (int) count( $items ); ?>">
-				<?php foreach ( $items as $item ) : ?>
-					<article class="columns__item">
+				<?php foreach ( $items as $i => $item ) : ?>
+					<article class="columns__item reveal" style="--reveal-i: <?php echo (int) $i + 1; ?>">
 						<?php if ( $item['eyebrow'] ) : ?>
 							<p class="eyebrow columns__eyebrow"><?php echo esc_html( $item['eyebrow'] ); ?></p>
 						<?php endif; ?>

@@ -33,9 +33,9 @@
 	$geos      = get_terms( array( 'taxonomy' => 'geography', 'hide_empty' => true ) );
 
 	if ( $rows ) { ?>
-	<section data-group="grantee_list" class="repeatable repeatable--grantee_list repeatable--grantee_list-<?php echo (int) $ctr; ?> section grantees-section">
+	<section data-group="grantee_list" class="repeatable repeatable--grantee_list repeatable--grantee_list-<?php echo (int) $ctr; ?> section grantees-section js-reveal">
 		<div class="wrapper grantees-wrap">
-			<div class="grantees js-grantees" data-per-page="<?php echo (int) $per_page; ?>">
+			<div class="grantees js-grantees reveal reveal--fade" data-per-page="<?php echo (int) $per_page; ?>">
 				<div class="grantees__head">
 					<?php if ( $intro ) : ?>
 						<p class="grantees__intro"><?php echo esc_html( $intro ); ?></p>

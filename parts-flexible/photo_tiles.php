@@ -6,9 +6,9 @@
 	$bg    = bellaworks_section_background(); // read section settings before the tiles
 	$tiles = get_sub_field( 'tiles' );
 	if ( $tiles ) { ?>
-	<section data-group="photo_tiles" class="repeatable repeatable--photo_tiles repeatable--photo_tiles-<?php echo (int) $ctr; ?> section photo-tiles-section <?php echo esc_attr( $bg ); ?>">
+	<section data-group="photo_tiles" class="repeatable repeatable--photo_tiles repeatable--photo_tiles-<?php echo (int) $ctr; ?> section photo-tiles-section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<?php if ( $title || $intro ) : ?>
-			<div class="wrapper wrapper--narrow section-header">
+			<div class="wrapper wrapper--narrow section-header reveal">
 				<?php if ( $title ) : ?>
 					<h2 class="section-title section-title--sm"><?php echo esc_html( $title ); ?></h2>
 				<?php endif; ?>
@@ -18,7 +18,7 @@
 			</div>
 		<?php endif; ?>
 		<div class="photo-tiles photo-tiles--<?php echo (int) count( $tiles ); ?>">
-			<?php foreach ( $tiles as $tile ) :
+			<?php foreach ( $tiles as $i => $tile ) :
 				$color = ( ! empty( $tile['color'] ) ) ? $tile['color'] : 'purple';
 				$link  = ( ! empty( $tile['link'] ) && ! empty( $tile['link']['url'] ) ) ? $tile['link'] : null;
 				$tag   = ( $link ) ? 'a' : 'div';
@@ -29,7 +29,7 @@
 						$attrs .= ' target="_blank" rel="noopener"';
 					}
 				} ?>
-				<<?php echo $tag; ?> class="photo-tile photo-tile--<?php echo esc_attr( $color ); ?>"<?php echo $attrs; // escaped above ?>>
+				<<?php echo $tag; ?> class="photo-tile photo-tile--<?php echo esc_attr( $color ); ?> reveal reveal--far" style="--reveal-i: <?php echo (int) $i + 1; ?>"<?php echo $attrs; // escaped above ?>>
 					<?php if ( ! empty( $tile['image'] ) ) : ?>
 						<?php bellaworks_image( $tile['image'], 'bellaworks-tile', 'photo-tile__img' ); ?>
 					<?php endif; ?>

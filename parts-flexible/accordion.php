@@ -5,12 +5,12 @@
 	$bg         = bellaworks_section_background(); // read section settings before looping the items
 	$items      = get_sub_field( 'items' );
 	if ( $items ) { ?>
-	<section data-group="accordion" class="repeatable repeatable--accordion repeatable--accordion-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?>">
+	<section data-group="accordion" class="repeatable repeatable--accordion repeatable--accordion-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<div class="wrapper accordion-wrap">
 			<?php if ( $title ) : ?>
-				<h2 class="section-title accordion__heading"><?php echo esc_html( $title ); ?></h2>
+				<h2 class="section-title accordion__heading reveal"><?php echo esc_html( $title ); ?></h2>
 			<?php endif; ?>
-			<div class="accordion">
+			<div class="accordion reveal reveal--fade" style="--reveal-i: 1">
 				<?php foreach ( $items as $i => $item ) :
 					$panel_id = 'faq-' . $ctr . '-' . ( $i + 1 );
 					$open     = ( $open_first && 0 === $i ); ?>

@@ -23,9 +23,9 @@
 	// Only the first map section on the page gets id="map".
 	$id = empty( $GLOBALS['bellaworks_map_id_used'] ) ? ' id="map"' : '';
 	$GLOBALS['bellaworks_map_id_used'] = true; ?>
-	<section<?php echo $id; ?> data-group="land_bank_map" class="repeatable repeatable--land_bank_map repeatable--land_bank_map-<?php echo (int) $ctr; ?> section section--dark lb-map-section">
+	<section<?php echo $id; ?> data-group="land_bank_map" class="repeatable repeatable--land_bank_map repeatable--land_bank_map-<?php echo (int) $ctr; ?> section section--dark lb-map-section js-reveal">
 		<div class="wrapper lb-map-wrap">
-			<div class="lb-map-text">
+			<div class="lb-map-text reveal">
 				<?php if ( $title || $text ) : ?>
 					<div class="lb-map-text__main">
 						<?php if ( $title ) : ?>
@@ -45,7 +45,7 @@
 					</div>
 				<?php endif; ?>
 			</div>
-			<div class="lb-map">
+			<div class="lb-map reveal reveal--fade" style="--reveal-i: 2">
 				<div class="lb-map__canvas js-lb-map" data-provider="<?php echo bellaworks_google_maps_key() ? 'google' : 'osm'; ?>" data-sites="<?php echo esc_attr( wp_json_encode( $pins ) ); ?>" role="region" aria-label="<?php echo esc_attr( sprintf( _n( 'Map of %d land bank site', 'Map of all %d land bank sites', count( $pins ), 'bellaworks' ), count( $pins ) ) ); ?>"></div>
 				<button type="button" class="lb-map__all js-lb-all" hidden><?php esc_html_e( 'Show all sites', 'bellaworks' ); ?></button>
 				<noscript><p class="lb-map__noscript"><?php esc_html_e( 'Turn on JavaScript to see the map.', 'bellaworks' ); ?></p></noscript>

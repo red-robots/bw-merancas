@@ -6,12 +6,12 @@
 	$link_text = ( $link_text ) ? $link_text : __( 'View on map', 'bellaworks' );
 
 	if ( $sites ) { ?>
-	<section data-group="land_bank_sites" class="repeatable repeatable--land_bank_sites repeatable--land_bank_sites-<?php echo (int) $ctr; ?> section lb-sites-section">
+	<section data-group="land_bank_sites" class="repeatable repeatable--land_bank_sites repeatable--land_bank_sites-<?php echo (int) $ctr; ?> section lb-sites-section js-reveal">
 		<div class="wrapper">
 			<ul class="lb-sites">
-				<?php foreach ( $sites as $s ) :
+				<?php foreach ( $sites as $i => $s ) :
 					$photo = $s['photo']; ?>
-					<li class="lb-card">
+					<li class="lb-card reveal" style="--reveal-i: <?php echo (int) $i % 3; ?>">
 						<div class="lb-card__photo">
 							<?php if ( $photo ) : ?>
 								<img src="<?php echo esc_url( isset( $photo['sizes']['large'] ) ? $photo['sizes']['large'] : $photo['url'] ); ?>" alt="<?php echo esc_attr( $photo['alt'] ? $photo['alt'] : sprintf( __( 'The %s site', 'bellaworks' ), $s['name'] ) ); ?>" loading="lazy" width="<?php echo (int) ( isset( $photo['sizes']['large-width'] ) ? $photo['sizes']['large-width'] : $photo['width'] ); ?>" height="<?php echo (int) ( isset( $photo['sizes']['large-height'] ) ? $photo['sizes']['large-height'] : $photo['height'] ); ?>">
