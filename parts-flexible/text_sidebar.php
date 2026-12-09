@@ -1,8 +1,8 @@
 <?php if ( get_row_layout() == 'text_sidebar' ) {
-	// A title + longer text on the left (optional arrow link, buttons, a "wrong page?" line with a
-	// link to the sibling page, and a highlighted note), and a
+	// A title + longer text on the left (optional arrow link, buttons and a highlighted note), and a
 	// cream box on the right with its own title, text (bullets get purple dots), optional date tiles
-	// and the phone and email from Global Options. Apply: Guidelines + Overview; Grant Proposal:
+	// and the phone and email from Global Options, then an optional "wrong page?" line under the box
+	// linking to the sibling page. Apply: Guidelines + Overview; Grant Proposal:
 	// details + Annual Deadlines; Are We A Match: details + Please Note. The box goes under the text
 	// on tablet and phone. With buttons or date tiles the box is a little wider.
 	$title           = get_sub_field( 'title' );
@@ -43,17 +43,12 @@
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
-				<?php if ( ! empty( $aside_link['url'] ) ) :
-					$link = parse_external_url( $aside_link['url'] ); ?>
-					<p class="text-sidebar__aside-link">
-						<?php if ( $aside_lead ) : ?><span><?php echo esc_html( $aside_lead ); ?></span> <?php endif; ?>
-						<a class="arrow-link" href="<?php echo esc_url( $aside_link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ); ?>"<?php echo ( '_blank' === $link['target'] ) ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $aside_link['title'] ); ?> <span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a>
-					</p>
-				<?php endif; ?>
 				<?php if ( $note ) : ?>
 					<p class="text-sidebar__note"><?php echo nl2br( esc_html( $note ) ); ?></p>
 				<?php endif; ?>
 			</div>
+			<?php if ( $has_sidebar || ! empty( $aside_link['url'] ) ) : ?>
+			<div class="text-sidebar__side">
 			<?php if ( $has_sidebar ) : ?>
 				<aside class="text-sidebar__box reveal" style="--reveal-i: 2">
 					<?php if ( $sidebar_title ) : ?>
@@ -83,6 +78,15 @@
 						</dl>
 					<?php endif; ?>
 				</aside>
+			<?php endif; ?>
+				<?php if ( ! empty( $aside_link['url'] ) ) :
+					$link = parse_external_url( $aside_link['url'] ); ?>
+					<p class="text-sidebar__aside-link reveal" style="--reveal-i: 3">
+						<?php if ( $aside_lead ) : ?><span><?php echo esc_html( $aside_lead ); ?></span> <?php endif; ?>
+						<a class="arrow-link" href="<?php echo esc_url( $aside_link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ); ?>"<?php echo ( '_blank' === $link['target'] ) ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $aside_link['title'] ); ?> <span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a>
+					</p>
+				<?php endif; ?>
+			</div>
 			<?php endif; ?>
 		</div>
 	</section>
