@@ -163,7 +163,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .site-footer{padding:64px 24px 40px;background:#f8f3ea;color:#4a4550}
 .site-footer a:not(.btn){color:#24212a;text-decoration:none;-webkit-transition:color .2s ease;transition:color .2s ease}
 .site-footer a:not(.btn):hover,.site-footer a:not(.btn):focus-visible{color:#a06a0a}
-.site-footer__inner{max-width:1350px;margin:0 auto}
+.site-footer__inner{max-width:1240px;margin:0 auto}
 .site-footer__cols{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .site-footer__logo{display:block}
 .site-footer__logo img{display:block;width:auto;height:110px}

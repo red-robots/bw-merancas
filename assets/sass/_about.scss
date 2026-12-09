@@ -5,7 +5,7 @@
 
 $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 
-.values-tiles, .history, .repeatable--people .wrapper { max-width: 1240px; }
+.values-tiles, .history, .repeatable--people .wrapper { max-width: $wrapper-content; }
 
 // ---------- Values + Tiles ----------
 .values-tiles {

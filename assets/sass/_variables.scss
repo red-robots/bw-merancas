@@ -38,6 +38,7 @@ $font_display: 'Source Serif 4', Georgia, serif;
 $font_body:    'Source Sans 3', Arial, sans-serif;
 
 $wrapper: 1350px;        // comp content width (32px padding outside it)
+$wrapper-content: 1240px; // About sections + footer: the inner content width from the About design
 $wrapper-narrow: 760px;
 $gutter: 32px;
 $gutter-mobile: 24px;
