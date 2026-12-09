@@ -128,8 +128,8 @@ $rule-warm: #E4DCCB;
 		p { margin: 0; }
 		p + p, p + ul, ul + p { margin-top: 20px; }
 		// bullets: small purple dots (AWM "Please Note")
-		ul { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
-		li { position: relative; padding-left: 32px; line-height: 1.7; }
+		ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+		li { position: relative; padding-left: 28px; line-height: 1.6; }
 		li::before { content: ""; position: absolute; top: 0.68em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: $brand; }
 	}
 	// title + text under the date tiles, after a thin line (Grant Proposal: Important Information)
