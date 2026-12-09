@@ -82,6 +82,26 @@ $rule-warm: #E4DCCB;
 		p + p, ul + p, p + ul, ol + p, p + ol { margin-top: 22px; }
 		ul, ol { margin: 0; padding-left: 1.2em; }
 		li + li { margin-top: 8px; }
+		// a numbered list becomes steps: purple number circle + "Step 1" label (Are We A Match)
+		ol { display: grid; gap: 14px; padding: 0; list-style: none; counter-reset: step; }
+		ol > li {
+			counter-increment: step;
+			position: relative;
+			margin: 0;
+			padding: 18px 22px 18px 76px;
+			border: 1px solid $line;
+			border-radius: 12px;
+			&::before {
+				content: counter(step);
+				position: absolute; top: 50%; left: 22px; transform: translateY(-50%);
+				display: grid; place-items: center;
+				width: 38px; height: 38px; border-radius: 50%;
+				background: $brand; color: $white;
+				font-family: $font_display; font-weight: 600; font-size: 18px; line-height: 1;
+			}
+			strong:first-child { display: block; @include eyebrow; }
+			a { color: $brand; font-weight: 600; text-decoration-color: $ring; text-underline-offset: 4px; &:hover { text-decoration-color: $brand; } }
+		}
 		h3 { margin: 32px 0 12px; font-size: 26px; }
 		strong { color: $ink; }
 	}
