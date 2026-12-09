@@ -24,7 +24,7 @@
 	$id = empty( $GLOBALS['bellaworks_map_id_used'] ) ? ' id="map"' : '';
 	$GLOBALS['bellaworks_map_id_used'] = true; ?>
 	<section<?php echo $id; ?> data-group="land_bank_map" class="repeatable repeatable--land_bank_map repeatable--land_bank_map-<?php echo (int) $ctr; ?> section section--dark lb-map-section js-reveal">
-		<div class="wrapper lb-map-wrap">
+		<div class="wrapper wrapper--content lb-map-wrap">
 			<div class="lb-map-text reveal">
 				<?php if ( $title || $text ) : ?>
 					<div class="lb-map-text__main">

@@ -11,7 +11,7 @@
 	$has_aside    = ( $has_map || $show_details );
 	if ( $form_id && function_exists( 'gravity_form' ) ) { ?>
 	<section data-group="contact_form" class="repeatable repeatable--contact_form repeatable--contact_form-<?php echo (int) $ctr; ?> section contact-form-section js-reveal">
-		<div class="wrapper">
+		<div class="wrapper wrapper--content">
 			<div class="contact-form<?php echo $has_aside ? '' : ' contact-form--no-map'; ?>">
 				<div class="contact-form__panel reveal">
 					<?php if ( $title ) : ?>

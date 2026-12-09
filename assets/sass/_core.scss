@@ -44,6 +44,7 @@ h1, h2, h3, h4 {
 	margin: 0 auto;
 	@include min(375px) { width: calc(100% - 72px); }
 	@include tab { width: calc(100% - #{$gutter * 2}); }
+	&--content { max-width: $wrapper-content; } // 1240px: About sections, Equitable Housing, Contact, footer
 	&--narrow { max-width: $wrapper-narrow; }
 }
 

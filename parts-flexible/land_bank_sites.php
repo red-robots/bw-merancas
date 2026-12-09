@@ -7,7 +7,7 @@
 
 	if ( $sites ) { ?>
 	<section data-group="land_bank_sites" class="repeatable repeatable--land_bank_sites repeatable--land_bank_sites-<?php echo (int) $ctr; ?> section lb-sites-section js-reveal">
-		<div class="wrapper">
+		<div class="wrapper wrapper--content">
 			<ul class="lb-sites">
 				<?php foreach ( $sites as $i => $s ) :
 					$photo = $s['photo']; ?>
