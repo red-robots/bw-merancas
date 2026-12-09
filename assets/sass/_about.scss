@@ -142,7 +142,8 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 		padding: 0;
 		list-style: none;
 		@include tab { gap: 28px; }
-		&--2 { @include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } }
+		// 2 columns fill top to bottom: the first half of the list on the left, the rest on the right
+		&--2 { @include xs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--people-rows, 1), auto); grid-auto-flow: column; column-gap: 48px; } }
 	}
 }
 .person {

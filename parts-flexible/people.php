@@ -1,6 +1,6 @@
 <?php if ( get_row_layout() == 'people' ) {
 	// Lists of names + roles side by side with a line between (About: Board of Directors, Staff).
-	// A list set to 2 columns is twice as wide as a 1-column list. Purple by default.
+	// A list set to 2 columns is twice as wide as a 1-column list and fills down: first half on the left. Purple by default.
 	$title  = get_sub_field( 'title' );
 	$bg     = bellaworks_section_background(); // read section settings before the repeater
 	$groups = get_sub_field( 'groups' );
@@ -26,7 +26,7 @@
 							<?php echo $title ? '<h3' : '<h2'; ?> class="people__title"><?php echo esc_html( $group['title'] ); ?><?php echo $title ? '</h3>' : '</h2>'; ?>
 						<?php endif; ?>
 						<?php if ( ! empty( $group['people'] ) ) : ?>
-							<ul class="people__list people__list--<?php echo (int) $cols[ $i ]; ?>">
+							<ul class="people__list people__list--<?php echo (int) $cols[ $i ]; ?>" style="--people-rows: <?php echo (int) ceil( count( $group['people'] ) / $cols[ $i ] ); ?>">
 								<?php foreach ( $group['people'] as $person ) : ?>
 									<li class="person">
 										<span class="person__name"><?php echo esc_html( $person['name'] ); ?></span>
