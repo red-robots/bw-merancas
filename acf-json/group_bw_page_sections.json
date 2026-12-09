@@ -2180,7 +2180,7 @@
                             "name": "sidebar_more_title",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Optional. A small title below the dates, after a thin line (e.g. Important Information).",
+                            "instructions": "Optional. A small title below the dates (e.g. Important Information).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
