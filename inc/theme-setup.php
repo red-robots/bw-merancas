@@ -63,6 +63,9 @@ function bellaworks_has_hero( $post_id = null ) {
 		if ( 'page_header' === $section['acf_fc_layout'] ) {
 			return true; // falls back to the page title
 		}
+		if ( 'columns' === $section['acf_fc_layout'] && ! empty( $section['title'] ) ) {
+			return true; // its title is the page's h1 (Apply)
+		}
 		return ( 'hero' === $section['acf_fc_layout'] && ! empty( $section['title'] ) );
 	}
 	return false;

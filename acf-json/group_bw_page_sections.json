@@ -764,6 +764,30 @@
                             "parent_layout": "layout_bw_columns"
                         },
                         {
+                            "key": "field_bw_columns_style",
+                            "label": "Style",
+                            "name": "style",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "Boxes: each column in its own outlined box (Apply). As the first section on a page, the title is the page title.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "lines": "Lines between",
+                                "boxes": "Boxes"
+                            },
+                            "default_value": "lines",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_columns"
+                        },
+                        {
                             "key": "field_bw_columns_intro",
                             "label": "Intro",
                             "name": "intro",
@@ -1782,6 +1806,166 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_bw_text_sidebar": {
+                    "key": "layout_bw_text_sidebar",
+                    "name": "text_sidebar",
+                    "label": "Text + Sidebar",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_text_sidebar_title",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_background",
+                            "label": "Background",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "button_group",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "white": "White",
+                                "gray": "Cream"
+                            },
+                            "default_value": "white",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_text",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 0,
+                            "delay": 0,
+                            "default_value": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_sidebar_title",
+                            "label": "Sidebar title",
+                            "name": "sidebar_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "The box on the right (e.g. Overview).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_sidebar_contact",
+                            "label": "Show phone and email",
+                            "name": "sidebar_contact",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "From Global Options → Contact, at the bottom of the box.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_sidebar_text",
+                            "label": "Sidebar text",
+                            "name": "sidebar_text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "tabs": "all",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 0,
+                            "default_value": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        }
+                    ]
                 },
                 "layout_bw_text": {
                     "key": "layout_bw_text",
@@ -2991,5 +3175,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796820320
+    "modified": 1796822487
 }
