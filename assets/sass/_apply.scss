@@ -50,6 +50,17 @@ $rule-warm: #E4DCCB;
 	&--wide-box { @include mid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 	&__main { display: flex; flex-direction: column; gap: 22px; }
 	&__link { margin: 0; font-size: 17px; @include tab { font-size: 18px; } }
+	// "wrong page?" line under the buttons (Are We A Match ↔ Grant Proposal)
+	&__aside-link {
+		margin: 0;
+		padding-top: 22px;
+		border-top: 1px solid $line;
+		font-size: 16px;
+		line-height: 1.9;
+		color: $muted;
+		@include tab { font-size: 17px; }
+		.arrow-link { white-space: nowrap; }
+	}
 	&__buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
 	&__note {
 		margin: 12px 0 0;

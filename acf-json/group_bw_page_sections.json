@@ -47,6 +47,32 @@
                             "append": ""
                         },
                         {
+                            "key": "field_bw_page_header_eyebrow_link",
+                            "label": "Eyebrow link",
+                            "name": "eyebrow_link",
+                            "aria-label": "",
+                            "type": "page_link",
+                            "instructions": "Optional. Makes the gold line a link (e.g. Step 1 · How to Apply → the Apply page).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "page"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "allow_archives": 0,
+                            "multiple": 0,
+                            "allow_null": 1,
+                            "parent_layout": "layout_bw_page_header"
+                        },
+                        {
                             "key": "field_bw_page_header_title",
                             "label": "Title",
                             "name": "title",
@@ -1940,6 +1966,44 @@
                             ]
                         },
                         {
+                            "key": "field_bw_text_sidebar_aside_lead",
+                            "label": "Line under the buttons",
+                            "name": "aside_lead",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional, for visitors on the wrong page (e.g. Already pre-approved or a current partner?).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_aside_link",
+                            "label": "Its link",
+                            "name": "aside_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Shown after the line, with an arrow.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
                             "key": "field_bw_text_sidebar_note",
                             "label": "Note",
                             "name": "note",
@@ -3320,5 +3384,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796823062
+    "modified": 1796823389
 }

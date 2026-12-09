@@ -1,5 +1,6 @@
 <?php if ( get_row_layout() == 'text_sidebar' ) {
-	// A title + longer text on the left (optional arrow link, buttons and a highlighted note), and a
+	// A title + longer text on the left (optional arrow link, buttons, a "wrong page?" line with a
+	// link to the sibling page, and a highlighted note), and a
 	// cream box on the right with its own title, text (bullets get purple dots), optional date tiles
 	// and the phone and email from Global Options. Apply: Guidelines + Overview; Grant Proposal:
 	// details + Annual Deadlines; Are We A Match: details + Please Note. The box goes under the text
@@ -11,6 +12,8 @@
 	$sidebar_contact = get_sub_field( 'sidebar_contact' );
 	$note            = get_sub_field( 'note' );
 	$text_link       = get_sub_field( 'text_link' );
+	$aside_lead      = get_sub_field( 'aside_lead' );
+	$aside_link      = get_sub_field( 'aside_link' );
 	$bg              = bellaworks_section_background(); // read section settings before the repeaters
 	$buttons         = get_sub_field( 'buttons' );
 	$dates           = get_sub_field( 'dates' );
@@ -39,6 +42,13 @@
 							<?php bellaworks_link_button( $row['link'], ( 0 === $i ) ? 'solid' : 'primary', 'text-sidebar__button' ); ?>
 						<?php endforeach; ?>
 					</div>
+				<?php endif; ?>
+				<?php if ( ! empty( $aside_link['url'] ) ) :
+					$link = parse_external_url( $aside_link['url'] ); ?>
+					<p class="text-sidebar__aside-link">
+						<?php if ( $aside_lead ) : ?><span><?php echo esc_html( $aside_lead ); ?></span> <?php endif; ?>
+						<a class="arrow-link" href="<?php echo esc_url( $aside_link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ); ?>"<?php echo ( '_blank' === $link['target'] ) ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $aside_link['title'] ); ?> <span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a>
+					</p>
 				<?php endif; ?>
 				<?php if ( $note ) : ?>
 					<p class="text-sidebar__note"><?php echo nl2br( esc_html( $note ) ); ?></p>

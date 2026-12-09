@@ -19,7 +19,11 @@
 		margin: 0 auto;
 	}
 	&__title { color: $white; font-weight: 600; font-size: clamp(38px, 4vw, 54px); line-height: 1.15; }
-	&__eyebrow { @include eyebrow; font-size: 13px; color: #F2C95C; }
+	&__eyebrow {
+		@include eyebrow; font-size: 13px; color: #F2C95C;
+		// as a link (Step 1 · How to Apply): same gold, underline on hover
+		a { color: inherit; text-decoration: none; text-underline-offset: 4px; &:hover, &:focus-visible { color: $white; text-decoration: underline; } }
+	}
 	&__text {
 		max-width: 800px;
 		text-wrap: balance; // no single word left alone on the last line

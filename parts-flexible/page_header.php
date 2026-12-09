@@ -2,6 +2,7 @@
 	// Purple band with the page title, an optional gold eyebrow above it, a line under it
 	// and a button. As the first section it is the page's <h1>.
 	$eyebrow = get_sub_field( 'eyebrow' );
+	$eyebrow_link = get_sub_field( 'eyebrow_link' ); // optional: the gold line links somewhere (Step 1 · How to Apply)
 	$title   = get_sub_field( 'title' );
 	$title   = ( $title ) ? $title : get_the_title();
 	$text    = get_sub_field( 'text' );
@@ -11,7 +12,7 @@
 		<div class="dot-pattern dot-pattern--light" aria-hidden="true"></div>
 		<div class="page-band__inner">
 			<?php if ( $eyebrow ) : ?>
-				<p class="page-band__eyebrow reveal reveal--slow"><?php echo esc_html( $eyebrow ); ?></p>
+				<p class="page-band__eyebrow reveal reveal--slow"><?php if ( $eyebrow_link ) : ?><a href="<?php echo esc_url( $eyebrow_link ); ?>"><?php echo esc_html( $eyebrow ); ?></a><?php else : ?><?php echo esc_html( $eyebrow ); ?><?php endif; ?></p>
 			<?php endif; ?>
 			<<?php echo $tag; ?> class="page-band__title reveal reveal--slow"><?php echo esc_html( $title ); ?></<?php echo $tag; ?>>
 			<?php if ( $text ) : ?>
