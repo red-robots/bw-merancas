@@ -497,6 +497,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-sidebar__box-text ul{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
 .text-sidebar__box-text li{position:relative;padding-left:32px;line-height:1.7}
 .text-sidebar__box-text li::before{content:"";position:absolute;top:.68em;left:0;width:8px;height:8px;border-radius:50%;background:#3d1c66}
+.text-sidebar__box-more{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:14px;margin-top:8px;padding-top:26px;border-top:1px solid #e4dccb}
+.text-sidebar__box-more-title{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;color:#24212a}
 .text-sidebar__dates{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .text-sidebar__dates li{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:6px;padding:22px 24px;border-radius:12px;background:#fff}
 .text-sidebar__date-label{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12}
@@ -640,6 +642,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-sidebar__box{padding:44px 40px}
 .text-sidebar__box-title{font-size:34px}
 .text-sidebar__box-text{font-size:17px}
+.text-sidebar__box-more-title{font-size:24px}
 .text-sidebar__date{font-size:26px}
 .gform_wrapper .gform_fields{grid-template-columns:repeat(12,minmax(0,1fr))}
 .gform_wrapper .gfield--width-half{grid-column:span 6}

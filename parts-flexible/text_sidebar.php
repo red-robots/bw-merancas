@@ -1,6 +1,7 @@
 <?php if ( get_row_layout() == 'text_sidebar' ) {
 	// A title + longer text on the left (optional arrow link, buttons and a highlighted note), and a
 	// cream box on the right with its own title, text (bullets get purple dots), optional date tiles
+	// (then an optional title + text under a thin line, e.g. Grant Proposal Important Information)
 	// and the phone and email from Global Options, then an optional "wrong page?" line under the box
 	// linking to the sibling page. Apply: Guidelines + Overview; Grant Proposal:
 	// details + Annual Deadlines; Are We A Match: details + Please Note. The box goes under the text
@@ -18,9 +19,11 @@
 	$bg              = bellaworks_section_background(); // read section settings before the repeaters
 	$buttons         = get_sub_field( 'buttons' );
 	$dates           = get_sub_field( 'dates' );
+	$more_title      = get_sub_field( 'sidebar_more_title' );
+	$more            = get_sub_field( 'sidebar_more' );
 	$phone           = ( $sidebar_contact ) ? bellaworks_option( 'phone', '' ) : '';
 	$email           = ( $sidebar_contact ) ? bellaworks_option( 'email', '' ) : '';
-	$has_sidebar     = ( $sidebar_title || $sidebar_text || $dates || $phone || $email );
+	$has_sidebar     = ( $sidebar_title || $sidebar_text || $dates || $more || $phone || $email );
 	$classes         = ( $has_sidebar ) ? '' : ' text-sidebar--single';
 	$classes        .= ( $dates || $buttons ) ? ' text-sidebar--wide-box' : ''; // matches the Grant Proposal / AWM designs
 	if ( $title || $text ) { ?>
@@ -70,6 +73,12 @@
 								</li>
 							<?php endforeach; ?>
 						</ul>
+					<?php endif; ?>
+					<?php if ( $more_title || $more ) : ?>
+						<div class="text-sidebar__box-more">
+							<?php if ( $more_title ) : ?><h3 class="text-sidebar__box-more-title"><?php echo esc_html( $more_title ); ?></h3><?php endif; ?>
+							<?php if ( $more ) : ?><div class="text-sidebar__box-text"><?php echo wp_kses_post( $more ); ?></div><?php endif; ?>
+						</div>
 					<?php endif; ?>
 					<?php if ( $phone || $email ) : ?>
 						<dl class="text-sidebar__contact">
