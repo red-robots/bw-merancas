@@ -497,7 +497,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-sidebar__box-text ul{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .text-sidebar__box-text li{position:relative;padding-left:28px;line-height:1.6}
 .text-sidebar__box-text li::before{content:"";position:absolute;top:.68em;left:0;width:8px;height:8px;border-radius:50%;background:#3d1c66}
-.text-sidebar__box-more{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:14px;margin-top:8px;padding-top:26px;border-top:1px solid #e4dccb}
+.text-sidebar__box-more{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:14px;margin-top:12px}
 .text-sidebar__box-more-title{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;color:#24212a}
 .text-sidebar__dates{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .text-sidebar__dates li{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:6px;padding:22px 24px;border-radius:12px;background:#fff}
