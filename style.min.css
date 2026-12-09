@@ -464,6 +464,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .section:not(.section--dark) .columns.columns--boxes .columns__item:hover{background:#f8f3ea}
 .text-sidebar{display:grid;gap:48px}
 .text-sidebar__main{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:22px}
+.text-sidebar__buttons{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:16px;margin-top:6px}
+.text-sidebar__note{margin:12px 0 0;padding:20px 22px;border-left:3px solid #3d1c66;border-radius:0 12px 12px 0;background:#f7f3fb;font-size:16px;line-height:1.75;color:#3a3a3a}
 .text-sidebar__text{font-size:16px;line-height:1.75;color:#3a3a3a}
 .text-sidebar__text p{margin:0}
 .text-sidebar__text p+p,.text-sidebar__text ul+p,.text-sidebar__text p+ul,.text-sidebar__text ol+p,.text-sidebar__text p+ol{margin-top:22px}
@@ -476,6 +478,10 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-sidebar__box-text{font-size:16px;line-height:1.75;color:#3a3a3a}
 .text-sidebar__box-text p{margin:0}
 .text-sidebar__box-text p+p{margin-top:20px}
+.text-sidebar__dates{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.text-sidebar__dates li{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:6px;padding:22px 24px;border-radius:12px;background:#fff}
+.text-sidebar__date-label{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12}
+.text-sidebar__date{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:24px;line-height:1.2;color:#3d1c66;white-space:nowrap}
 .text-sidebar__contact{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:18px;margin:0;padding-top:18px;border-top:1px solid #e4dccb}
 .text-sidebar__contact div{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:6px}
 .text-sidebar__contact dt{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12}
@@ -511,6 +517,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .site-header__row{padding:18px 36px}
 .mobile-nav{padding:8px 36px 28px}
 .site-footer{padding:64px 36px 40px}
+}@media(min-width:480px){.text-sidebar__dates{grid-template-columns:repeat(2,minmax(0,1fr))}
 }@media(min-width:600px){.site-footer__cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 40px}
 .photo-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .photo-tile{height:auto;aspect-ratio:4 / 5}
@@ -600,10 +607,12 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .columns.columns--boxes{gap:32px;padding-top:0}
 .columns.columns--boxes .columns__item{padding:44px 44px 48px}
 .columns.columns--boxes .columns__title{font-size:36px}
+.text-sidebar__note{padding:22px 26px;font-size:17px}
 .text-sidebar__text{font-size:18px;line-height:1.8}
 .text-sidebar__box{padding:44px 40px}
 .text-sidebar__box-title{font-size:34px}
 .text-sidebar__box-text{font-size:17px}
+.text-sidebar__date{font-size:26px}
 .gform_wrapper .gform_fields{grid-template-columns:repeat(12,minmax(0,1fr))}
 .gform_wrapper .gfield--width-half{grid-column:span 6}
 .gform_wrapper .gfield--width-third{grid-column:span 4}
@@ -633,9 +642,11 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .people__rule{height:auto}
 .text-sidebar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;-webkit-box-align:start;-ms-flex-align:start;align-items:start}
 .text-sidebar--single{grid-template-columns:minmax(0,860px)}
+.text-sidebar--wide-box{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 }@media(min-width:960px) and (max-width:1199px){.contact-info__list--aside{grid-template-columns:minmax(0,1fr)}
 .contact-info__list--aside .contact-info__item--address{grid-row:auto}
 .contact-form__details{padding:32px 24px}
+}@media(min-width:960px) and (max-width:1299px){.text-sidebar__dates{grid-template-columns:minmax(0,1fr)}
 }@media(min-width:1200px){.site-header__row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);-webkit-column-gap:56px;-moz-column-gap:56px;column-gap:56px;padding:30px 32px}
 .site-logo__img{height:60px}
 .site-nav{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:36px}

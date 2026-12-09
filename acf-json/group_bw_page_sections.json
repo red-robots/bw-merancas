@@ -1882,6 +1882,68 @@
                             "parent_layout": "layout_bw_text_sidebar"
                         },
                         {
+                            "key": "field_bw_text_sidebar_buttons",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Up to 2, under the text. The first is solid purple, the second outlined.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "min": 0,
+                            "max": 2,
+                            "collapsed": "",
+                            "button_label": "Add Button",
+                            "rows_per_page": 20,
+                            "parent_layout": "layout_bw_text_sidebar",
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_text_sidebar_button_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent_repeater": "field_bw_text_sidebar_buttons"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_note",
+                            "label": "Note",
+                            "name": "note",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Optional. Shown in a lavender box with a purple edge under the buttons.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
                             "key": "field_bw_text_sidebar_sidebar_title",
                             "label": "Sidebar title",
                             "name": "sidebar_title",
@@ -1943,6 +2005,72 @@
                             "delay": 0,
                             "default_value": "",
                             "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
+                            "key": "field_bw_text_sidebar_dates",
+                            "label": "Dates",
+                            "name": "dates",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Optional small white tiles in the box, two across (e.g. Spring cycle / March 15).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "min": 0,
+                            "max": 4,
+                            "collapsed": "",
+                            "button_label": "Add Date",
+                            "rows_per_page": 20,
+                            "parent_layout": "layout_bw_text_sidebar",
+                            "sub_fields": [
+                                {
+                                    "key": "field_bw_text_sidebar_date_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_text_sidebar_dates"
+                                },
+                                {
+                                    "key": "field_bw_text_sidebar_date_value",
+                                    "label": "Date",
+                                    "name": "date",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "placeholder": "",
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_bw_text_sidebar_dates"
+                                }
+                            ]
                         },
                         {
                             "key": "field_bw_text_sidebar_disable",
@@ -3175,5 +3303,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796822487
+    "modified": 1796822834
 }
