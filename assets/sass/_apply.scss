@@ -72,7 +72,9 @@ $rule-warm: #E4DCCB;
 		line-height: 1.75;
 		color: $text;
 		@include tab { padding: 22px 26px; font-size: 17px; }
+		p { margin: 0; }
 	}
+	&__note-title { margin: 0 0 8px; font-family: $font_body; font-size: 15px; font-weight: 700; line-height: 1.4; color: $brand; @include tab { font-size: 16px; } }
 	&__text {
 		font-size: 16px;
 		line-height: 1.75;

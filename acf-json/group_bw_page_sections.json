@@ -2004,6 +2004,27 @@
                             "parent_layout": "layout_bw_text_sidebar"
                         },
                         {
+                            "key": "field_bw_text_sidebar_note_title",
+                            "label": "Note title",
+                            "name": "note_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional small title at the top of the purple-edged note.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
                             "key": "field_bw_text_sidebar_note",
                             "label": "Note",
                             "name": "note",
@@ -3384,5 +3405,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796823389
+    "modified": 1796826545
 }

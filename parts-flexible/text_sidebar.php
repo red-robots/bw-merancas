@@ -11,6 +11,7 @@
 	$sidebar_text    = get_sub_field( 'sidebar_text' );
 	$sidebar_contact = get_sub_field( 'sidebar_contact' );
 	$note            = get_sub_field( 'note' );
+	$note_title      = get_sub_field( 'note_title' );
 	$text_link       = get_sub_field( 'text_link' );
 	$aside_lead      = get_sub_field( 'aside_lead' );
 	$aside_link      = get_sub_field( 'aside_link' );
@@ -44,7 +45,10 @@
 					</div>
 				<?php endif; ?>
 				<?php if ( $note ) : ?>
-					<p class="text-sidebar__note"><?php echo nl2br( esc_html( $note ) ); ?></p>
+					<div class="text-sidebar__note">
+						<?php if ( $note_title ) : ?><h3 class="text-sidebar__note-title"><?php echo esc_html( $note_title ); ?></h3><?php endif; ?>
+						<p><?php echo nl2br( esc_html( $note ) ); ?></p>
+					</div>
 				<?php endif; ?>
 			</div>
 			<?php if ( $has_sidebar || ! empty( $aside_link['url'] ) ) : ?>
