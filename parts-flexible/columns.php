@@ -8,7 +8,7 @@
 	$btn   = ( 'section--dark' === $bg ) ? 'light' : 'primary';
 	if ( $items ) { ?>
 	<section data-group="columns" class="repeatable repeatable--columns repeatable--columns-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
-		<div class="wrapper">
+		<div class="wrapper wrapper--content">
 			<?php if ( $title || $intro ) : ?>
 				<div class="section-header section-header--wide reveal">
 					<?php if ( $title ) : ?>
