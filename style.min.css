@@ -538,7 +538,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .grantee-row__geo{font-size:16px}
 .lb-sites-section{padding:96px 0 112px}
 .lb-map-section{padding:112px 0}
-.lb-map{min-height:520px}
+.lb-map{min-height:440px}
 .contact-info{padding:56px 0}
 .contact-form-section{padding:96px 0}
 .contact-form__panel{padding:44px 44px 48px}
@@ -577,7 +577,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .form-section{grid-template-columns:5fr 7fr;gap:8%}
 .form-section--form-only{grid-template-columns:minmax(0,760px)}
 .lb-sites{grid-template-columns:repeat(3,minmax(0,1fr))}
-.lb-map-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch}
+.lb-map-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;-webkit-box-align:center;-ms-flex-align:center;align-items:center}
 .contact-form{grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:56px;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch}
 .contact-form--no-map{display:block}
 .values-tiles{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:56px;-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch}
@@ -603,6 +603,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .photo-tile__body{height:240px;gap:14px;padding:40px 32px}
 .photo-tile__title{font-size:34px}
 .lb-sites{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lb-map-wrap{gap:80px}
 .contact-info__list{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:40px}
 .contact-info__list--aside{display:grid;gap:22px 32px}
 .values-tiles{gap:80px}

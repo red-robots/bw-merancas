@@ -248,7 +248,7 @@ jQuery(document).ready(function ($) {
 		function leafletEngine() {
 			var markers = {};
 			var bounds = [];
-			var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
+			var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 }); // quarter steps: the pins fill the smaller map
 			// OpenStreetMap's own tiles: free, no key (credit line required). Greyed in CSS (.lb-map).
 			L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 				maxZoom: 19,

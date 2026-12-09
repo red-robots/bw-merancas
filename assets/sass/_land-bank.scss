@@ -100,7 +100,8 @@ $sand: #E4DCCB;
 .lb-map-wrap {
 	display: grid;
 	gap: 40px;
-	@include mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: stretch; }
+	@include mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+	@include desk { gap: 80px; }
 }
 .lb-map-text {
 	display: flex;
@@ -127,7 +128,7 @@ $sand: #E4DCCB;
 	border-radius: 16px;
 	overflow: hidden;
 	background: #E9E3F1;
-	@include tab { min-height: 520px; }
+	@include tab { min-height: 440px; } // smaller map (designer, 2026-12-09)
 	&__canvas { position: absolute; inset: 0; z-index: 1; font-family: $font_body; }
 	&__all {
 		position: absolute;
