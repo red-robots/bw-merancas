@@ -80,6 +80,9 @@ $rule-warm: #E4DCCB;
 		@include tab { font-size: 18px; line-height: 1.8; }
 		p { margin: 0; }
 		p + p, ul + p, p + ul, ol + p, p + ol { margin-top: 22px; }
+		// headings typed into the text (Are We A Match: "How the Process Works")
+		h2, h3 { margin: 0 0 18px; @include tab { margin-bottom: 22px; } }
+		* + h2, * + h3 { margin-top: 36px; }
 		ul, ol { margin: 0; padding-left: 1.2em; }
 		li + li { margin-top: 8px; }
 		// a numbered list becomes steps: purple number circle + "Step 1" label (Are We A Match)
