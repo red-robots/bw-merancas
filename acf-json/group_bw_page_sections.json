@@ -1882,6 +1882,23 @@
                             "parent_layout": "layout_bw_text_sidebar"
                         },
                         {
+                            "key": "field_bw_text_sidebar_text_link",
+                            "label": "Text link",
+                            "name": "text_link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Optional. A bold underlined link with an arrow, above the buttons (e.g. Check your eligibility).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_bw_text_sidebar"
+                        },
+                        {
                             "key": "field_bw_text_sidebar_buttons",
                             "label": "Buttons",
                             "name": "buttons",
@@ -1991,7 +2008,7 @@
                             "name": "sidebar_text",
                             "aria-label": "",
                             "type": "wysiwyg",
-                            "instructions": "",
+                            "instructions": "A bulleted list here gets purple dots.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3303,5 +3320,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796822834
+    "modified": 1796823062
 }

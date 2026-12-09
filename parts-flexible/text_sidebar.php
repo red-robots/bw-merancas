@@ -1,14 +1,16 @@
 <?php if ( get_row_layout() == 'text_sidebar' ) {
-	// A title + longer text on the left (optional buttons and a highlighted note under it), and a
-	// cream box on the right with its own title, text, optional date tiles and the phone and email
-	// from Global Options (Apply: Guidelines + Overview; Grant Proposal: details + Annual Deadlines).
-	// The box goes under the text on tablet and phone. With date tiles the box is a little wider.
+	// A title + longer text on the left (optional arrow link, buttons and a highlighted note), and a
+	// cream box on the right with its own title, text (bullets get purple dots), optional date tiles
+	// and the phone and email from Global Options. Apply: Guidelines + Overview; Grant Proposal:
+	// details + Annual Deadlines; Are We A Match: details + Please Note. The box goes under the text
+	// on tablet and phone. With buttons or date tiles the box is a little wider.
 	$title           = get_sub_field( 'title' );
 	$text            = get_sub_field( 'text' );
 	$sidebar_title   = get_sub_field( 'sidebar_title' );
 	$sidebar_text    = get_sub_field( 'sidebar_text' );
 	$sidebar_contact = get_sub_field( 'sidebar_contact' );
 	$note            = get_sub_field( 'note' );
+	$text_link       = get_sub_field( 'text_link' );
 	$bg              = bellaworks_section_background(); // read section settings before the repeaters
 	$buttons         = get_sub_field( 'buttons' );
 	$dates           = get_sub_field( 'dates' );
@@ -16,7 +18,7 @@
 	$email           = ( $sidebar_contact ) ? bellaworks_option( 'email', '' ) : '';
 	$has_sidebar     = ( $sidebar_title || $sidebar_text || $dates || $phone || $email );
 	$classes         = ( $has_sidebar ) ? '' : ' text-sidebar--single';
-	$classes        .= ( $dates ) ? ' text-sidebar--wide-box' : '';
+	$classes        .= ( $dates || $buttons ) ? ' text-sidebar--wide-box' : ''; // matches the Grant Proposal / AWM designs
 	if ( $title || $text ) { ?>
 	<section data-group="text_sidebar" class="repeatable repeatable--text_sidebar repeatable--text_sidebar-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<div class="wrapper wrapper--content text-sidebar<?php echo esc_attr( $classes ); ?>">
@@ -26,6 +28,10 @@
 				<?php endif; ?>
 				<?php if ( $text ) : ?>
 					<div class="text-sidebar__text"><?php echo wp_kses_post( $text ); ?></div>
+				<?php endif; ?>
+				<?php if ( ! empty( $text_link['url'] ) ) :
+					$link = parse_external_url( $text_link['url'] ); ?>
+					<p class="text-sidebar__link"><a class="arrow-link" href="<?php echo esc_url( $text_link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ); ?>"<?php echo ( '_blank' === $link['target'] ) ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $text_link['title'] ); ?> <span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a></p>
 				<?php endif; ?>
 				<?php if ( $buttons ) : ?>
 					<div class="text-sidebar__buttons">

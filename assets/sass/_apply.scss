@@ -49,6 +49,7 @@ $rule-warm: #E4DCCB;
 	// with date tiles the box needs more room (Grant Proposal)
 	&--wide-box { @include mid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 	&__main { display: flex; flex-direction: column; gap: 22px; }
+	&__link { margin: 0; font-size: 17px; @include tab { font-size: 18px; } }
 	&__buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
 	&__note {
 		margin: 12px 0 0;
@@ -89,7 +90,11 @@ $rule-warm: #E4DCCB;
 		color: $text;
 		@include tab { font-size: 17px; }
 		p { margin: 0; }
-		p + p { margin-top: 20px; }
+		p + p, p + ul, ul + p { margin-top: 20px; }
+		// bullets: small purple dots (AWM "Please Note")
+		ul { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+		li { position: relative; padding-left: 32px; line-height: 1.7; }
+		li::before { content: ""; position: absolute; top: 0.68em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: $brand; }
 	}
 	&__dates {
 		display: grid;
@@ -118,3 +123,20 @@ $rule-warm: #E4DCCB;
 	}
 }
 .section--gray .text-sidebar__box { background: $white; }
+
+// Bold purple link with a lavender underline and an arrow that nudges on hover (AWM "Check your eligibility")
+.arrow-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding-bottom: 2px;
+	border-bottom: 1.5px solid $ring;
+	color: $brand;
+	font-weight: 600;
+	text-decoration: none;
+	transition: border-color 0.2s ease;
+	&:hover, &:focus-visible { border-color: $brand; color: $brand; }
+	&__arrow { transition: transform 0.25s ease; }
+	&:hover &__arrow, &:focus-visible &__arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .arrow-link__arrow { transition: none; } }
