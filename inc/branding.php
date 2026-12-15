@@ -4,7 +4,7 @@
  *
  * Drop these into /images and they are picked up automatically:
  *   favicon.svg, favicon-32.png, favicon-192.png, favicon.ico, apple-touch-icon.png (180x180)
- *   logo-login.svg (login screen logo, light version for the dark background)
+ *   logo-login.png (login screen logo: white copy of logo-stacked.png for the purple background)
  *
  * @package bellaworks
  */
@@ -59,13 +59,13 @@ add_action( 'after_setup_theme', 'bellaworks_favicon_setup' );
  */
 function bellaworks_login_styles() {
 	$c        = bellaworks_login_colors();
-	$logo     = get_template_directory() . '/images/logo-login.svg';
-	$logo_url = file_exists( $logo ) ? get_template_directory_uri() . '/images/logo-login.svg' : '';
+	$logo     = get_template_directory() . '/images/logo-login.png';
+	$logo_url = file_exists( $logo ) ? get_template_directory_uri() . '/images/logo-login.png' : '';
 	?>
 	<style>
 		body.login { background: <?php echo esc_html( $c['background'] ); ?>; }
 		<?php if ( $logo_url ) : ?>
-		.login h1 a { background-image: url('<?php echo esc_url( $logo_url ); ?>'); background-size: contain; background-position: center; width: 260px; height: 110px; }
+		.login h1 a { background-image: url('<?php echo esc_url( $logo_url ); ?>'); background-size: contain; background-position: center; width: 160px; height: 162px; margin-bottom: 28px; }
 		<?php endif; ?>
 		.login #backtoblog a, .login #nav a { color: <?php echo esc_html( $c['link'] ); ?>; }
 		.login #backtoblog a:hover, .login #nav a:hover { color: #fff; }
