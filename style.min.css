@@ -700,6 +700,11 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .history__top{gap:80px}
 .people{gap:72px}
 .text-sidebar{gap:72px}
+}@media(max-width:599px){.site-footer{text-align:center}
+.site-footer__cols{justify-items:center}
+.site-footer__intro{-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:auto;margin-right:auto}
+.site-footer__col,.site-footer__item{-webkit-box-align:center;-ms-flex-align:center;align-items:center}
+.site-footer__legal,.site-footer__links{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
 }@-webkit-keyframes btnNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}
 50%{-webkit-transform:translateX(5px);transform:translateX(5px)}
 }@keyframes btnNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}

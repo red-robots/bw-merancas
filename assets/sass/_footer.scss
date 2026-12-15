@@ -56,3 +56,14 @@
 	}
 	&__links { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
 }
+
+// Phones (one column): everything centered (designer, 2026-12-15)
+@media (max-width: 599px) {
+	.site-footer {
+		text-align: center;
+		&__cols { justify-items: center; }
+		&__intro { align-items: center; margin-left: auto; margin-right: auto; }
+		&__col, &__item { align-items: center; }
+		&__legal, &__links { justify-content: center; }
+	}
+}
