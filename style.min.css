@@ -481,6 +481,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .section--dark .person__name{color:#fff}
 .section--dark .person__role{color:#c9b6e0}
 .section:not(.section--dark) .people__rule{background:#e4dccb}
+.page-slug-about .columns__text,.page-slug-about .person__role{font-size:17px}
 .columns-section--top{position:relative;overflow:hidden}
 .columns-section--top .section-header{gap:18px}
 .columns-section--top .columns-section__title{color:#fff;font-weight:600;font-size:clamp(38px,4vw,54px);line-height:1.15}
@@ -737,6 +738,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .people{gap:72px}
 .text-sidebar{gap:72px}
 }@media(max-width:819px){.home .section-intro,.home .text-image__text p{font-size:17px}
+.page-slug-about .section-intro,.page-slug-about .history__text,.page-slug-about .story-part__body{font-size:17px}
 }@media(max-width:599px){.site-footer{text-align:center}
 .site-footer__cols{justify-items:center}
 .site-footer__intro{-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:auto;margin-right:auto}

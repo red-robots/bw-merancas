@@ -18,6 +18,11 @@ function bellaworks_body_classes( $classes ) {
 
 	$classes[] = ( is_front_page() || is_home() ) ? 'homepage' : 'subpage';
 
+	// Page slug, for page-only style tweaks that survive a database move (e.g. page-slug-about).
+	if ( is_page() ) {
+		$classes[] = 'page-slug-' . sanitize_html_class( get_post_field( 'post_name', get_queried_object_id() ) );
+	}
+
 	$browsers  = array( 'is_iphone', 'is_chrome', 'is_safari', 'is_opera', 'is_gecko', 'is_IE', 'is_edge' );
 	$classes[] = join( ' ', array_filter( $browsers, function ( $browser ) {
 		return ! empty( $GLOBALS[ $browser ] );

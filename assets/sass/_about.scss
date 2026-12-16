@@ -177,3 +177,13 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	.person__role { color: $ring; }
 }
 .section:not(.section--dark) .people__rule { background: $rule-warm; }
+
+// About page: no 16px text in the sections, 17px instead (designer, 2026-12-16). Scoped to the
+// About page (body class from inc/extras.php) so the same layouts elsewhere keep their sizes.
+// Header menu and footer are shared by every page and aren't changed here.
+.page-slug-about {
+	.columns__text, .person__role { font-size: 17px; }
+	@media (max-width: 819px) { // phones: these are already larger from tablet up
+		.section-intro, .history__text, .story-part__body { font-size: 17px; }
+	}
+}
