@@ -208,8 +208,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-image--circle .text-image__photo img{border-radius:50%}
 .section--dark .text-image__subtitle{color:#e7ddf3}
 .section--dark .text-image__content{color:#e7ddf3}
-.photo-tiles-section{padding-top:48px;padding-bottom:0}
-.photo-tiles-section .section-header{margin-bottom:32px;padding:0 36px}
+.photo-tiles-section{padding-top:56px;padding-bottom:0}
+.photo-tiles-section .section-header{margin-bottom:48px;padding:0 36px}
 .photo-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .photo-tile{position:relative;display:block;height:320px;overflow:hidden;color:#fff;text-decoration:none}
 .photo-tile--purple{background:#2e1550}
@@ -615,8 +615,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .text-image__subtitle{margin-top:-6px;font-size:22px;line-height:1.45}
 .text-image__content{font-size:18px;line-height:1.75}
 .text-image__button{margin-top:6px}
-.photo-tiles-section{padding-top:64px;padding-bottom:4px}
-.photo-tiles-section .section-header{max-width:824px;margin-bottom:48px;padding:0 32px}
+.photo-tiles-section{padding-top:86px;padding-bottom:4px}
+.photo-tiles-section .section-header{max-width:824px;margin-bottom:70px;padding:0 32px}
 .columns{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-top:16px}
 .columns__item{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;gap:18px;padding:0 40px;text-align:left;border-top:0;border-left:1px solid rgba(248,243,234,0.35)}
 .columns__item:first-child{padding-left:0;border-left:0}
