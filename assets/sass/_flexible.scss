@@ -40,51 +40,53 @@
 
 // ---------- Hero ----------
 .hero {
+	// Phones: photo as its own 3:2 band (only a sliver cropped from each side, so people stay
+	// in frame), headline on purple below. Tablet and up: shorter banner, about 480px
+	// (designer, 2026-12-16), headline over the photo; it grows a little on very wide screens
+	// so a short, wide strip doesn't cut off heads.
 	position: relative;
-	display: flex;
-	align-items: flex-end;
-	min-height: 420px;
 	overflow: hidden;
 	background: $brand;
 	color: $white;
-	@include tab { align-items: center; justify-content: center; min-height: 640px; }
+	@include tab { display: flex; align-items: center; justify-content: center; min-height: unquote("max(480px, 27vw)"); }
 	&__img {
-		position: absolute;
-		inset: 0;
-		width: 100%; height: 100%;
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
 		object-fit: cover;
-		object-position: 62% 68%;
-		@include tab { object-position: center 68%; }
+		object-position: center 40%;
+		@include tab { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: center 36%; }
 	}
 	// purple wash + gradient behind the headline (comp: 25% #52367A, then a gradient)
 	&__wash {
 		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, rgba($brand-dark, 0.8) 0%, rgba($brand, 0.4) 38%, rgba($brand, 0) 65%);
+		inset: 0 0 auto;
+		aspect-ratio: 3 / 2; // phones: tint the photo band only
 		&::before { content: ""; position: absolute; inset: 0; background: $brand-tint; opacity: 0.25; }
-		@include tab { background: linear-gradient(to left, rgba($brand-dark, 0.65) 0%, rgba($brand, 0.35) 28%, rgba($brand, 0) 52%); }
+		@include tab { inset: 0; aspect-ratio: auto; background: linear-gradient(to left, rgba($brand-dark, 0.65) 0%, rgba($brand, 0.35) 28%, rgba($brand, 0) 52%); }
 	}
 	&--text-left &__wash { @include tab { background: linear-gradient(to right, rgba($brand-dark, 0.65) 0%, rgba($brand, 0.35) 28%, rgba($brand, 0) 52%); } }
 	&__inner {
 		position: relative;
 		width: 100%;
 		max-width: $wrapper + ($gutter * 2);
-		padding: 40px 36px 44px;
-		@include tab { display: flex; justify-content: flex-end; padding: 96px $gutter; }
+		padding: 32px 36px 44px;
+		@include tab { display: flex; justify-content: flex-end; padding: 56px $gutter; }
 	}
 	&--text-left &__inner { @include tab { justify-content: flex-start; } }
 	&__content { max-width: 100%; }
 	&__title {
 		color: $white;
 		font-weight: 600;
-		font-size: clamp(34px, 4vw, 54px);
+		font-size: clamp(32px, 4vw, 54px);
 		line-height: 1.15;
-		text-shadow: 0 2px 18px rgba($black, 0.45);
+		@include tab { text-shadow: 0 2px 18px rgba($black, 0.45); }
 		// the comp breaks the headline into short lines on desktop only
 		br { display: none; @include tab { display: inline; } }
 	}
-	&__text { max-width: 32em; margin-top: 18px; font-size: 18px; text-shadow: 0 1px 10px rgba($black, 0.4); }
-	&__button { margin-top: 28px; }
+	&__text { max-width: 32em; margin-top: 18px; font-size: 18px; @include tab { text-shadow: 0 1px 10px rgba($black, 0.4); } }
+	&__button { margin-top: 24px; @include tab { margin-top: 28px; } }
 }
 
 // ---------- Text + Image ----------
