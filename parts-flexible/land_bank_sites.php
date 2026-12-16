@@ -21,7 +21,7 @@
 			<?php if ( $title || $intro ) : ?>
 				<div class="lb-sites-head reveal">
 					<?php if ( $title ) : ?>
-						<h2 class="lb-sites-head__title"><?php if ( 'granted' === $show ) : ?><span class="lb-sites-head__icon" aria-hidden="true">&#10003;</span><?php endif; ?><?php echo esc_html( $title ); ?> <span class="lb-sites-head__count">(<?php echo (int) count( $sites ); ?>)</span></h2>
+						<h2 class="lb-sites-head__title"><?php if ( 'granted' === $show ) : ?><span class="lb-sites-head__icon" aria-hidden="true">&#10003;</span><?php endif; ?><?php echo esc_html( $title ); ?></h2>
 					<?php endif; ?>
 					<?php if ( $intro ) : ?>
 						<p class="lb-sites-head__text"><?php echo wp_kses_post( $intro ); ?></p>

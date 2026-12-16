@@ -209,7 +209,6 @@ $sand: #E4DCCB;
 		line-height: 1.15;
 		color: $ink;
 	}
-	&__count { font-family: $font_body; font-size: 0.5em; font-weight: 500; color: $muted; }
 	&__icon {
 		@include lb-num;
 		width: 30px;
