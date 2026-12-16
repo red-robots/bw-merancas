@@ -1468,33 +1468,12 @@
                             "parent_layout": "layout_bw_history"
                         },
                         {
-                            "key": "field_bw_history_more_label",
-                            "label": "Open button text",
-                            "name": "more_label",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "60",
-                                "class": "",
-                                "id": ""
-                            },
-                            "placeholder": "Read our full history",
-                            "default_value": "Read our full history",
-                            "maxlength": "",
-                            "prepend": "",
-                            "append": "",
-                            "parent_layout": "layout_bw_history"
-                        },
-                        {
                             "key": "field_bw_history_story",
                             "label": "Full story",
                             "name": "story",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Hidden until the visitor opens it. Leave empty for no \"read more\".",
+                            "instructions": "Shown in full under the intro (always open).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3532,5 +3511,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797379682
+    "modified": 1797379888
 }

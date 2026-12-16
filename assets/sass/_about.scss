@@ -86,7 +86,15 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	}
 	&__text { font-size: 16px; line-height: 1.7; color: $text; @include tab { font-size: 18px; line-height: 1.75; } }
 	&__more { border-top: 1px solid $rule-warm; }
-	&__story.accordion__panel { padding: 0 4px 8px; }
+	&__story {
+		.story-part__body {
+			p { margin: 0; }
+			p + p { margin-top: 14px; }
+			strong { color: $ink; }
+			a { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $brand; } }
+			ul, ol { margin: 14px 0 0 1.2em; }
+		}
+	}
 }
 .milestones {
 	display: grid;

@@ -1,16 +1,12 @@
 <?php if ( get_row_layout() == 'history' ) {
-	// Title + intro beside a row of milestones (year + line), then an optional "read more"
-	// that opens the full story: titled parts, each with text and an optional list of dates.
-	// The open/close uses the FAQ accordion (custom.js .js-accordion-toggle).
+	// Title + intro beside an optional photo and milestones (year + line), then the full story,
+	// always open (designer, 2026-12-15): titled parts, each with text and an optional list of dates.
 	$title      = get_sub_field( 'title' );
 	$text       = get_sub_field( 'text' );
 	$photo      = get_sub_field( 'photo' );
-	$more_label = get_sub_field( 'more_label' );
-	$more_label = ( $more_label ) ? $more_label : __( 'Read our full history', 'bellaworks' );
 	$bg         = bellaworks_section_background(); // read section settings before the repeaters
 	$milestones = get_sub_field( 'milestones' );
 	$story      = get_sub_field( 'story' );
-	$panel_id   = 'history-' . $ctr;
 	if ( $title || $milestones || $story ) { ?>
 	<section data-group="history" class="repeatable repeatable--history repeatable--history-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<div class="wrapper history">
@@ -49,15 +45,7 @@
 				<?php endif; ?>
 			</div>
 			<?php if ( $story ) : ?>
-				<div class="accordion history__more reveal reveal--fade" style="--reveal-i: 4">
-					<div class="accordion__item">
-						<h3 class="accordion__question">
-							<button type="button" class="accordion__toggle js-accordion-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
-								<span class="accordion__q"><?php echo esc_html( $more_label ); ?></span>
-								<span class="accordion__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="accordion__v" d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
-							</button>
-						</h3>
-						<div id="<?php echo esc_attr( $panel_id ); ?>" class="accordion__panel history__story" hidden>
+				<div class="history__more history__story reveal reveal--fade" style="--reveal-i: 4">
 							<?php foreach ( $story as $part ) : ?>
 								<div class="story-part">
 									<?php if ( $part['title'] ) : ?>
@@ -75,8 +63,6 @@
 									</div>
 								</div>
 							<?php endforeach; ?>
-						</div>
-					</div>
 				</div>
 			<?php endif; ?>
 		</div>
