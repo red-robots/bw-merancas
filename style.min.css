@@ -254,7 +254,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .cta-band__text{color:#fff;font-size:clamp(26px,2.6vw,34px)}
 .form-section{display:grid;gap:40px}
 .form-section__text .entry-content{margin-top:20px}
-.photo-tiles-section .photo-tile__text{font-size:18px}
+.home .photo-tiles-section .photo-tile__text{font-size:17px}
+.home .columns__subtitle,.home .columns__text{font-size:17px}
 .page-band{position:relative;overflow:hidden;padding:64px 36px 56px;background:#3d1c66;text-align:center}
 .page-band__inner{position:relative;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:18px;max-width:900px;margin:0 auto}
 .page-band__title{color:#fff;font-weight:600;font-size:clamp(38px,4vw,54px);line-height:1.15}
@@ -735,6 +736,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .history__top{gap:80px}
 .people{gap:72px}
 .text-sidebar{gap:72px}
+}@media(max-width:819px){.home .section-intro,.home .text-image__text p{font-size:17px}
 }@media(max-width:599px){.site-footer{text-align:center}
 .site-footer__cols{justify-items:center}
 .site-footer__intro{-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:auto;margin-right:auto}

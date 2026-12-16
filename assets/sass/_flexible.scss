@@ -297,5 +297,13 @@
 	&__text .entry-content { margin-top: 20px; }
 }
 
-// Home Core Interest tiles: subtext 2px larger (designer, 2026-12-16). The About tiles keep 16px.
-.photo-tiles-section .photo-tile__text { font-size: 18px; }
+// Homepage: no 16px text in the sections, 17px instead (designer, 2026-12-16). Scoped to the
+// homepage (body.home) so the same layouts on other pages keep their sizes. Header menu and
+// footer are shared by every page and aren't changed here.
+.home {
+	.photo-tiles-section .photo-tile__text { font-size: 17px; } // Core Interest tile subtext
+	.columns__subtitle, .columns__text { font-size: 17px; }      // How to Apply
+	@media (max-width: 819px) {                                  // phones: these are larger from tablet up
+		.section-intro, .text-image__text p { font-size: 17px; }
+	}
+}
