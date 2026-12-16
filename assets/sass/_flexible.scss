@@ -296,3 +296,6 @@
 	&--form-only { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
 	&__text .entry-content { margin-top: 20px; }
 }
+
+// Home Core Interest tiles: subtext 2px larger (designer, 2026-12-16). The About tiles keep 16px.
+.photo-tiles-section .photo-tile__text { font-size: 18px; }
