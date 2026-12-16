@@ -1,22 +1,45 @@
 <?php if ( get_row_layout() == 'land_bank_sites' ) {
 	// A card for every published Land Bank Site (inc/land-bank.php), numbered like the pins
 	// on the Land Bank Map. "View on map" jumps to the map zoomed to that site (custom.js).
-	$sites     = bellaworks_land_bank_sites();
+	// "Show" picks a group (In Holding / Granted) so the page can list them as two sections;
+	// the title falls back to the group name from Global Options → Land Bank.
+	$show      = get_sub_field( 'show' );
+	$show      = in_array( $show, array( 'holding', 'granted' ), true ) ? $show : 'all';
+	$title     = trim( (string) get_sub_field( 'title' ) );
+	$title     = ( '' === $title && 'all' !== $show ) ? bellaworks_land_bank_label( $show ) : $title;
+	$intro     = get_sub_field( 'text' );
+	$granted   = bellaworks_land_bank_label( 'granted' );
+	$sites     = array_values( array_filter( bellaworks_land_bank_sites(), function ( $s ) use ( $show ) {
+		return 'all' === $show || $s['status'] === $show;
+	} ) );
 	$link_text = get_sub_field( 'link_text' );
 	$link_text = ( $link_text ) ? $link_text : __( 'View on map', 'bellaworks' );
 
 	if ( $sites ) { ?>
-	<section data-group="land_bank_sites" class="repeatable repeatable--land_bank_sites repeatable--land_bank_sites-<?php echo (int) $ctr; ?> section lb-sites-section js-reveal">
+	<section data-group="land_bank_sites" class="repeatable repeatable--land_bank_sites repeatable--land_bank_sites-<?php echo (int) $ctr; ?> section lb-sites-section lb-sites-section--<?php echo esc_attr( $show ); ?> js-reveal">
 		<div class="wrapper wrapper--content">
+			<?php if ( $title || $intro ) : ?>
+				<div class="lb-sites-head reveal">
+					<?php if ( $title ) : ?>
+						<h2 class="lb-sites-head__title"><?php if ( 'granted' === $show ) : ?><span class="lb-sites-head__icon" aria-hidden="true">&#10003;</span><?php endif; ?><?php echo esc_html( $title ); ?> <span class="lb-sites-head__count">(<?php echo (int) count( $sites ); ?>)</span></h2>
+					<?php endif; ?>
+					<?php if ( $intro ) : ?>
+						<p class="lb-sites-head__text"><?php echo wp_kses_post( $intro ); ?></p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 			<ul class="lb-sites">
 				<?php foreach ( $sites as $i => $s ) :
 					$photo = $s['photo']; ?>
-					<li class="lb-card reveal" style="--reveal-i: <?php echo (int) $i % 3; ?>">
+					<li class="lb-card<?php echo ( 'granted' === $s['status'] ) ? ' lb-card--granted' : ''; ?> reveal" style="--reveal-i: <?php echo (int) $i % 3; ?>">
 						<div class="lb-card__photo">
 							<?php if ( $photo ) : ?>
 								<img src="<?php echo esc_url( isset( $photo['sizes']['large'] ) ? $photo['sizes']['large'] : $photo['url'] ); ?>" alt="<?php echo esc_attr( $photo['alt'] ? $photo['alt'] : sprintf( __( 'The %s site', 'bellaworks' ), $s['name'] ) ); ?>" loading="lazy" width="<?php echo (int) ( isset( $photo['sizes']['large-width'] ) ? $photo['sizes']['large-width'] : $photo['width'] ); ?>" height="<?php echo (int) ( isset( $photo['sizes']['large-height'] ) ? $photo['sizes']['large-height'] : $photo['height'] ); ?>">
 							<?php else : ?>
 								<span class="lb-card__placeholder" aria-hidden="true"><?php echo (int) $s['number']; ?></span>
+							<?php endif; ?>
+							<?php if ( 'granted' === $s['status'] ) : ?>
+								<span class="lb-card__tag"><span aria-hidden="true">&#10003;</span> <?php echo esc_html( $granted ); ?></span>
 							<?php endif; ?>
 						</div>
 						<div class="lb-card__body">
@@ -24,6 +47,9 @@
 								<h3 class="lb-card__title"><?php echo esc_html( $s['name'] ); ?></h3>
 								<span class="lb-num" aria-label="<?php echo esc_attr( sprintf( __( 'Map pin %d', 'bellaworks' ), $s['number'] ) ); ?>"><?php echo (int) $s['number']; ?></span>
 							</div>
+							<?php if ( $s['granted_to'] ) : ?>
+								<p class="lb-card__granted-to"><?php echo esc_html( $s['granted_to'] ); ?></p>
+							<?php endif; ?>
 							<dl class="lb-card__facts">
 								<?php if ( $s['pids'] ) : ?>
 									<div>

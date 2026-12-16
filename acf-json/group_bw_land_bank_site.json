@@ -11,7 +11,11 @@
             "instructions": "Landscape photo, at least 800 × 600px.",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "30", "class": "", "id": "" },
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
             "return_format": "array",
             "library": "all",
             "preview_size": "medium",
@@ -32,7 +36,11 @@
             "instructions": "Mecklenburg County parcel IDs, separated by commas. The map pin is placed from these when you save.",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "45", "class": "", "id": "" },
+            "wrapper": {
+                "width": "45",
+                "class": "",
+                "id": ""
+            },
             "default_value": "",
             "maxlength": "",
             "placeholder": "22109102, 22103220",
@@ -48,7 +56,60 @@
             "instructions": "As it should read on the card, e.g. 1.5",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "25", "class": "", "id": "" },
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_bw_lbs_status",
+            "label": "Status",
+            "name": "status",
+            "type": "button_group",
+            "instructions": "Which group the site shows in on the Equitable Housing page. The group names are set in Global Options → Land Bank.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "holding": "In Holding",
+                "granted": "Granted"
+            },
+            "default_value": "holding",
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal"
+        },
+        {
+            "key": "field_bw_lbs_granted_to",
+            "label": "Granted to",
+            "name": "granted_to",
+            "type": "text",
+            "instructions": "Optional. Shown on the card, e.g. \"Habitat for Humanity · 2025\".",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_bw_lbs_status",
+                        "operator": "==",
+                        "value": "granted"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -64,7 +125,11 @@
             "instructions": "Only needed for a site without PIDs or outside Mecklenburg County. Not shown on the page.",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "", "class": "", "id": "" },
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "default_value": "",
             "maxlength": "",
             "placeholder": "Street, City, State ZIP",
@@ -80,7 +145,11 @@
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "", "class": "", "id": "" },
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "message": "Filled in automatically from the PIDs (or address) when you save. To move the pin by hand, type new numbers here and check \"Keep my pin\".",
             "new_lines": "",
             "esc_html": 0
@@ -94,7 +163,11 @@
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "35", "class": "", "id": "" },
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
             "default_value": "",
             "min": "",
             "max": "",
@@ -112,7 +185,11 @@
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "35", "class": "", "id": "" },
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
             "default_value": "",
             "min": "",
             "max": "",
@@ -130,7 +207,11 @@
             "instructions": "Don't look up the pin again from the PIDs.",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": { "width": "30", "class": "", "id": "" },
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
             "message": "",
             "default_value": 0,
             "ui": 1,
@@ -156,5 +237,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796800000
+    "modified": 1797379154
 }

@@ -17,9 +17,11 @@
 				'pidLabel' => ( 1 === count( $s['pids'] ) ) ? 'PID' : 'PIDs',
 				'lat'   => $s['lat'],
 				'lng'   => $s['lng'],
+				'granted' => ( 'granted' === $s['status'] ) ? bellaworks_land_bank_label( 'granted' ) : '',
 			);
 		}
 	}
+	$has_granted = (bool) array_filter( wp_list_pluck( $pins, 'granted' ) );
 	// Only the first map section on the page gets id="map".
 	$id = empty( $GLOBALS['bellaworks_map_id_used'] ) ? ' id="map"' : '';
 	$GLOBALS['bellaworks_map_id_used'] = true; ?>
@@ -45,10 +47,18 @@
 					</div>
 				<?php endif; ?>
 			</div>
+			<div class="lb-map-col">
 			<div class="lb-map reveal reveal--fade" style="--reveal-i: 2">
 				<div class="lb-map__canvas js-lb-map" data-provider="<?php echo bellaworks_google_maps_key() ? 'google' : 'osm'; ?>" data-sites="<?php echo esc_attr( wp_json_encode( $pins ) ); ?>" role="region" aria-label="<?php echo esc_attr( sprintf( _n( 'Map of %d land bank site', 'Map of all %d land bank sites', count( $pins ), 'bellaworks' ), count( $pins ) ) ); ?>"></div>
 				<button type="button" class="lb-map__all js-lb-all" hidden><?php esc_html_e( 'Show all sites', 'bellaworks' ); ?></button>
 				<noscript><p class="lb-map__noscript"><?php esc_html_e( 'Turn on JavaScript to see the map.', 'bellaworks' ); ?></p></noscript>
+			</div>
+			<?php if ( $has_granted ) : // Key for the two pin colors ?>
+				<ul class="lb-map-key reveal reveal--fade" style="--reveal-i: 3">
+					<li><span class="lb-map-key__dot" aria-hidden="true"></span><?php echo esc_html( bellaworks_land_bank_label( 'holding' ) ); ?></li>
+					<li><span class="lb-map-key__dot lb-map-key__dot--granted" aria-hidden="true"></span><?php echo esc_html( bellaworks_land_bank_label( 'granted' ) ); ?></li>
+				</ul>
+			<?php endif; ?>
 			</div>
 		</div>
 	</section>

@@ -377,6 +377,27 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-map .gm-style .gm-style-iw{font-family:"Source Sans 3",Arial,sans-serif}
 .lb-map .gm-style .lb-popup{padding:2px 4px 4px;font-size:14px;line-height:1.5;color:#4a4550}
 .lb-map .gm-style .lb-popup p{margin:0}
+.lb-sites-section--holding+.lb-sites-section--granted{padding-top:0}
+.lb-sites-section--holding:has(+.lb-sites-section--granted){padding-bottom:56px}
+.lb-sites-head{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px;margin-bottom:28px}
+.lb-sites-head__title{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:clamp(28px,2.6vw,36px);line-height:1.15;color:#24212a}
+.lb-sites-head__count{font-family:"Source Sans 3",Arial,sans-serif;font-size:.5em;font-weight:500;color:#4a4550}
+.lb-sites-head__icon{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;-webkit-box-flex:0;-ms-flex:none;flex:none;width:32px;height:32px;border-radius:50%;background:#3d1c66;color:#fff;font-family:"Source Sans 3",Arial,sans-serif;font-size:15px;font-weight:700;line-height:1;width:30px;height:30px;background:#8c5a12;font-size:15px}
+.lb-sites-head__text{margin:0;max-width:46em;font-size:17px;line-height:1.65;color:#3a3a3a}
+.lb-card--granted{border-color:rgba(140,90,18,0.35);-webkit-box-shadow:inset 0 4px 0 #8c5a12;box-shadow:inset 0 4px 0 #8c5a12}
+.lb-card--granted .lb-num{background:#8c5a12}
+.lb-card--granted .lb-card__photo{-webkit-box-shadow:inset 0 4px 0 #8c5a12;box-shadow:inset 0 4px 0 #8c5a12}
+.lb-card--granted .lb-card__placeholder{color:rgba(140,90,18,0.35)}
+.lb-card--granted .lb-card__photo{background:#f3ebdd}
+.lb-card__tag{position:absolute;z-index:1;top:14px;left:14px;display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#8c5a12;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;-webkit-box-shadow:0 4px 12px rgba(36,33,42,0.18);box-shadow:0 4px 12px rgba(36,33,42,0.18)}
+.lb-card__granted-to{margin:-4px 0 0;font-size:15px;font-style:italic;line-height:1.5;color:#8c5a12}
+.lb-pin--granted{background:#8c5a12;-webkit-box-shadow:0 4px 12px rgba(140,90,18,0.4);box-shadow:0 4px 12px rgba(140,90,18,0.4)}
+.lb-popup__tag{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8c5a12}
+.lb-map-col{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:16px}
+.lb-map-key{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:600;color:#e7ddf3}
+.lb-map-key li{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}
+.lb-map-key__dot{width:14px;height:14px;border:2px solid #fff;border-radius:50%;background:#3d1c66}
+.lb-map-key__dot--granted{background:#8c5a12}
 .contact-info{padding:44px 0;background:#f8f3ea}
 .contact-info__list{display:grid;gap:28px 40px;margin:0;padding:0;list-style:none}
 .contact-info__item{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;gap:18px}
@@ -606,6 +627,8 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-sites-section{padding:96px 0 112px}
 .lb-map-section{padding:112px 0}
 .lb-map{min-height:440px}
+.lb-sites-section--holding:has(+.lb-sites-section--granted){padding-bottom:72px}
+.lb-sites-head{margin-bottom:36px}
 .contact-info{padding:56px 0}
 .contact-form-section{padding:96px 0}
 .contact-form__panel{padding:44px 44px 48px}

@@ -162,7 +162,8 @@ jQuery(document).ready(function ($) {
 
 		function esc(s) { return $('<div>').text(s == null ? '' : String(s)).html(); }
 		function popupHtml(s) {
-			return '<p class="lb-popup__name">' + esc(s.name) + '</p>' +
+			return (s.granted ? '<p class="lb-popup__tag">&#10003; ' + esc(s.granted) + '</p>' : '') +
+				'<p class="lb-popup__name">' + esc(s.name) + '</p>' +
 				(s.acres ? '<p class="lb-popup__row"><span class="lb-popup__label">Acres</span>' + esc(s.acres) + '</p>' : '') +
 				(s.pids ? '<p class="lb-popup__row"><span class="lb-popup__label">' + esc(s.pidLabel) + '</span>' + esc(s.pids) + '</p>' : '');
 		}
@@ -192,7 +193,7 @@ jQuery(document).ready(function ($) {
 				var self = this;
 				var btn = document.createElement('button');
 				btn.type = 'button';
-				btn.className = 'lb-pin lb-pin--google';
+				btn.className = 'lb-pin lb-pin--google' + (this.s.granted ? ' lb-pin--granted' : '');
 				btn.textContent = this.s.n;
 				btn.setAttribute('aria-label', this.s.n + '. ' + this.s.name);
 				gm.OverlayView.preventMapHitsAndGesturesFrom(btn);
@@ -261,7 +262,7 @@ jQuery(document).ready(function ($) {
 					title: s.n + '. ' + s.name,
 					alt: s.n + '. ' + s.name,
 					riseOnHover: true,
-					icon: L.divIcon({ className: '', html: '<span class="lb-pin">' + s.n + '</span>', iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -14] })
+					icon: L.divIcon({ className: '', html: '<span class="lb-pin' + (s.granted ? ' lb-pin--granted' : '') + '">' + s.n + '</span>', iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -14] })
 				}).bindPopup(popupHtml(s)).addTo(map);
 				m.on('popupopen', function () { $(m.getElement()).find('.lb-pin').addClass('is-active'); });
 				m.on('popupclose', function () { $(m.getElement()).find('.lb-pin').removeClass('is-active'); });

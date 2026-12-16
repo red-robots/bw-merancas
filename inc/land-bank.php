@@ -159,6 +159,7 @@ function bellaworks_land_bank_columns( $columns ) {
 		'title'   => $columns['title'],
 		'bw_pids' => 'PIDs',
 		'bw_acre' => 'Acres',
+		'bw_status' => 'Status',
 		'bw_pin'  => 'Map pin',
 	);
 }
@@ -179,6 +180,8 @@ function bellaworks_land_bank_column_content( $column, $post_id ) {
 		echo esc_html( get_field( 'pids', $post_id ) );
 	} elseif ( 'bw_acre' === $column ) {
 		echo esc_html( get_field( 'acres', $post_id ) );
+	} elseif ( 'bw_status' === $column ) {
+		echo esc_html( bellaworks_land_bank_label( ( 'granted' === get_field( 'status', $post_id ) ) ? 'granted' : 'holding' ) );
 	} elseif ( 'bw_pin' === $column ) {
 		echo ( get_field( 'lat', $post_id ) && get_field( 'lng', $post_id ) ) ? '&#10003;' : '<strong style="color:#b3261e">Missing</strong>';
 	}
@@ -208,25 +211,47 @@ function bellaworks_land_bank_sites() {
 		'orderby'        => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 		'no_found_rows'  => true,
 	) );
-	$n = 1;
+	// In Holding sites first, then Granted, each in admin order; numbered in that order so
+	// the numbers read 1, 2, 3… down the page and match the map pins.
+	$groups = array( 'holding' => array(), 'granted' => array() );
 	foreach ( $posts as $p ) {
 		$get     = function ( $name ) use ( $p ) {
 			return function_exists( 'get_field' ) ? get_field( $name, $p->ID ) : '';
 		};
+		$status  = ( 'granted' === $get( 'status' ) ) ? 'granted' : 'holding';
 		$pids    = array_values( array_filter( array_map( 'trim', preg_split( '/[,&;]+/', (string) $get( 'pids' ) ) ) ) );
-		$sites[] = array(
-			'id'     => $p->ID,
-			'number' => $n++,
-			'name'   => get_the_title( $p ),
-			'slug'   => $p->post_name,
-			'photo'  => $get( 'photo' ),
-			'pids'   => $pids,
-			'acres'  => (string) $get( 'acres' ),
-			'lat'    => (float) $get( 'lat' ),
-			'lng'    => (float) $get( 'lng' ),
+		$groups[ $status ][] = array(
+			'id'         => $p->ID,
+			'name'       => get_the_title( $p ),
+			'slug'       => $p->post_name,
+			'status'     => $status,
+			'granted_to' => ( 'granted' === $status ) ? trim( (string) $get( 'granted_to' ) ) : '',
+			'photo'      => $get( 'photo' ),
+			'pids'       => $pids,
+			'acres'      => (string) $get( 'acres' ),
+			'lat'        => (float) $get( 'lat' ),
+			'lng'        => (float) $get( 'lng' ),
 		);
 	}
+	$n = 1;
+	foreach ( array_merge( $groups['holding'], $groups['granted'] ) as $s ) {
+		$s['number'] = $n++;
+		$sites[]     = $s;
+	}
 	return $sites;
+}
+
+/**
+ * Group names ("In Holding", "Granted"), editable in Global Options → Land Bank.
+ */
+function bellaworks_land_bank_label( $status ) {
+	$defaults = array(
+		'holding' => __( 'In Holding', 'bellaworks' ),
+		'granted' => __( 'Granted', 'bellaworks' ),
+	);
+	$status = isset( $defaults[ $status ] ) ? $status : 'holding';
+	$label  = trim( (string) bellaworks_option( 'land_bank_label_' . $status, '' ) );
+	return ( '' !== $label ) ? $label : $defaults[ $status ];
 }
 
 /**

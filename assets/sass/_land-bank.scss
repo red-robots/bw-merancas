@@ -185,3 +185,83 @@ $sand: #E4DCCB;
 	.gm-style-iw { font-family: $font_body; }
 	.lb-popup { padding: 2px 4px 4px; font-size: 14px; line-height: 1.5; color: $muted; p { margin: 0; } }
 }
+
+// ------------------------------------------------------------------
+// In Holding / Granted (2026-12-15). Granted = gold: tag on the photo, gold number,
+// gold top edge on the card, gold pin on the map. Group names: Global Options → Land Bank.
+// ------------------------------------------------------------------
+.lb-sites-section--holding + .lb-sites-section--granted { padding-top: 0; } // two lists read as one band
+.lb-sites-section--holding:has(+ .lb-sites-section--granted) { padding-bottom: 56px; @include tab { padding-bottom: 72px; } }
+.lb-sites-head {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 28px;
+	@include tab { margin-bottom: 36px; }
+	&__title {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0;
+		font-family: $font_display;
+		font-weight: 500;
+		font-size: clamp(28px, 2.6vw, 36px);
+		line-height: 1.15;
+		color: $ink;
+	}
+	&__count { font-family: $font_body; font-size: 0.5em; font-weight: 500; color: $muted; }
+	&__icon {
+		@include lb-num;
+		width: 30px;
+		height: 30px;
+		background: $gold;
+		font-size: 15px;
+	}
+	&__text { margin: 0; max-width: 46em; font-size: 17px; line-height: 1.65; color: $text; }
+}
+.lb-card--granted {
+	border-color: rgba($gold, 0.35);
+	box-shadow: inset 0 4px 0 $gold;
+	.lb-num { background: $gold; }
+	.lb-card__photo { box-shadow: inset 0 4px 0 $gold; }
+	.lb-card__placeholder { color: rgba($gold, 0.35); }
+	.lb-card__photo { background: #F3EBDD; }
+}
+.lb-card__tag {
+	position: absolute;
+	z-index: 1;
+	top: 14px;
+	left: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: $gold;
+	color: $white;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	box-shadow: 0 4px 12px rgba($ink, 0.18);
+}
+.lb-card__granted-to { margin: -4px 0 0; font-size: 15px; font-style: italic; line-height: 1.5; color: $gold; }
+
+.lb-pin--granted { background: $gold; box-shadow: 0 4px 12px rgba($gold, 0.4); }
+.lb-popup__tag { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: $gold; }
+
+.lb-map-col { display: flex; flex-direction: column; gap: 16px; }
+.lb-map-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+	font-weight: 600;
+	color: $lavender;
+	li { display: inline-flex; align-items: center; gap: 8px; }
+	&__dot { width: 14px; height: 14px; border: 2px solid $white; border-radius: 50%; background: $brand; }
+	&__dot--granted { background: $gold; }
+}

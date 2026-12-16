@@ -306,6 +306,60 @@
             ]
         },
         {
+            "key": "field_bw_opt_tab_land_bank",
+            "label": "Land Bank",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bw_opt_land_bank_label_holding",
+            "label": "Name for \"In Holding\" sites",
+            "name": "land_bank_label_holding",
+            "type": "text",
+            "instructions": "Used as the group heading on Equitable Housing and in the map key.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "In Holding",
+            "maxlength": "",
+            "placeholder": "In Holding",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_bw_opt_land_bank_label_granted",
+            "label": "Name for \"Granted\" sites",
+            "name": "land_bank_label_granted",
+            "type": "text",
+            "instructions": "Used as the group heading, the tag on granted cards and in the map key.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Granted",
+            "maxlength": "",
+            "placeholder": "Granted",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_bw_opt_tab_maps",
             "label": "Maps",
             "name": "",
@@ -361,5 +415,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796745168
+    "modified": 1797379154
 }

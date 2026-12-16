@@ -3053,6 +3053,67 @@
                             "esc_html": 0
                         },
                         {
+                            "key": "field_bw_land_bank_sites_show",
+                            "label": "Show",
+                            "name": "show",
+                            "type": "button_group",
+                            "instructions": "Use one section per group to show them as two separate lists.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "all": "All sites",
+                                "holding": "In Holding",
+                                "granted": "Granted"
+                            },
+                            "default_value": "all",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal"
+                        },
+                        {
+                            "key": "field_bw_land_bank_sites_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "Leave empty to use the group name from Global Options → Land Bank.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_bw_land_bank_sites_text",
+                            "label": "Intro",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "Optional short line under the title.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "placeholder": "",
+                            "new_lines": "br"
+                        },
+                        {
                             "key": "field_bw_land_bank_sites_link_text",
                             "label": "Card link text",
                             "name": "link_text",
@@ -3447,5 +3508,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796827067
+    "modified": 1797379154
 }
