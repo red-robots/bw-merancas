@@ -1378,6 +1378,30 @@
                             "parent_layout": "layout_bw_history"
                         },
                         {
+                            "key": "field_bw_history_photo",
+                            "label": "Photo",
+                            "name": "photo",
+                            "type": "image",
+                            "instructions": "Optional. Shown to the right of the intro (cropped to 4:3, rounded corners). Landscape works best, about 1200 × 900 or larger.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "preview_size": "medium"
+                        },
+                        {
                             "key": "field_bw_history_milestones",
                             "label": "Milestones",
                             "name": "milestones",
@@ -3508,5 +3532,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797379154
+    "modified": 1797379682
 }

@@ -438,6 +438,9 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .history{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:48px}
 .history__top{display:grid;gap:40px}
 .history__intro{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:18px}
+.history__side{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:40px;min-width:0}
+.history__photo{margin:0;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden;background:#f8f3ea}
+.history__photo img{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}
 .history__text{font-size:16px;line-height:1.7;color:#3a3a3a}
 .history__more{border-top:1px solid #e4dccb}
 .history__story.accordion__panel{padding:0 4px 8px}
@@ -690,6 +693,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .values-tiles--single{grid-template-columns:minmax(0,1fr)}
 .history__top{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:56px;-webkit-box-align:start;-ms-flex-align:start;align-items:start}
 .history__top--single{grid-template-columns:minmax(0,760px)}
+.history__top--photo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);-webkit-box-align:center;-ms-flex-align:center;align-items:center}
 .milestones{padding-top:10px}
 .people{grid-template-columns:var(--people-grid);gap:56px}
 .people__rule{height:auto}

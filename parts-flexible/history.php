@@ -4,6 +4,7 @@
 	// The open/close uses the FAQ accordion (custom.js .js-accordion-toggle).
 	$title      = get_sub_field( 'title' );
 	$text       = get_sub_field( 'text' );
+	$photo      = get_sub_field( 'photo' );
 	$more_label = get_sub_field( 'more_label' );
 	$more_label = ( $more_label ) ? $more_label : __( 'Read our full history', 'bellaworks' );
 	$bg         = bellaworks_section_background(); // read section settings before the repeaters
@@ -13,7 +14,7 @@
 	if ( $title || $milestones || $story ) { ?>
 	<section data-group="history" class="repeatable repeatable--history repeatable--history-<?php echo (int) $ctr; ?> section <?php echo esc_attr( $bg ); ?> js-reveal">
 		<div class="wrapper history">
-			<div class="history__top<?php echo ( $milestones ) ? '' : ' history__top--single'; ?>">
+			<div class="history__top<?php echo ( $milestones || $photo ) ? '' : ' history__top--single'; ?><?php echo ( $photo ) ? ' history__top--photo' : ''; ?>">
 				<?php if ( $title || $text ) : ?>
 					<div class="history__intro reveal">
 						<?php if ( $title ) : ?>
@@ -24,6 +25,16 @@
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
+				<?php if ( $photo || $milestones ) : ?>
+				<div class="history__side">
+				<?php if ( $photo ) :
+					$src = isset( $photo['sizes']['large'] ) ? $photo['sizes']['large'] : $photo['url'];
+					$w   = isset( $photo['sizes']['large-width'] ) ? $photo['sizes']['large-width'] : $photo['width'];
+					$h   = isset( $photo['sizes']['large-height'] ) ? $photo['sizes']['large-height'] : $photo['height']; ?>
+					<figure class="history__photo reveal reveal--fade" style="--reveal-i: 1">
+						<img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $photo['alt'] ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" loading="lazy">
+					</figure>
+				<?php endif; ?>
 				<?php if ( $milestones ) : ?>
 					<ul class="milestones">
 						<?php foreach ( $milestones as $i => $milestone ) : ?>
@@ -33,6 +44,8 @@
 							</li>
 						<?php endforeach; ?>
 					</ul>
+				<?php endif; ?>
+				</div>
 				<?php endif; ?>
 			</div>
 			<?php if ( $story ) : ?>
