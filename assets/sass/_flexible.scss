@@ -148,9 +148,15 @@
 
 // ---------- Photo Tiles ----------
 .photo-tiles-section {
+	// Tighter space around the title + intro (designer, 2026-12-16): was 108px above / 92px below on desktop
+	padding-top: 48px;
 	padding-bottom: 0;
-	@include tab { padding-top: 108px; padding-bottom: 4px; }
-	.section-header { padding: 0 36px; @include tab { max-width: $wrapper-narrow + ($gutter * 2); padding: 0 $gutter 28px; } }
+	@include tab { padding-top: 64px; padding-bottom: 4px; }
+	.section-header {
+		margin-bottom: 32px;
+		padding: 0 36px;
+		@include tab { max-width: $wrapper-narrow + ($gutter * 2); margin-bottom: 48px; padding: 0 $gutter; }
+	}
 }
 .photo-tiles {
 	display: grid;
