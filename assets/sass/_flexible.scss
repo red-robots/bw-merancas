@@ -41,14 +41,13 @@
 // ---------- Hero ----------
 .hero {
 	// Phones: photo as its own 3:2 band (only a sliver cropped from each side, so people stay
-	// in frame), headline on purple below. Tablet and up: shorter banner, about 480px
-	// (designer, 2026-12-16), headline over the photo; it grows a little on very wide screens
-	// so a short, wide strip doesn't cut off heads.
+	// in frame), headline on purple below (designer, 2026-12-16). Tablet and up: 640px banner,
+	// headline over the photo (a 480px version was tried 2026-12-16 and undone).
 	position: relative;
 	overflow: hidden;
 	background: $brand;
 	color: $white;
-	@include tab { display: flex; align-items: center; justify-content: center; min-height: unquote("max(480px, 27vw)"); }
+	@include tab { display: flex; align-items: center; justify-content: center; min-height: 640px; }
 	&__img {
 		display: block;
 		width: 100%;
@@ -56,7 +55,7 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: center 40%;
-		@include tab { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: center 36%; }
+		@include tab { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: center 68%; }
 	}
 	// purple wash + gradient behind the headline (comp: 25% #52367A, then a gradient)
 	&__wash {
@@ -72,7 +71,7 @@
 		width: 100%;
 		max-width: $wrapper + ($gutter * 2);
 		padding: 32px 36px 44px;
-		@include tab { display: flex; justify-content: flex-end; padding: 56px $gutter; }
+		@include tab { display: flex; justify-content: flex-end; padding: 96px $gutter; }
 	}
 	&--text-left &__inner { @include tab { justify-content: flex-start; } }
 	&__content { max-width: 100%; }
