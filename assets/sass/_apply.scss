@@ -12,7 +12,7 @@ $rule-warm: #E4DCCB;
 	@include tab { padding: 96px 0 112px; }
 	.section-header { gap: 18px; @include tab { margin-bottom: 56px; } }
 	.columns-section__title { color: $white; font-weight: 600; font-size: clamp(38px, 4vw, 54px); line-height: 1.15; }
-	.section-intro { max-width: 900px; text-wrap: balance; @include tab { font-size: 18px; line-height: 1.7; } }
+	.section-intro { max-width: 900px; text-wrap: balance; @include tab { font-size: 19px; line-height: 1.7; } }
 }
 
 // ---------- Columns, Style: Boxes ----------
@@ -55,10 +55,10 @@ $rule-warm: #E4DCCB;
 	&__aside-link {
 		margin: 0;
 		padding: 0 8px;
-		font-size: 16px;
+		font-size: 17px;
 		line-height: 1.9;
 		color: $muted;
-		@include tab { font-size: 17px; }
+		@include tab { font-size: 18px; }
 		.arrow-link { white-space: nowrap; }
 	}
 	&__buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
@@ -68,18 +68,18 @@ $rule-warm: #E4DCCB;
 		border-left: 3px solid $brand;
 		border-radius: 0 12px 12px 0;
 		background: #F7F3FB;
-		font-size: 16px;
+		font-size: 17px;
 		line-height: 1.75;
 		color: $text;
-		@include tab { padding: 22px 26px; font-size: 17px; }
+		@include tab { padding: 22px 26px; font-size: 18px; }
 		p { margin: 0; }
 	}
 	&__note-title { margin: 0 0 8px; font-family: $font_body; font-size: 15px; font-weight: 700; line-height: 1.4; color: $brand; @include tab { font-size: 16px; } }
 	&__text {
-		font-size: 16px;
+		font-size: 17px;
 		line-height: 1.75;
 		color: $text;
-		@include tab { font-size: 18px; line-height: 1.8; }
+		@include tab { font-size: 19px; line-height: 1.8; }
 		p { margin: 0; }
 		p + p, ul + p, p + ul, ol + p, p + ol { margin-top: 22px; }
 		// headings typed into the text (Are We A Match: "How the Process Works")
@@ -121,10 +121,10 @@ $rule-warm: #E4DCCB;
 	}
 	&__box-title { font-size: 30px; line-height: 1.15; color: $ink; @include tab { font-size: 34px; } }
 	&__box-text {
-		font-size: 16px;
+		font-size: 17px;
 		line-height: 1.75;
 		color: $text;
-		@include tab { font-size: 17px; }
+		@include tab { font-size: 18px; }
 		p { margin: 0; }
 		p + p, p + ul, ul + p { margin-top: 20px; }
 		// bullets: small purple dots (AWM "Please Note")
@@ -157,7 +157,7 @@ $rule-warm: #E4DCCB;
 		border-top: 1px solid $rule-warm;
 		div { display: flex; flex-direction: column; gap: 6px; }
 		dt { @include eyebrow; }
-		dd { margin: 0; font-size: 17px; line-height: 1.6; }
+		dd { margin: 0; font-size: 18px; line-height: 1.6; }
 		a { color: $ink; text-decoration: none; transition: color 0.2s ease; &:hover, &:focus-visible { color: $gold-link; } }
 	}
 }

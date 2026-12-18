@@ -18,7 +18,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	&__title { margin-bottom: 4px; }
 	&__tiles { display: flex; flex-direction: column; gap: 20px; }
 	&__tiles-header { display: flex; flex-direction: column; gap: 10px; }
-	&__intro { font-size: 16px; line-height: 1.7; color: $muted; @include tab { font-size: 17px; } }
+	&__intro { font-size: 17px; line-height: 1.7; color: $muted; @include tab { font-size: 18px; } }
 }
 .statement {
 	display: flex;
@@ -84,7 +84,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 		background: $cream;
 		img { display: block; width: 100%; height: 100%; object-fit: cover; }
 	}
-	&__text { font-size: 16px; line-height: 1.7; color: $text; @include tab { font-size: 18px; line-height: 1.75; } }
+	&__text { font-size: 17px; line-height: 1.7; color: $text; @include tab { font-size: 19px; line-height: 1.75; } }
 	&__more { border-top: 1px solid $rule-warm; }
 	&__story {
 		.story-part__body {
@@ -112,7 +112,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	padding-top: 22px;
 	border-top: 2px solid $brand;
 	&__year { font-family: $font_display; font-weight: 600; font-size: 36px; line-height: 1; color: $brand; @include tab { font-size: 40px; } }
-	&__text { font-size: 16px; line-height: 1.6; color: $text; @include tab { font-size: 17px; } }
+	&__text { font-size: 17px; line-height: 1.6; color: $text; @include tab { font-size: 18px; } }
 }
 .story-part {
 	display: grid;
@@ -122,7 +122,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	@include tab { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; padding: 36px 0; }
 	&:last-child { border-bottom: 0; }
 	&__title { margin: 0; font-family: $font_display; font-weight: 500; font-size: 24px; line-height: 1.2; color: $ink; @include tab { font-size: 28px; } }
-	&__body { font-size: 16px; line-height: 1.75; color: $text; @include tab { font-size: 17px; } }
+	&__body { font-size: 17px; line-height: 1.75; color: $text; @include tab { font-size: 18px; } }
 }
 .story-dates {
 	display: flex;
@@ -169,7 +169,7 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	flex-direction: column;
 	gap: 4px;
 	&__name { font-family: $font_display; font-weight: 600; font-size: 22px; line-height: 1.25; color: $ink; }
-	&__role { font-size: 16px; font-weight: 600; line-height: 1.4; color: $brand-mid; }
+	&__role { font-size: 17px; font-weight: 600; line-height: 1.4; color: $brand-mid; }
 }
 .section--dark {
 	.people__title { color: $cream; }
@@ -182,8 +182,9 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 // About page (body class from inc/extras.php) so the same layouts elsewhere keep their sizes.
 // Header menu and footer are shared by every page and aren't changed here.
 .page-slug-about {
-	.person__role { font-size: 17px; } // Mission / Vision / Values text stays 16px (designer)
+	.person__role { font-size: 18px; }
+	.columns__text { font-size: 17px; } // Mission / Vision / Values: 16px + the site-wide 1px (2026-12-18)
 	@media (max-width: 819px) { // phones: these are already larger from tablet up
-		.section-intro, .history__text, .story-part__body { font-size: 17px; }
+		.section-intro, .history__text, .story-part__body { font-size: 18px; }
 	}
 }

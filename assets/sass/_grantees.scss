@@ -27,7 +27,7 @@
 	&__text {
 		max-width: 800px;
 		text-wrap: balance; // no single word left alone on the last line
-		font-size: 18px;
+		font-size: 19px;
 		line-height: 1.7;
 		color: $lavender;
 		p { margin: 0; }
@@ -156,7 +156,7 @@ $grantee-cols: minmax(0, 1fr) 260px 260px;
 	@include tab { grid-template-columns: $grantee-cols; gap: 24px; padding: 18px 36px; }
 	&__name {
 		grid-column: 1 / -1;
-		font-size: 17px;
+		font-size: 18px;
 		font-weight: 500;
 		line-height: 1.4;
 		color: $ink;
@@ -175,7 +175,7 @@ $grantee-cols: minmax(0, 1fr) 260px 260px;
 		letter-spacing: 0.04em;
 		color: $muted;
 	}
-	&__geo { font-size: 15px; color: $muted; @include tab { font-size: 16px; } }
+	&__geo { font-size: 16px; color: $muted; @include tab { font-size: 17px; } }
 }
 .grantees__rows .grantee-row:last-child { border-bottom: 0; }
 .grantees:not(.is-empty) .grantees__more:not([hidden]) { border-top: 1px solid $line; }

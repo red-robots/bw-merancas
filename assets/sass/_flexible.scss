@@ -84,7 +84,7 @@
 		// the comp breaks the headline into short lines on desktop only
 		br { display: none; @include tab { display: inline; } }
 	}
-	&__text { max-width: 32em; margin-top: 18px; font-size: 18px; @include tab { text-shadow: 0 1px 10px rgba($black, 0.4); } }
+	&__text { max-width: 32em; margin-top: 18px; font-size: 19px; @include tab { text-shadow: 0 1px 10px rgba($black, 0.4); } }
 	&__button { margin-top: 24px; @include tab { margin-top: 28px; } }
 }
 
@@ -107,18 +107,18 @@
 		margin-top: -4px;
 		font-family: $font_display;
 		font-style: italic;
-		font-size: 18px;
+		font-size: 19px;
 		line-height: 1.5;
 		color: $teal;
-		@include tab { margin-top: -6px; font-size: 22px; line-height: 1.45; }
+		@include tab { margin-top: -6px; font-size: 23px; line-height: 1.45; }
 	}
 	&__content {
 		max-width: 34em;
 		margin-top: 0;
-		font-size: 16px;
+		font-size: 17px;
 		line-height: 1.7;
 		color: $text;
-		@include tab { font-size: 18px; line-height: 1.75; }
+		@include tab { font-size: 19px; line-height: 1.75; }
 	}
 	&__button { margin-top: 4px; @include tab { margin-top: 6px; } }
 
@@ -198,7 +198,7 @@
 		@include desk { height: 240px; gap: 14px; padding: 40px 32px; }
 	}
 	&__title { color: $white; font-size: 28px; font-weight: 500; @include desk { font-size: 34px; } }
-	&__text { display: block; font-size: 16px; line-height: 1.55; color: $lavender-lt; }
+	&__text { display: block; font-size: 17px; line-height: 1.55; color: $lavender-lt; }
 	&--gold &__text { color: #F4F1EC; }
 	&--rust &__text { color: #F8EDE8; }
 	&:hover { color: $white; }
@@ -240,8 +240,8 @@
 	}
 	&__eyebrow { color: $gold-bright; }
 	&__title { font-size: 30px; font-weight: 600; line-height: 1.15; @include tab { font-size: clamp(32px, 3vw, 42px); line-height: 1.12; } }
-	&__subtitle { font-size: 16px; font-weight: 600; }
-	&__text { font-size: 16px; line-height: 1.65; @include tab { flex-grow: 1; } }
+	&__subtitle { font-size: 17px; font-weight: 600; }
+	&__text { font-size: 17px; line-height: 1.65; @include tab { flex-grow: 1; } }
 	&__button { margin-top: 10px; }
 }
 .section--dark .columns__subtitle { color: $cream; }
@@ -307,9 +307,9 @@
 // homepage (body.home) so the same layouts on other pages keep their sizes. Header menu and
 // footer are shared by every page and aren't changed here.
 .home {
-	.photo-tiles-section .photo-tile__text { font-size: 17px; } // Core Interest tile subtext
-	.columns__subtitle, .columns__text { font-size: 17px; }      // How to Apply
+	.photo-tiles-section .photo-tile__text { font-size: 18px; } // Core Interest tile subtext
+	.columns__subtitle, .columns__text { font-size: 18px; }      // How to Apply
 	@media (max-width: 819px) {                                  // phones: these are larger from tablet up
-		.section-intro, .text-image__text p { font-size: 17px; }
+		.section-intro, .text-image__text p { font-size: 18px; }
 	}
 }
