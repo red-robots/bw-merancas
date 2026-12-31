@@ -65,8 +65,8 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 .history-feature {
 	display: grid;
 	gap: 48px;
-	@include mid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; }
-	@include desk { gap: 72px; }
+	@include mid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; } // narrower right column, wider gap (designer, 2026-12-31)
+	@include desk { gap: 96px; }
 	&--single { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
 	&__intro { margin: 20px 0 36px; font-size: 18px; line-height: 1.7; @include tab { font-size: 19px; } }
 	&__item { padding: 28px 0; border-top: 1px solid $rule-warm; line-height: 1.7; &:last-child { padding-bottom: 0; } }
