@@ -1382,7 +1382,7 @@
                             "label": "Photo",
                             "name": "photo",
                             "type": "image",
-                            "instructions": "Shown on the right, above the quote. It fills the height beside the text, so the edges may be cropped. About 1400 × 1050 or larger.",
+                            "instructions": "Shown on the right, above the quote, cropped to 4:3. About 1400 × 1050 or larger.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3619,5 +3619,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798734493
+    "modified": 1798735156
 }

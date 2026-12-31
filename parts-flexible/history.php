@@ -1,7 +1,7 @@
 <?php if ( get_row_layout() == 'history' ) {
 	// Design: design/our-history-section.html (2026-12-31). Left: title, intro and a list of
-	// milestones (year, text, optional logo). Right: photo with a purple quote under it, as tall
-	// as the left column. An optional full story (titled parts, dates) can follow underneath.
+	// milestones (year, text, optional logo). Right: a 4:3 photo with a purple quote under it.
+	// An optional full story (titled parts, dates) can follow underneath.
 	$title      = get_sub_field( 'title' );
 	$text       = get_sub_field( 'text' );
 	$photo      = get_sub_field( 'photo' );
@@ -28,7 +28,7 @@
 								<?php if ( $milestone['year'] ) : ?>
 									<h3 class="history-feature__year"><?php echo esc_html( $milestone['year'] ); ?></h3>
 								<?php endif; ?>
-								<p><?php echo nl2br( esc_html( $milestone['text'] ) ); ?></p>
+								<p><?php echo nl2br( esc_html( trim( $milestone['text'] ) ) ); ?></p>
 								<?php if ( ! empty( $milestone['logo'] ) ) : ?>
 									<?php echo wp_get_attachment_image( $milestone['logo']['ID'], 'medium_large', false, array( 'class' => 'history-feature__logo', 'loading' => 'lazy' ) ); ?>
 								<?php endif; ?>
@@ -40,7 +40,7 @@
 					<div class="history-feature__side reveal" style="--reveal-i: 2">
 						<?php if ( $photo ) : ?>
 							<div class="history-feature__photo">
-								<?php echo wp_get_attachment_image( $photo['ID'], 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 960px) 840px, 100vw' ) ); ?>
+								<?php echo wp_get_attachment_image( $photo['ID'], 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 960px) 560px, 100vw' ) ); ?>
 							</div>
 						<?php endif; ?>
 						<?php if ( $quote ) : ?>
