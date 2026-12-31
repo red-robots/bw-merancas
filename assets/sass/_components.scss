@@ -129,13 +129,14 @@
 		p { margin: 0; }
 		p + p { margin-top: 14px; }
 		strong { color: $ink; }
-		a { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $brand; } }
+		a:not(.btn) { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $brand; } }
 		ul, ol { margin: 14px 0 0 1.2em; }
 	}
+	&__buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 }
 .section--dark .accordion__q { color: $cream; }
 .section--dark .accordion__icon { border-color: $white; color: $white; }
-.section--dark .accordion__panel { color: $lavender; a { color: $white; } }
+.section--dark .accordion__panel { color: $lavender; a:not(.btn) { color: $white; } }
 
 // ------------------------------------------------------------------
 // Scroll reveal: <section class="js-reveal"> with .reveal items (custom.js).

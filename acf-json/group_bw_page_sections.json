@@ -2661,6 +2661,47 @@
                                     "delay": 0,
                                     "default_value": "",
                                     "parent_repeater": "field_bw_accordion_items"
+                                },
+                                {
+                                    "key": "field_bw_accordion_item_buttons",
+                                    "label": "Buttons",
+                                    "name": "buttons",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "Optional, up to 2. Shown under the answer. The first is solid purple, the second outlined.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "layout": "table",
+                                    "min": 0,
+                                    "max": 2,
+                                    "collapsed": "",
+                                    "button_label": "Add Button",
+                                    "rows_per_page": 20,
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_bw_accordion_item_buttons_link",
+                                            "label": "Link",
+                                            "name": "link",
+                                            "aria-label": "",
+                                            "type": "link",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "return_format": "array",
+                                            "parent_repeater": "field_bw_accordion_item_buttons"
+                                        }
+                                    ],
+                                    "parent_repeater": "field_bw_accordion_items"
                                 }
                             ],
                             "parent_layout": "layout_bw_accordion"
@@ -3511,5 +3552,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797379888
+    "modified": 1798733017
 }

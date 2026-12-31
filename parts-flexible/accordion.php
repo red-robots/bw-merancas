@@ -1,5 +1,6 @@
 <?php if ( get_row_layout() == 'accordion' ) {
 	// FAQs: question buttons that open their answers (custom.js .js-accordion-toggle).
+	// Each answer can have up to 2 buttons under it.
 	$title      = get_sub_field( 'title' );
 	$open_first = get_sub_field( 'open_first' );
 	$bg         = bellaworks_section_background(); // read section settings before looping the items
@@ -21,7 +22,16 @@
 								<span class="accordion__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="accordion__v" d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
 							</button>
 						</h3>
-						<div id="<?php echo esc_attr( $panel_id ); ?>" class="accordion__panel"<?php echo $open ? '' : ' hidden'; ?>><?php echo wp_kses_post( $item['answer'] ); ?></div>
+						<div id="<?php echo esc_attr( $panel_id ); ?>" class="accordion__panel"<?php echo $open ? '' : ' hidden'; ?>>
+							<?php echo wp_kses_post( $item['answer'] ); ?>
+							<?php if ( ! empty( $item['buttons'] ) ) : ?>
+								<div class="accordion__buttons">
+									<?php foreach ( $item['buttons'] as $n => $row ) : ?>
+										<?php bellaworks_link_button( $row['link'], ( 0 === $n ) ? 'solid' : 'primary' ); ?>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+						</div>
 					</div>
 				<?php endforeach; ?>
 			</div>
