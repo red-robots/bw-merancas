@@ -226,6 +226,8 @@ function bellaworks_land_bank_sites() {
 			'slug'       => $p->post_name,
 			'status'     => $status,
 			'granted_to' => ( 'granted' === $status ) ? trim( (string) $get( 'granted_to' ) ) : '',
+			'video_url'  => trim( (string) $get( 'video_url' ) ),
+			'video_text' => trim( (string) $get( 'video_text' ) ),
 			'photo'      => $get( 'photo' ),
 			'pids'       => $pids,
 			'acres'      => (string) $get( 'acres' ),

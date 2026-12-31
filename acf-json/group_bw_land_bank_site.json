@@ -117,6 +117,43 @@
             "append": ""
         },
         {
+            "key": "field_bw_lbs_video_url",
+            "label": "Video link",
+            "name": "video_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional. Paste the address of a video (YouTube, Vimeo, a news site). The card gets a link that opens it in a new tab.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "65",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "https://"
+        },
+        {
+            "key": "field_bw_lbs_video_text",
+            "label": "Video link text",
+            "name": "video_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Leave empty for \"Watch video\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "Watch video",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_bw_lbs_address",
             "label": "Address (optional)",
             "name": "address",
@@ -237,5 +274,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797379154
+    "modified": 1798733650
 }

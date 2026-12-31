@@ -337,6 +337,7 @@ h1,h2,h3,h4{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:500;
 .lb-card__facts div{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:4px}
 .lb-card__facts dt{margin:0;font-family:"Source Sans 3",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12}
 .lb-card__facts dd{margin:0;font-size:16px;line-height:1.5;color:#4a4550}
+.lb-card__links{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:10px 22px}
 .lb-card__link{-ms-flex-item-align:start;align-self:flex-start;display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:6px;color:#3d1c66;font-size:15px;font-weight:600;text-decoration:none}
 .lb-card__link:hover,.lb-card__link:focus-visible{color:#4b2479;text-decoration:underline;text-underline-offset:3px}
 .lb-card__arrow{-webkit-transition:-webkit-transform .25s ease;transition:-webkit-transform .25s ease;transition:transform .25s ease;transition:transform .25s ease,-webkit-transform .25s ease}

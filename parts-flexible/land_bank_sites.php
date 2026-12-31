@@ -1,6 +1,7 @@
 <?php if ( get_row_layout() == 'land_bank_sites' ) {
 	// A card for every published Land Bank Site (inc/land-bank.php), numbered like the pins
 	// on the Land Bank Map. "View on map" jumps to the map zoomed to that site (custom.js).
+	// A site with a Video link also gets "Watch video", which opens in a new tab.
 	// "Show" picks a group (In Holding / Granted) so the page can list them as two sections;
 	// the title falls back to the group name from Global Options → Land Bank.
 	$show      = get_sub_field( 'show' );
@@ -64,8 +65,15 @@
 									</div>
 								<?php endif; ?>
 							</dl>
-							<?php if ( $s['lat'] && $s['lng'] ) : ?>
-								<a class="lb-card__link js-lb-show" href="#map" data-site="<?php echo (int) $s['number']; ?>"><?php echo esc_html( $link_text ); ?><span class="sr"> <?php echo esc_html( sprintf( __( 'for %s', 'bellaworks' ), $s['name'] ) ); ?></span> <span class="lb-card__arrow" aria-hidden="true">&rarr;</span></a>
+							<?php if ( $s['video_url'] || ( $s['lat'] && $s['lng'] ) ) : ?>
+							<div class="lb-card__links">
+								<?php if ( $s['video_url'] ) : ?>
+									<a class="lb-card__link lb-card__link--video" href="<?php echo esc_url( $s['video_url'] ); ?>" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"></circle><path d="M9.5 7.5v9l7-4.5z" fill="#fff"></path></svg> <?php echo esc_html( $s['video_text'] ? $s['video_text'] : __( 'Watch video', 'bellaworks' ) ); ?><span class="sr"> <?php echo esc_html( sprintf( __( 'about %s (opens in a new tab)', 'bellaworks' ), $s['name'] ) ); ?></span></a>
+								<?php endif; ?>
+								<?php if ( $s['lat'] && $s['lng'] ) : ?>
+									<a class="lb-card__link js-lb-show" href="#map" data-site="<?php echo (int) $s['number']; ?>"><?php echo esc_html( $link_text ); ?><span class="sr"> <?php echo esc_html( sprintf( __( 'for %s', 'bellaworks' ), $s['name'] ) ); ?></span> <span class="lb-card__arrow" aria-hidden="true">&rarr;</span></a>
+								<?php endif; ?>
+							</div>
 							<?php endif; ?>
 						</div>
 					</li>
