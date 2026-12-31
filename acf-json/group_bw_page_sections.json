@@ -504,6 +504,79 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_bw_quote": {
+                    "key": "layout_bw_quote",
+                    "name": "quote",
+                    "label": "Quote Band",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_bw_quote_quote",
+                            "label": "Quote",
+                            "name": "quote",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "No quotation marks needed: the gold one is added for you.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_quote"
+                        },
+                        {
+                            "key": "field_bw_quote_name",
+                            "label": "Name",
+                            "name": "name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional, e.g. Casey Mermans, Co-Founder",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_quote"
+                        },
+                        {
+                            "key": "field_bw_quote_disable",
+                            "label": "Hide this section",
+                            "name": "disable_section",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_bw_quote"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_bw_photo_tiles": {
                     "key": "layout_bw_photo_tiles",
                     "name": "photo_tiles",
@@ -3619,5 +3692,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798735156
+    "modified": 1798736338
 }

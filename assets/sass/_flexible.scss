@@ -303,6 +303,41 @@
 	&__text .entry-content { margin-top: 20px; }
 }
 
+// ---------- Quote Band ----------
+.quote-band {
+	position: relative;
+	overflow: hidden;
+	&.section { padding: 72px 0; background: $brand-dark; @include tab { padding: 104px 0; } }
+	&__dots {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 420px;
+		height: 340px;
+		background-image: radial-gradient(circle, $ring 1.6px, transparent 2px);
+		background-size: 22px 22px;
+		opacity: 0.18;
+		-webkit-mask-image: radial-gradient(ellipse at top left, #000 25%, transparent 72%);
+		mask-image: radial-gradient(ellipse at top left, #000 25%, transparent 72%);
+		pointer-events: none;
+	}
+	&__figure { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 1000px; margin: 0 auto; text-align: center; }
+	&__mark { height: 52px; font-family: $font_display; font-size: 120px; line-height: 0.5; color: #E0A526; }
+	&__quote { margin: 0; font-family: $font_display; font-style: italic; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.35; color: $white; text-wrap: balance; }
+	&__name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 13px; // phones: small enough to keep the name on one line
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		@include tab { gap: 16px; font-size: 14px; letter-spacing: 0.2em; }
+		text-transform: uppercase;
+		color: #E0A526;
+		&::before, &::after { content: ""; flex: none; width: 20px; height: 1.5px; background: currentColor; @include tab { width: 40px; } }
+	}
+}
+
 // Homepage: no 16px text in the sections, 17px instead (designer, 2026-12-16). Scoped to the
 // homepage (body.home) so the same layouts on other pages keep their sizes. Header menu and
 // footer are shared by every page and aren't changed here.
