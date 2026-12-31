@@ -1382,7 +1382,7 @@
                             "label": "Photo",
                             "name": "photo",
                             "type": "image",
-                            "instructions": "Optional. Shown to the right of the intro (cropped to 4:3, rounded corners). Landscape works best, about 1200 × 900 or larger.",
+                            "instructions": "Shown on the right, above the quote. It fills the height beside the text, so the edges may be cropped. About 1400 × 1050 or larger.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1402,12 +1402,54 @@
                             "preview_size": "medium"
                         },
                         {
+                            "key": "field_bw_history_quote",
+                            "label": "Quote",
+                            "name": "quote",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Optional. Shown in the purple box under the photo. Type the quotation marks.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
+                            "key": "field_bw_history_quote_name",
+                            "label": "Quote name",
+                            "name": "quote_name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "e.g. – Anke and Casey Mermans",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placeholder": "",
+                            "default_value": "",
+                            "maxlength": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_bw_history"
+                        },
+                        {
                             "key": "field_bw_history_milestones",
                             "label": "Milestones",
                             "name": "milestones",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Shown beside the intro. Three fit best.",
+                            "instructions": "A year and text, listed under the intro.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1417,7 +1459,7 @@
                             },
                             "layout": "block",
                             "min": 0,
-                            "max": 4,
+                            "max": 0,
                             "collapsed": "field_bw_history_milestone_year",
                             "button_label": "Add Milestone",
                             "rows_per_page": 20,
@@ -1463,6 +1505,31 @@
                                     "default_value": "",
                                     "maxlength": "",
                                     "parent_repeater": "field_bw_history_milestones"
+                                },
+                                {
+                                    "key": "field_bw_history_milestone_logo",
+                                    "label": "Logo",
+                                    "name": "logo",
+                                    "type": "image",
+                                    "instructions": "Optional small logo under the text (200px wide).",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_bw_history_milestones"
                                 }
                             ],
                             "parent_layout": "layout_bw_history"
@@ -1473,7 +1540,7 @@
                             "name": "story",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Shown in full under the intro (always open).",
+                            "instructions": "Optional longer story, shown in full under the section. Leave empty for none.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -3552,5 +3619,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798733017
+    "modified": 1798734493
 }

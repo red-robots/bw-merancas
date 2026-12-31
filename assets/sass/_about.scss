@@ -5,7 +5,7 @@
 
 $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 
-.values-tiles, .history, .repeatable--people .wrapper { max-width: $wrapper-content; }
+.values-tiles, .repeatable--people .wrapper { max-width: $wrapper-content; }
 
 // ---------- Values + Tiles ----------
 .values-tiles {
@@ -61,58 +61,46 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 }
 
 // ---------- History ----------
-.history {
-	display: flex;
-	flex-direction: column;
-	gap: 48px;
-	@include tab { gap: 56px; }
-	&__top {
-		display: grid;
-		gap: 40px;
-		@include mid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
-		@include desk { gap: 80px; }
-		&--single { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
-	}
-	&__top--photo { @include mid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; } }
-	&__intro { display: flex; flex-direction: column; gap: 18px; }
-	&__side { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
-	&__photo {
-		margin: 0;
-		aspect-ratio: 4 / 3;
-		border-radius: 16px;
-		overflow: hidden;
-		background: $cream;
-		img { display: block; width: 100%; height: 100%; object-fit: cover; }
-	}
-	&__text { font-size: 17px; line-height: 1.7; color: $text; @include tab { font-size: 19px; line-height: 1.75; } }
-	&__more { border-top: 1px solid $rule-warm; }
-	&__story {
-		.story-part__body {
-			p { margin: 0; }
-			p + p { margin-top: 14px; }
-			strong { color: $ink; }
-			a { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $brand; } }
-			ul, ol { margin: 14px 0 0 1.2em; }
-		}
-	}
-}
-.milestones {
+// Design: design/our-history-section.css (2026-12-31)
+.history-feature {
 	display: grid;
-	gap: 28px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	@include xs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-	@include mid { padding-top: 10px; }
+	gap: 48px;
+	@include mid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; }
+	@include desk { gap: 72px; }
+	&--single { @include mid { grid-template-columns: minmax(0, $wrapper-narrow); } }
+	&__intro { margin: 20px 0 36px; font-size: 18px; line-height: 1.7; @include tab { font-size: 19px; } }
+	&__item { padding: 28px 0; border-top: 1px solid $rule-warm; line-height: 1.7; &:last-child { padding-bottom: 0; } }
+	&__year { margin: 0 0 10px; font-size: 32px; line-height: 1.15; color: $brand; @include tab { font-size: 36px; } }
+	&__logo { display: block; width: 200px; height: auto; margin-top: 18px; }
+	&__side { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
+	&__photo {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		background: $cream;
+		@include mid { flex: 1 1 auto; aspect-ratio: auto; min-height: 360px; }
+		img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 25% 30%; }
+	}
+	&__quote {
+		margin: 0;
+		padding: 32px 28px;
+		background: $brand;
+		color: $white;
+		@include tab { padding: 44px; }
+		blockquote { margin: 0; font-family: $font_display; font-style: italic; font-size: 22px; line-height: 1.45; @include tab { font-size: 24px; } }
+		figcaption { margin-top: 20px; font-weight: 600; }
+	}
 }
-.milestone {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	padding-top: 22px;
-	border-top: 2px solid $brand;
-	&__year { font-family: $font_display; font-weight: 600; font-size: 36px; line-height: 1; color: $brand; @include tab { font-size: 40px; } }
-	&__text { font-size: 17px; line-height: 1.6; color: $text; @include tab { font-size: 18px; } }
+// optional full story under it
+.history__story {
+	margin-top: 48px;
+	border-top: 1px solid $rule-warm;
+	@include tab { margin-top: 56px; }
+	.story-part__body {
+		p + p { margin-top: 14px; }
+		strong { color: $ink; }
+		a { color: $brand-mid; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $brand; } }
+		ul, ol { margin: 14px 0 0 1.2em; }
+	}
 }
 .story-part {
 	display: grid;
@@ -136,11 +124,10 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	&__year { font-family: $font_display; font-weight: 600; font-size: 20px; color: $brand; }
 }
 .section--dark {
-	.statement, .story-part, .history__more { border-color: rgba($cream, 0.25); }
+	.statement, .story-part, .history__story, .history-feature__item { border-color: rgba($cream, 0.25); }
 	.statement__text, .story-part__title { color: $cream; }
-	.milestone { border-color: $ring; }
-	.milestone__year, .story-dates__year { color: $white; }
-	.history__text, .milestone__text, .story-part__body, .values-tiles__intro { color: $lavender; }
+	.history-feature__year, .story-dates__year { color: $white; }
+	.history-feature__intro, .history-feature__item, .story-part__body, .values-tiles__intro { color: $lavender; }
 }
 
 // ---------- People Lists ----------
@@ -185,6 +172,6 @@ $rule-warm: #E4DCCB; // dividers on cream / white (same as the FAQ lines)
 	.person__role { font-size: 18px; }
 	.columns__text { font-size: 17px; } // Mission / Vision / Values: 16px + the site-wide 1px (2026-12-18)
 	@media (max-width: 819px) { // phones: these are already larger from tablet up
-		.section-intro, .history__text, .story-part__body { font-size: 18px; }
+		.section-intro, .story-part__body { font-size: 18px; }
 	}
 }
